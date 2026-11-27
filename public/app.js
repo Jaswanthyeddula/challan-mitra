@@ -169,6 +169,9 @@ async function submitTriage() {
 
     if (response.status === 'success' && response.data) {
       renderCaseResults(response.data);
+      if (response.notice) {
+        showKeyNotSetBanner(response.notice, 'success');
+      }
       if (response.data.legal_analysis && response.data.legal_analysis.spoken_hindi) {
         playHindiSpeech(response.data.legal_analysis.spoken_hindi);
       }
@@ -393,19 +396,25 @@ function setLoadingState(isLoading) {
   }
 }
 
-function showKeyNotSetBanner(message) {
+function showKeyNotSetBanner(message, type = 'warning') {
   const alert = document.getElementById('dynamicAlert');
-  alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-amber-950/80 border border-amber-600/50 text-amber-200';
-  alert.innerHTML = `
-    <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
-      <span>🔑</span> API Key Not Set (Evaluation Notice)
-    </div>
-    <p>${message}</p>
-    <div class="mt-2.5 pt-2 border-t border-amber-800/60 flex items-center gap-2">
-      <span class="text-slate-300">Quick Test:</span>
-      <button onclick="loadPreset('ambulance_yield')" class="text-[11px] underline text-amber-400 hover:text-amber-300 font-semibold">Test Preset 1 (Ambulance Case) &rarr;</button>
-    </div>
-  `;
+  if (type === 'success') {
+    alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-emerald-950/80 border border-emerald-600/50 text-emerald-200';
+    alert.innerHTML = `
+      <div class="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
+        <span>⚡</span> Live Voice Analysis Complete (Zero API Keys Mode)
+      </div>
+      <p>${message}. Your actual spoken statement was parsed by the local statutory legal engine!</p>
+    `;
+  } else {
+    alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-amber-950/80 border border-amber-600/50 text-amber-200';
+    alert.innerHTML = `
+      <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+        <span>🔑</span> Evaluation Notice
+      </div>
+      <p>${message}</p>
+    `;
+  }
   alert.classList.remove('hidden');
 }
 
