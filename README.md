@@ -72,7 +72,7 @@ ChallanMitra accurately distinguishes between the alleged infraction and statuto
 
 | Case Scenario | Alleged Violation Notice | Statutory Legal Defense Ground |
 | :--- | :--- | :--- |
-| **1. Emergency Vehicle Yield** | **Section 119, MV Act 1988** *(Disobedience of mandatory traffic sign / red light)* | **Section 194E, MV (Amendment) Act 2019** *(Mandatory statutory duty to allow free passage to emergency vehicles)* read with **Regulation 11, MV (Driving) Regulations 2017** & **Doctrine of Necessity (Sec 81 IPC / Sec 35 BNS)**. |
+| **1. Emergency Vehicle Yield** | **Section 119, MV Act 1988** *(Disobedience of mandatory traffic sign / red light)* | **Section 194E, MV (Amendment) Act 2019** *(Mandatory statutory duty of driver to allow free passage to emergency vehicles)* read with **Regulation 27, MV (Driving) Regulations 2017** & **Doctrine of Necessity (Sec 81 IPC / Sec 35 BNS)**. |
 | **2. Camera Plate OCR Glitch** | **Section 183 / Section 119, MV Act 1988** | **Patent Clerical Error under Rule 50, CMVR 1989** *(Photographic capture clearly depicts vehicle classification mismatch, e.g., car vs two-wheeler)*. |
 | **3. Amber Light Dilemma Trap** | **Section 119, MV Act 1988** | **IRC:93-1985 Guidelines (Indian Roads Congress)** *(Signal controller clearance interval &lt;1.5s created an unavoidable dilemma zone where stopping risked rear-end collision)*. |
 

@@ -79,12 +79,12 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
       legal_analysis: {
         dispute_validity: "STRONG_GROUNDS",
         statutory_defense_sections: [
-          "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty to yield to emergency vehicles)",
-          "Regulation 11, Motor Vehicles (Driving) Regulations 2017 (Priority right-of-way for emergency vehicles)",
+          "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty of driver to allow free passage to emergency vehicles)",
+          "Regulation 27, Motor Vehicles (Driving) Regulations 2017 (Emergency vehicles right-of-way priority)",
           "Doctrine of Necessity (Section 81 Indian Penal Code / Section 35 Bharatiya Nyaya Sanhita 2023)"
         ],
         defense_summary: "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed passage of an active emergency ambulance.",
-        spoken_hindi: "Aapka case ambulance ko rasta dene ka hai. Motor Vahan Adhiniyam ki Dhara 194E ke tehat emergency vahan ko rasta dena anivarya tha. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+        spoken_hindi: "Aapka case ambulance ko rasta dene ka hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena anivarya tha. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
         recommended_action: "Submit this draft petition with your statement on vcourts.gov.in."
       },
       court_petition: {
@@ -252,10 +252,10 @@ app.post('/api/triage', async (req, res) => {
     
 Analyze the following citizen transcript regarding an automated traffic e-challan notice.
 CRITICAL LEGAL RULES:
-1. Section 119 of the Motor Vehicles Act is the OFFENSE section for disobedient driving / jumping red lights. It is NOT a defense.
-2. If the user was giving way to an emergency ambulance, the statutory defense is: Section 194E of the Motor Vehicles Act (duty to yield to emergency vehicles) read with Regulation 11 of the Motor Vehicles (Driving) Regulations 2017, and the Doctrine of Necessity (Section 81 IPC / Section 35 BNS).
+1. Section 119 of the Motor Vehicles Act is the ALLEGED OFFENSE section for disobedient driving / jumping red lights. It is NEVER the defense.
+2. If the user was giving way to an emergency ambulance, the statutory defense is: Section 194E of the Motor Vehicles (Amendment) Act 2019 (duty to allow free passage to emergency vehicles) read with Regulation 27 of the Motor Vehicles (Driving) Regulations 2017, and the Doctrine of Necessity (Section 81 IPC / Section 35 BNS).
 3. If the camera misread the license plate, the defense is Optical Character Recognition (OCR) clerical transcription error / vehicle classification mismatch under Rule 50 CMVR.
-4. If amber light duration was too brief, the defense is non-compliance with Indian Roads Congress Guidelines (IRC:93-1985) regarding signal dilemma zones.
+4. If amber light duration was too brief, the defense is non-compliance with Indian Roads Congress Guidelines (IRC:93-1985, Clause 7.3) regarding signal dilemma zones.
 5. Clarify that this is a DRAFT DISPUTE PETITION for the Virtual Court (vcourts.gov.in), not an automated filing.
 
 Return ONLY a valid JSON object matching this exact schema:

@@ -17,9 +17,9 @@
 
 ### The Solution: ChallanMitra
 * **Spoken-First Legal Triage:** A driver on the road simply taps a single button and explains what happened in everyday conversational Hindi or Hinglish (*"Bhaiya AIIMS flyover pe red light ka challan aaya, par main ambulance ko rasta de raha tha"*).
-* **Automated Statutory Legal Ground Mapping:** ChallanMitra automatically identifies the alleged offense (e.g., Section 119) and links the citizen's factual defense to established Indian statutory laws:
-  * **Section 194E of the Motor Vehicles (Amendment) Act 2019** (Mandatory statutory duty to allow free passage to emergency vehicles).
-  * **Regulation 11 of the Motor Vehicles (Driving) Regulations 2017** (Right-of-way priority).
+* **Automated Statutory Legal Ground Mapping:** ChallanMitra automatically identifies the alleged offense (Section 119 - duty to obey traffic signs) and counters it by linking the citizen's factual defense to established Indian statutory laws:
+  * **Section 194E of the Motor Vehicles (Amendment) Act 2019** (Mandatory statutory duty of driver to allow free passage to emergency vehicles).
+  * **Regulation 27 of the Motor Vehicles (Driving) Regulations 2017** (Emergency vehicles right-of-way priority).
   * **Doctrine of Necessity (Section 81 IPC / Section 35 BNS 2023)** (Justifiable action taken in good faith to avert greater harm to human life).
 * **Bilingual Voice Loop:** The system immediately speaks back in respectful spoken Hindi explaining the legal standing, eliminating confusion.
 * **Ready-to-File Virtual Court Draft Petition:** Generates a structured formal petition formatted for the Virtual Court Magistrate with cause title, vehicle specifics, factual grounds, and prayer clause, available for one-click PDF download and review.

@@ -17,12 +17,12 @@
     "legal_analysis": {
       "dispute_validity": "STRONG_GROUNDS",
       "statutory_defense_sections": [
-        "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty to yield to emergency vehicles)",
-        "Regulation 11, Motor Vehicles (Driving) Regulations 2017 (Priority right-of-way for emergency vehicles)",
+        "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty of driver to allow free passage to emergency vehicles)",
+        "Regulation 27, Motor Vehicles (Driving) Regulations 2017 (Emergency vehicles right-of-way priority)",
         "Doctrine of Necessity (Section 81 Indian Penal Code / Section 35 Bharatiya Nyaya Sanhita 2023)"
       ],
-      "defense_summary": "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed passage of an active emergency ambulance carrying patients.",
-      "spoken_hindi": "Aapka challan ambulance ko rasta dene ke dauran kata hai. Motor Vahan Adhiniyam ki Dhara 194E aur Niyam 11 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya hai. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+      "defense_summary": "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed transit of an active emergency ambulance carrying patients.",
+      "spoken_hindi": "Aapka challan ambulance ko rasta dene ke dauran kata hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya hai. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
       "recommended_action": "Download the draft dispute petition and submit with video evidence on the official portal (vcourts.gov.in)."
     },
     "court_petition": {
@@ -33,8 +33,8 @@
       "grounds": [
         "1. That the applicant was issued an e-challan notice alleging violation of Section 119 of the Motor Vehicles Act, 1988 on 20-11-2026 at AIIMS Flyover Intersection.",
         "2. That at the relevant time and date, an emergency medical ambulance with blaring sirens and flashing emergency lights approached immediately behind the applicant's vehicle.",
-        "3. That under Section 194E of the Motor Vehicles (Amendment) Act 2019, failure to allow free passage to emergency vehicles is an offence punishable with imprisonment or fine up to ₹10,000.",
-        "4. That furthermore, Regulation 11 of the Motor Vehicles (Driving) Regulations 2017 mandates every driver to allow unobstructed passage to emergency service vehicles.",
+        "3. That under Section 194E of the Motor Vehicles (Amendment) Act 2019, failure to allow free passage to emergency vehicles is an offence punishable with imprisonment up to 6 months or fine up to ₹10,000.",
+        "4. That furthermore, Regulation 27 of the Motor Vehicles (Driving) Regulations 2017 mandates every driver to draw their vehicle to the side of the road and stop to let an ambulance pass.",
         "5. That the applicant gently maneuvered forward across the stop line solely to avert obstruction to the medical ambulance in good faith, protected by the Doctrine of Necessity (Section 81 IPC / Section 35 BNS).",
         "6. That contemporaneous dashcam footage and photographic proof demonstrating the active presence of the ambulance are annexed herewith as Annexure A-1."
       ],

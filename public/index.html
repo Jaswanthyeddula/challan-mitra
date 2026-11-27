@@ -45,7 +45,7 @@
       <div class="flex items-center space-x-2">
         <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="backendModeText">Offline Presets Active</span>
+          <span id="backendModeText">Zero-Key Mode (Presets Active)</span>
         </span>
       </div>
     </div>
@@ -58,10 +58,10 @@
       <div class="text-xl">💡</div>
       <div class="space-y-1">
         <div class="font-semibold text-amber-300 flex items-center gap-2">
-          Hackathon Offline Evaluation Mode Active (Zero Keys Required)
+          Zero-Key Evaluation Mode Active (No API Keys or .env Needed)
         </div>
         <p class="text-xs text-amber-200/80 leading-relaxed">
-          The app starts and operates with <strong>no API keys and no .env file</strong>. Click any of the <strong>3 Stored Presets</strong> below to test the full voice playback and Virtual Court petition draft. To test live custom audio via Gemini, add <code class="bg-amber-950 px-1 py-0.5 rounded border border-amber-800 text-amber-100">GEMINI_API_KEY</code> in <code class="bg-amber-950 px-1 py-0.5 rounded border border-amber-800 text-amber-100">.env</code>.
+          The app starts and operates with <strong>no API keys and no .env file</strong>. Click any of the <strong>3 Stored Presets</strong> below to test the full statutory dispute analysis and court petition draft. You can also edit the sample vehicle number and challan ID to see the petition update live. <em>(Note: Browser microphone recognition uses standard browser speech services).</em>
         </p>
       </div>
     </div>
@@ -72,7 +72,7 @@
         <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
           Quick Demo Presets (Stored Responses — 1-Click Evaluation)
         </label>
-        <span class="text-xs text-emerald-400">Works 100% Offline</span>
+        <span class="text-xs text-emerald-400 font-medium">Zero API Keys Required</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="presetsContainer">
         <!-- Preset 1 -->
@@ -143,14 +143,18 @@
         <textarea id="transcriptInput" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main ambulance ko rasta de raha tha..."></textarea>
       </div>
 
-      <!-- Vehicle / Challan Metadata inputs (Optional) -->
+      <!-- Vehicle / Challan Metadata inputs (Editable - Updates petition live) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <div>
-          <label class="text-[11px] font-medium text-slate-400 block mb-1">Vehicle Reg. Number (Optional):</label>
+          <label class="text-[11px] font-medium text-slate-400 block mb-1">
+            Vehicle Reg. Number <span class="text-slate-500 font-normal">(Sample: DL 1C AB 1234 - edit to update)</span>:
+          </label>
           <input type="text" id="vehicleInput" value="DL 1C AB 1234" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
         </div>
         <div>
-          <label class="text-[11px] font-medium text-slate-400 block mb-1">Challan / Notice ID (Optional):</label>
+          <label class="text-[11px] font-medium text-slate-400 block mb-1">
+            Challan / Notice ID <span class="text-slate-500 font-normal">(Sample: DL89230192348 - edit to update)</span>:
+          </label>
           <input type="text" id="challanInput" value="DL89230192348" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
         </div>
       </div>
