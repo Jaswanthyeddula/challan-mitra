@@ -192,7 +192,8 @@ console.log('====================================================\n');
   );
 
   assert(
-    mismatchResult.recommendation.includes('Verify original camera evidence'),
+    mismatchResult.recommendation.includes('Potential vehicle identification discrepancy detected') &&
+    mismatchResult.recommendation.includes('verification of the original camera'),
     'Test 6.4: Recommendation advises verification of original camera evidence under Rule 50 CMVR'
   );
 

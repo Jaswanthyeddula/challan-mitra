@@ -19,7 +19,7 @@
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=2.5">
+  <link rel="stylesheet" href="styles.css?v=3.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -341,6 +341,18 @@
                 <span id="challanOcrStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
               </div>
               <input type="text" id="challanDetectedPlate" placeholder="Auto-detected or enter plate" class="w-full font-mono text-amber-300 font-bold bg-slate-900 border border-slate-800 focus:border-amber-500 rounded px-2 py-1 text-xs outline-none" oninput="onPlateManualEdit()">
+              <p class="text-[9px] text-slate-400 flex items-center justify-between">
+                <span>✏️ Tap above to manually edit/correct if OCR misreads.</span>
+              </p>
+
+              <!-- Live Evidence Processing Pipeline Status -->
+              <div id="challanStepper" class="mt-2 p-2 rounded bg-slate-900/80 border border-slate-800 space-y-1 text-[10px] font-mono">
+                <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mb-0.5">Evidence Status:</div>
+                <div id="step_c_upload" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 1. Awaiting file upload</div>
+                <div id="step_c_proc" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 2. Optical image processing (WASM OCR)</div>
+                <div id="step_c_plate" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 3. Registration plate detection</div>
+                <div id="step_c_class" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 4. Vehicle category & color observed</div>
+              </div>
             </div>
           </div>
         </div>
@@ -399,6 +411,18 @@
                 <span id="vehicleOcrStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
               </div>
               <input type="text" id="vehicleDetectedPlate" placeholder="Auto-detected or enter plate" class="w-full font-mono text-blue-300 font-bold bg-slate-900 border border-slate-800 focus:border-blue-500 rounded px-2 py-1 text-xs outline-none" oninput="onPlateManualEdit()">
+              <p class="text-[9px] text-slate-400 flex items-center justify-between">
+                <span>✏️ Tap above to manually edit/correct if OCR misreads.</span>
+              </p>
+
+              <!-- Live Evidence Processing Pipeline Status -->
+              <div id="vehicleStepper" class="mt-2 p-2 rounded bg-slate-900/80 border border-slate-800 space-y-1 text-[10px] font-mono">
+                <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mb-0.5">Evidence Status:</div>
+                <div id="step_v_upload" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 1. Awaiting file upload</div>
+                <div id="step_v_proc" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 2. Optical image processing (WASM OCR)</div>
+                <div id="step_v_plate" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 3. Registration plate detection</div>
+                <div id="step_v_class" class="flex items-center gap-1.5 text-slate-500"><span class="w-1.5 h-1.5 rounded-full bg-slate-600"></span> 4. Actual vehicle category & color observed</div>
+              </div>
             </div>
           </div>
         </div>
@@ -516,14 +540,111 @@
       </div>
 
       <!-- Live Multi-Attribute Forensic Evidence Comparison Result Card -->
-      <div id="plateComparisonCard" class="hidden p-4 rounded-xl bg-slate-950 border border-blue-500/40 space-y-3 shadow-lg">
-        <div class="flex items-center justify-between border-b border-slate-850 pb-2">
-          <span class="text-xs font-bold text-blue-300 flex items-center gap-1.5">
-            <span>⚖️</span> Forensic Evidence Discrepancy Analysis (Vehicle & Registration Check)
-          </span>
-          <span id="comparisonStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
-            DISCREPANCY DETECTED
-          </span>
+      <div id="plateComparisonCard" class="hidden p-4 rounded-xl bg-slate-950 border border-blue-500/40 space-y-4 shadow-xl">
+        
+        <!-- Header with Dynamic Mode & Status Badges -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div class="space-y-0.5">
+            <span class="text-xs font-bold text-blue-300 flex items-center gap-1.5">
+              <span>⚖️</span> Forensic Evidence Discrepancy Analysis (Vehicle & Registration Check)
+            </span>
+            <div id="comparisonModeDesc" class="text-[10px] text-slate-400">
+              Comparing traffic violation camera capture against physical vehicle inspection proof
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="comparisonModeBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono">
+              LIVE EVIDENCE ANALYSIS
+            </span>
+            <span id="comparisonStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
+              DISCREPANCY DETECTED
+            </span>
+          </div>
+        </div>
+
+        <!-- Evidence Pipeline Progress Bar -->
+        <div id="comparisonPipelineStatus" class="p-2 rounded bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-400 font-semibold flex items-center gap-2">
+          <span>✅</span>
+          <span id="comparisonPipelineStatusText">Comparison completed: 4 evidentiary attributes cross-verified against Motor Vehicles Act standards.</span>
+        </div>
+
+        <!-- 3. Improved Side-by-Side Visual Comparison Gallery -->
+        <div class="space-y-1.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 block">Side-by-Side Visual Comparison</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            
+            <!-- Left: Challan Camera Record -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/30 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                  <span>📷</span> 1. Challan Camera Snapshot
+                </span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">Violation Capture</span>
+              </div>
+              <div id="compChallanImgContainer" class="w-full h-36 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center relative">
+                <img id="compChallanImg" src="" alt="Challan Camera Capture" class="max-h-full max-w-full object-contain hidden" />
+                <span id="compChallanNoImg" class="text-xs text-slate-500 font-mono">No Image Uploaded</span>
+              </div>
+              <div class="space-y-1.5 text-xs pt-1 font-mono">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Camera Plate:</span>
+                  <div class="inline-flex items-center px-2 py-0.5 rounded bg-white text-slate-950 font-bold text-xs tracking-wider border border-slate-300">
+                    <span class="text-[8px] bg-blue-600 text-white px-1 py-0.2 rounded-sm mr-1 font-bold">IND</span>
+                    <span id="compChallanPlateText" class="text-amber-900 font-black">—</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Vehicle Body:</span>
+                  <span id="compChallanTypeBadge" class="font-bold text-amber-300">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Vehicle Color:</span>
+                  <span id="compChallanColorBadge" class="font-bold text-amber-300">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Actual Vehicle / RC Proof -->
+            <div class="p-3 rounded-xl bg-slate-900/80 border border-blue-500/30 space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-blue-300 flex items-center gap-1.5">
+                  <span>🚗</span> 2. Actual Vehicle & RC Proof
+                </span>
+                <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20">Physical Vehicle</span>
+              </div>
+              <div id="compVehicleImgContainer" class="w-full h-36 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center relative">
+                <img id="compVehicleImg" src="" alt="Actual Registered Vehicle" class="max-h-full max-w-full object-contain hidden" />
+                <span id="compVehicleNoImg" class="text-xs text-slate-500 font-mono">No Image Uploaded</span>
+              </div>
+              <div class="space-y-1.5 text-xs pt-1 font-mono">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Physical HSRP Plate:</span>
+                  <div class="inline-flex items-center px-2 py-0.5 rounded bg-white text-slate-950 font-bold text-xs tracking-wider border border-slate-300">
+                    <span class="text-[8px] bg-blue-600 text-white px-1 py-0.2 rounded-sm mr-1 font-bold">IND</span>
+                    <span id="compVehiclePlateText" class="text-blue-900 font-black">—</span>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Vehicle Body:</span>
+                  <span id="compVehicleTypeBadge" class="font-bold text-blue-300">—</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400 font-sans">Vehicle Color:</span>
+                  <span id="compVehicleColorBadge" class="font-bold text-blue-300">—</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Differences Detected Callout Banner -->
+        <div id="compDifferencesBanner" class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+          <span class="text-[10px] font-mono uppercase text-slate-400 block font-bold">Detected Differences Summary</span>
+          <div id="compDiffTags" class="flex flex-wrap gap-2 text-xs">
+            <!-- Dynamic tags injected by JS -->
+          </div>
+          <div id="plateDiffExplanation" class="text-xs text-slate-300 font-mono pt-0.5"></div>
         </div>
 
         <!-- Multi-Attribute Comparison Table -->
@@ -540,82 +661,38 @@
             <tbody class="divide-y divide-slate-800/60 font-mono text-slate-200">
               <tr>
                 <td class="py-2 pr-3 text-slate-400 font-sans font-medium">1. Registration Mark</td>
-                <td id="tblChallanPlate" class="py-2 pr-3 font-bold text-amber-300">AP XX XX 1234</td>
-                <td id="tblVehiclePlate" class="py-2 pr-3 font-bold text-blue-300">AP XX XX 1284</td>
-                <td id="tblPlateFinding" class="py-2 font-bold text-rose-400">Possible OCR mismatch ('3' vs '8')</td>
+                <td id="tblChallanPlate" class="py-2 pr-3 font-bold text-amber-300">—</td>
+                <td id="tblVehiclePlate" class="py-2 pr-3 font-bold text-blue-300">—</td>
+                <td id="tblPlateFinding" class="py-2 font-bold text-slate-400">Awaiting plate input</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 text-slate-400 font-sans font-medium">2. Vehicle Classification</td>
-                <td id="tblChallanType" class="py-2 pr-3 text-amber-300">Four-Wheeler (Car/Sedan)</td>
-                <td id="tblVehicleType" class="py-2 pr-3 text-blue-300">Two-Wheeler (Scooter/Bike)</td>
-                <td id="tblTypeFinding" class="py-2 font-bold text-rose-400">Statutory Class Mismatch (Rule 50 CMVR)</td>
+                <td id="tblChallanType" class="py-2 pr-3 text-amber-300">—</td>
+                <td id="tblVehicleType" class="py-2 pr-3 text-blue-300">—</td>
+                <td id="tblTypeFinding" class="py-2 font-bold text-slate-400">Awaiting classification</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 text-slate-400 font-sans font-medium">3. Vehicle Color</td>
-                <td id="tblChallanColor" class="py-2 pr-3 text-amber-300">Red</td>
-                <td id="tblVehicleColor" class="py-2 pr-3 text-blue-300">White</td>
-                <td id="tblColorFinding" class="py-2 font-bold text-amber-400">Color Discrepancy</td>
+                <td id="tblChallanColor" class="py-2 pr-3 text-amber-300">—</td>
+                <td id="tblVehicleColor" class="py-2 pr-3 text-blue-300">—</td>
+                <td id="tblColorFinding" class="py-2 font-bold text-slate-400">Awaiting color</td>
               </tr>
               <tr>
                 <td class="py-2 pr-3 text-slate-400 font-sans font-medium">4. Vahan RC Status</td>
                 <td class="py-2 pr-3 text-slate-400 font-sans">Automated ANPR Citation</td>
                 <td id="tblRcStatus" class="py-2 pr-3 text-emerald-400 font-sans">Form 23 Attached</td>
-                <td class="py-2 font-bold text-emerald-400">Official Record Corroborated</td>
+                <td id="tblRcFinding" class="py-2 font-bold text-emerald-400">Official Record Corroborated</td>
               </tr>
               <tr class="bg-slate-900/60">
                 <td class="py-2.5 pr-3 text-slate-300 font-sans font-bold">Court Recommendation</td>
                 <td id="tblRecommendation" colspan="3" class="py-2.5 text-slate-200 font-sans font-medium">
-                  Verify original camera evidence under Rule 50 CMVR and Section 63 BSA 2023. Dismiss notice based on visual classification mismatch.
+                  Potential vehicle identification discrepancy detected. Request verification of the original camera photograph and supporting registration records.
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <!-- Visual HSRP Plate Diff -->
-        <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
-          <span class="text-[10px] font-mono uppercase text-slate-400 block">Visual Optical Diff (HSRP Format)</span>
-          <div class="flex flex-wrap items-center gap-4">
-            <div>
-              <span class="text-[10px] text-slate-400 block mb-1">Challan Camera Plate:</span>
-              <div id="plateVisualChallan" class="inline-flex items-center px-3 py-1.5 rounded bg-white text-slate-950 font-mono font-black text-sm tracking-widest border border-slate-300 shadow">
-                <span class="text-[9px] bg-blue-600 text-white px-1 py-0.5 rounded-sm mr-1.5 font-bold">IND</span>
-                <span id="plateVisualChallanText">AP 29 BD 1234</span>
-              </div>
-            </div>
-            <div>
-              <span class="text-[10px] text-slate-400 block mb-1">Your Registered Plate:</span>
-              <div id="plateVisualVehicle" class="inline-flex items-center px-3 py-1.5 rounded bg-white text-slate-950 font-mono font-black text-sm tracking-widest border border-slate-300 shadow">
-                <span class="text-[9px] bg-blue-600 text-white px-1 py-0.5 rounded-sm mr-1.5 font-bold">IND</span>
-                <span id="plateVisualVehicleText">AP 29 BD 1284</span>
-              </div>
-            </div>
-          </div>
-          <div id="plateDiffExplanation" class="text-[11px] text-amber-300 font-mono pt-1"></div>
-        </div>
-      </div>
-
-        <!-- Visual HSRP Plate Diff -->
-        <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
-          <span class="text-[10px] font-mono uppercase text-slate-400 block">Visual Optical Diff (HSRP Format)</span>
-          <div class="flex flex-wrap items-center gap-4">
-            <div>
-              <span class="text-[10px] text-slate-400 block mb-1">Challan Camera Plate:</span>
-              <div id="plateVisualChallan" class="inline-flex items-center px-3 py-1.5 rounded bg-white text-slate-950 font-mono font-black text-sm tracking-widest border border-slate-300 shadow">
-                <span class="text-[9px] bg-blue-600 text-white px-1 py-0.5 rounded-sm mr-1.5 font-bold">IND</span>
-                <span id="plateVisualChallanText">AP 29 BD 1234</span>
-              </div>
-            </div>
-            <div>
-              <span class="text-[10px] text-slate-400 block mb-1">Uploaded Vehicle Plate:</span>
-              <div id="plateVisualVehicle" class="inline-flex items-center px-3 py-1.5 rounded bg-white text-slate-950 font-mono font-black text-sm tracking-widest border border-slate-300 shadow">
-                <span class="text-[9px] bg-blue-600 text-white px-1 py-0.5 rounded-sm mr-1.5 font-bold">IND</span>
-                <span id="plateVisualVehicleText">AP 29 BD 1284</span>
-              </div>
-            </div>
-          </div>
-          <div id="plateDiffExplanation" class="text-[11px] text-amber-300 font-mono pt-1"></div>
-        </div>
       </div>
 
       <!-- Non-Compulsory Warning / Advisory Notice -->
@@ -790,6 +867,6 @@
 
   </main>
 
-  <script src="app.js?v=2.5"></script>
+  <script src="app.js?v=3.0"></script>
 </body>
 </html>
