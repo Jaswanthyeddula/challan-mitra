@@ -61,31 +61,31 @@ app.get('/api/presets/:id', (req, res) => {
 // Local Rule-Based Legal Engine (Runs 100% Offline with Zero API Keys)
 function localLegalTriage(transcript, vehicleNumber, challanNumber) {
   const text = (transcript || '').toLowerCase();
-  const vNum = (vehicleNumber && vehicleNumber.trim().length > 0) ? vehicleNumber.trim() : 'Vehicle Pending Verification';
-  const cNum = (challanNumber && challanNumber.trim().length > 0) ? challanNumber.trim() : 'E-CHALLAN-PENDING';
+  const vNum = (vehicleNumber && vehicleNumber.trim().length > 0) ? vehicleNumber.trim() : '[Vehicle Reg. Number]';
+  const cNum = (challanNumber && challanNumber.trim().length > 0) ? challanNumber.trim() : '[Notice ID]';
   
-  // Scenario 1: Emergency Vehicle / Ambulance Yield
-  if (text.includes('ambulance') || text.includes('hospital') || text.includes('emergency') || text.includes('patient') || text.includes('rasta') || text.includes('side')) {
+  // Scenario 1: Emergency Vehicle / Ambulance Yield (Tight compound check)
+  if (text.includes('ambulance') || (text.includes('emergency') && (text.includes('patient') || text.includes('hospital') || text.includes('siren')))) {
     return {
       challan_details: {
         notice_number: cNum,
         vehicle_number: vNum,
-        location: "Traffic Intersection, New Delhi",
+        location: "[Incident Location as per Notice]",
         alleged_offense: "Violation of Mandatory Traffic Sign (Red Light Jump)",
         offense_section: "Section 119, Motor Vehicles Act 1988",
         penalty_amount: 1000,
-        date_time: new Date().toLocaleString('en-IN')
+        date_time: "[Incident Date/Time as per Notice]"
       },
       legal_analysis: {
-        dispute_validity: "STRONG_GROUNDS",
+        dispute_validity: "POSSIBLE_STATUTORY_DEFENSE_GROUNDS",
         statutory_defense_sections: [
-          "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty of driver to allow free passage to emergency vehicles)",
-          "Regulation 27, Motor Vehicles (Driving) Regulations 2017 (Emergency vehicles right-of-way priority)",
-          "Doctrine of Necessity (Section 81 Indian Penal Code / Section 35 Bharatiya Nyaya Sanhita 2023)"
+          "Section 194E, Motor Vehicles Act 1988 (as amended in 2019) - Mandatory statutory duty of driver to allow free passage to emergency vehicles",
+          "Regulation 27, Motor Vehicles (Driving) Regulations 2017 - Duty of driver on approach of emergency vehicle to draw to side and stop",
+          "Doctrine of Necessity (Section 81 Indian Penal Code, 1860 / Section 19 Bharatiya Nyaya Sanhita, 2023 - Act done to avert imminent harm to life)"
         ],
-        defense_summary: "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed passage of an active emergency ambulance.",
-        spoken_hindi: "Aapka case ambulance ko rasta dene ka hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena anivarya tha. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
-        recommended_action: "Submit this draft petition with your statement on vcourts.gov.in."
+        defense_summary: "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed transit of an active emergency ambulance.",
+        spoken_hindi: "Aapka case ambulance ko rasta dene ka hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya tha. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+        recommended_action: "Submit this draft petition with your statement and any dashcam or GPS evidence on vcourts.gov.in."
       },
       court_petition: {
         forum: "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
@@ -95,31 +95,32 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         grounds: [
           `1. That the impugned notice alleges violation of Section 119 of the Motor Vehicles Act 1988 against vehicle ${vNum}.`,
           `2. That as stated by the applicant: "${transcript}".`,
-          `3. That under Section 194E of the Motor Vehicles Act, failure to yield to an emergency vehicle carrying patients is an offense punishable with fine/imprisonment.`,
-          `4. That the crossing occurred solely under statutory duty to clear the corridor for the emergency ambulance in good faith under Section 81 IPC / Section 35 BNS.`
+          `3. That under Section 194E of the Motor Vehicles Act, failure to yield to an emergency vehicle carrying patients is an offense punishable with fine up to ₹10,000 and/or imprisonment.`,
+          `4. That furthermore, Regulation 27 of the Motor Vehicles (Driving) Regulations 2017 mandates drawing to the side of the road to allow free passage to emergency vehicles.`,
+          `5. That the crossing occurred solely under statutory duty to clear the corridor for the emergency ambulance in good faith under Section 81 IPC / Section 19 BNS 2023.`
         ],
         prayer: `WHEREFORE, it is prayed that this Hon'ble Court may be pleased to accept the defense under Section 194E and dismiss Notice No. ${cNum}.`
       }
     };
   }
 
-  // Scenario 2: Camera Plate OCR Mismatch / Vehicle Mismatch
-  if (text.includes('camera') || text.includes('plate') || text.includes('number') || text.includes('scooter') || text.includes('car') || text.includes('photo') || text.includes('galat') || text.includes('mismatch')) {
+  // Scenario 2: Camera Plate OCR Mismatch / Vehicle Mismatch (Compound check)
+  if ((text.includes('camera') || text.includes('plate') || text.includes('number plate') || text.includes('anpr')) && (text.includes('mismatch') || text.includes('glitch') || text.includes('wrong') || text.includes('galat') || text.includes('scooter') || text.includes('car') || text.includes('do-pahiya'))) {
     return {
       challan_details: {
         notice_number: cNum,
         vehicle_number: vNum,
-        location: "Arterial Corridor ANPR Camera, New Delhi",
+        location: "[Incident Location as per Notice]",
         alleged_offense: "Automated Camera Speed / Lane Violation",
         offense_section: "Section 183 / Section 119, Motor Vehicles Act 1988",
         penalty_amount: 2000,
-        date_time: new Date().toLocaleString('en-IN')
+        date_time: "[Incident Date/Time as per Notice]"
       },
       legal_analysis: {
-        dispute_validity: "PATENT_CLERICAL_ERROR",
+        dispute_validity: "POSSIBLE_CLERICAL_ERROR",
         statutory_defense_sections: [
-          "Rule 50, Central Motor Vehicles Rules (CMVR) 1989 (Standard registration display marks)",
-          "Section 65B Indian Evidence Act / Section 63 BSA (Evidentiary electronic capture authentication)"
+          "Rule 50, Central Motor Vehicles Rules (CMVR) 1989 (Standard registration display markings)",
+          "Section 65B Indian Evidence Act, 1872 / Section 63 BSA, 2023 (Evidentiary electronic capture authentication)"
         ],
         defense_summary: "The automated camera transcription suffered an optical character recognition (OCR) mismatch, incorrectly attributing an infraction committed by an unrelated vehicle.",
         spoken_hindi: "Camera ne number plate padhne mein galti ki hai. Humne clerical error ke aadhar par challan radd karne ke liye Virtual Court draft petition taiyar kar di hai.",
@@ -141,25 +142,25 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
     };
   }
 
-  // Scenario 3: Amber / Yellow Light Signal Trap
-  if (text.includes('yellow') || text.includes('peeli') || text.includes('timer') || text.includes('light') || text.includes('signal') || text.includes('brake') || text.includes('stop')) {
+  // Scenario 3: Amber / Yellow Light Signal Trap (Compound check)
+  if (text.includes('yellow light') || text.includes('peeli light') || text.includes('amber') || ((text.includes('signal') || text.includes('light')) && (text.includes('timer') || text.includes('dilemma') || text.includes('sudden') || text.includes('clearance') || text.includes('abrupt')))) {
     return {
       challan_details: {
         notice_number: cNum,
         vehicle_number: vNum,
-        location: "Traffic Signal Junction, New Delhi",
+        location: "[Incident Location as per Notice]",
         alleged_offense: "Stop Line / Traffic Signal Disobedience",
         offense_section: "Section 119, Motor Vehicles Act 1988",
         penalty_amount: 1000,
-        date_time: new Date().toLocaleString('en-IN')
+        date_time: "[Incident Date/Time as per Notice]"
       },
       legal_analysis: {
-        dispute_validity: "TECHNICAL_SIGNAL_DEFECT",
+        dispute_validity: "POSSIBLE_TECHNICAL_SIGNAL_DEFECT",
         statutory_defense_sections: [
-          "Indian Roads Congress Guidelines (IRC:93-1985 / IRC:SP:12: Guidelines on Traffic Signal Clearance Intervals)",
+          "Indian Roads Congress Guidelines (IRC:93-1985: Guidelines on Design & Installation of Road Traffic Signals - Amber clearance intervals)",
           "Section 119 MV Act read with Regulation 6, Motor Vehicles (Driving) Regulations 2017"
         ],
-        defense_summary: "The traffic signal exhibited an abrupt amber-to-red transition in violation of IRC:93-1985 standards, forcing an unavoidable dilemma zone where sudden braking risked collision.",
+        defense_summary: "The traffic signal exhibited an abrupt amber-to-red transition in violation of IRC:93-1985 standards, forcing an unavoidable dilemma zone where sudden braking risked rear-end collision.",
         spoken_hindi: "Signal ki peeli light ka samay niyamit IRC standard se kam tha. Sudden brake lagana khatarnaak tha. Is technical vajah par draft petition taiyar hai.",
         recommended_action: "Submit draft petition requesting verification of signal cycle timing on vcourts.gov.in."
       },
@@ -169,31 +170,31 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         applicant: "Registered Owner / Driver",
         vehicle_details: `Vehicle bearing Reg. No. ${vNum}`,
         grounds: [
-          `1. That the applicant was issued notice under Section 119 of the Motor Vehicles Act 1988.`,
+          `1. That the applicant was issued notice under Section 119 of the Motor Vehicles Act 1988 for vehicle ${vNum}.`,
           `2. That the applicant states: "${transcript}".`,
           `3. That under Indian Roads Congress IRC:93-1985 standards, traffic signals must provide adequate amber clearance intervals to eliminate dilemma zones.`,
-          `4. That safe deceleration was physically impossible without creating imminent risk of rear-end collision.`
+          `4. That safe deceleration was physically impossible without creating imminent risk of rear-end collision with following vehicles.`
         ],
         prayer: `WHEREFORE, it is prayed that this Hon'ble Court may direct inspection of signal timing logs and dismiss Notice No. ${cNum}.`
       }
     };
   }
 
-  // General Driver Dispute
+  // General Driver Dispute (Fallback for all other statements)
   return {
     challan_details: {
       notice_number: cNum,
       vehicle_number: vNum,
-      location: "Municipal Territory, New Delhi",
-      alleged_offense: "Disobedience of Traffic Direction",
+      location: "[Incident Location as per Notice]",
+      alleged_offense: "Disobedience of Traffic Direction / Notice Contest",
       offense_section: "Section 119, Motor Vehicles Act 1988",
       penalty_amount: 1000,
-      date_time: new Date().toLocaleString('en-IN')
+      date_time: "[Incident Date/Time as per Notice]"
     },
     legal_analysis: {
-      dispute_validity: "BONA_FIDE_DISPUTE",
+      dispute_validity: "POSSIBLE_GENERAL_DISPUTE_GROUNDS",
       statutory_defense_sections: [
-        "Section 119 Motor Vehicles Act read with Principles of Natural Justice",
+        "Section 119 Motor Vehicles Act 1988 read with Principles of Natural Justice",
         "Rule 115 Central Motor Vehicles Rules 1989"
       ],
       defense_summary: "The applicant asserts that the alleged infraction was not committed willfully and requests judicial review before the Virtual Magistrate.",
@@ -206,7 +207,7 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
       applicant: "Registered Owner / Driver",
       vehicle_details: `Vehicle bearing Reg. No. ${vNum}`,
       grounds: [
-        `1. That the impugned notice alleges violation of Section 119 MV Act.`,
+        `1. That the impugned notice alleges violation under Section 119 MV Act against vehicle ${vNum}.`,
         `2. That the applicant categorically states: "${transcript}".`,
         `3. That there was no deliberate or reckless non-compliance by the applicant.`,
         `4. That the applicant is entitled to contest the mechanical capture before this Hon'ble Court.`
@@ -253,9 +254,9 @@ app.post('/api/triage', async (req, res) => {
 Analyze the following citizen transcript regarding an automated traffic e-challan notice.
 CRITICAL LEGAL RULES:
 1. Section 119 of the Motor Vehicles Act is the ALLEGED OFFENSE section for disobedient driving / jumping red lights. It is NEVER the defense.
-2. If the user was giving way to an emergency ambulance, the statutory defense is: Section 194E of the Motor Vehicles (Amendment) Act 2019 (duty to allow free passage to emergency vehicles) read with Regulation 27 of the Motor Vehicles (Driving) Regulations 2017, and the Doctrine of Necessity (Section 81 IPC / Section 35 BNS).
+2. If the user was giving way to an emergency ambulance, the statutory defense is: Section 194E of the Motor Vehicles Act 1988 (as amended in 2019 - duty to allow free passage to emergency vehicles) read with Regulation 27 of the Motor Vehicles (Driving) Regulations 2017, and the Doctrine of Necessity (Section 81 IPC / Section 19 BNS 2023).
 3. If the camera misread the license plate, the defense is Optical Character Recognition (OCR) clerical transcription error / vehicle classification mismatch under Rule 50 CMVR.
-4. If amber light duration was too brief, the defense is non-compliance with Indian Roads Congress Guidelines (IRC:93-1985, Clause 7.3) regarding signal dilemma zones.
+4. If amber light duration was too brief, the defense is non-compliance with Indian Roads Congress Guidelines (IRC:93-1985) regarding signal dilemma zones.
 5. Clarify that this is a DRAFT DISPUTE PETITION for the Virtual Court (vcourts.gov.in), not an automated filing.
 
 Return ONLY a valid JSON object matching this exact schema:
@@ -270,7 +271,7 @@ Return ONLY a valid JSON object matching this exact schema:
     "date_time": string
   },
   "legal_analysis": {
-    "dispute_validity": "STRONG_GROUNDS" | "PATENT_CLERICAL_ERROR" | "TECHNICAL_SIGNAL_DEFECT" | "INSUFFICIENT_GROUNDS",
+    "dispute_validity": "POSSIBLE_STATUTORY_DEFENSE_GROUNDS" | "POSSIBLE_CLERICAL_ERROR" | "POSSIBLE_TECHNICAL_SIGNAL_DEFECT" | "POSSIBLE_GENERAL_DISPUTE_GROUNDS",
     "statutory_defense_sections": [string],
     "defense_summary": string,
     "spoken_hindi": string,
