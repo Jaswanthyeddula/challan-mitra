@@ -141,6 +141,18 @@
             <span id="micLabel" class="text-[10px] uppercase font-extrabold mt-1">Tap To Speak</span>
           </button>
         </div>
+
+        <!-- Live Audio Input Level Meter -->
+        <div id="audioMeterContainer" class="hidden w-48 mt-3 space-y-1">
+          <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <span>Mic Volume:</span>
+            <span id="audioLevelText">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+            <div id="audioLevelBar" class="h-full bg-emerald-400 transition-all duration-75" style="width: 0%"></div>
+          </div>
+        </div>
+
         <p id="voiceStatusText" class="text-xs text-slate-400 mt-4 font-mono">Microphone Ready • Click to start speech recognition</p>
       </div>
 
