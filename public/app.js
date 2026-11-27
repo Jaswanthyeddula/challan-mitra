@@ -96,63 +96,120 @@ async function loadPreset(presetId) {
   }
 }
 
-// 3. Speech Recognition (Speech-to-Text)
+// 3. Bulletproof Speech Recognition (Speech-to-Text)
+let currentSpeechLang = 'en-IN'; // Default to Indian English/Hinglish (understands Indian speech + transit terms)
+
+function setSpeechLang(lang) {
+  currentSpeechLang = lang;
+  const enBtn = document.getElementById('langEnBtn');
+  const hiBtn = document.getElementById('langHiBtn');
+  if (lang === 'en-IN') {
+    if (enBtn) enBtn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
+    if (hiBtn) hiBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
+  } else {
+    if (enBtn) enBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
+    if (hiBtn) hiBtn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
+  }
+  document.getElementById('voiceStatusText').textContent = `Language switched to ${lang === 'en-IN' ? 'Hinglish / Indian English' : 'Hindi'}. Click mic to speak.`;
+}
+
 function initSpeechRecognition() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
     console.warn('SpeechRecognition API not natively supported in this browser.');
-    document.getElementById('voiceStatusText').textContent = 'Voice recognition not supported in browser; type in box or use Presets.';
+    const statusText = document.getElementById('voiceStatusText');
+    if (statusText) statusText.textContent = 'Voice recognition not supported in browser; please use Chrome/Edge or Presets.';
     return;
   }
-
-  speechRecognizer = new SpeechRecognition();
-  speechRecognizer.continuous = false;
-  speechRecognizer.interimResults = true;
-  speechRecognizer.lang = 'hi-IN'; // Optimized for Hindi / Indian English code-mixing
-
-  speechRecognizer.onstart = () => {
-    isRecording = true;
-    document.getElementById('micButton').classList.add('mic-recording');
-    document.getElementById('micPulseRing').classList.remove('hidden');
-    document.getElementById('micLabel').textContent = 'Listening...';
-    document.getElementById('voiceStatusText').textContent = 'Listening to your voice... Speak your problem in Hindi/English.';
-  };
-
-  speechRecognizer.onresult = (event) => {
-    let transcript = '';
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      transcript += event.results[i][0].transcript;
-    }
-    document.getElementById('transcriptInput').value = transcript;
-  };
-
-  speechRecognizer.onerror = (event) => {
-    console.warn('Speech recognition error:', event.error);
-    stopRecording();
-    document.getElementById('voiceStatusText').textContent = `Speech error: ${event.error}. You can also use the Presets above.`;
-  };
-
-  speechRecognizer.onend = () => {
-    stopRecording();
-    document.getElementById('voiceStatusText').textContent = 'Speech captured. Click "Draft Virtual Court Petition" below.';
-  };
 }
 
 function toggleVoiceRecording() {
-  if (!speechRecognizer) {
-    showAlert('Speech recognition is not supported in this browser. Please use the Presets above or type directly.', 'warning');
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    showAlert('Speech recognition is not supported in this browser. Please use Chrome or Edge.', 'warning');
     return;
   }
 
-  if (isRecording) {
-    speechRecognizer.stop();
-    stopRecording();
-  } else {
+  // If already recording, stop cleanly
+  if (isRecording && speechRecognizer) {
     try {
-      speechRecognizer.start();
+      speechRecognizer.stop();
     } catch (e) {
-      console.warn('Recognizer start error:', e);
+      console.warn(e);
     }
+    stopRecording();
+    return;
+  }
+
+  // Create fresh instance to prevent stale state bugs
+  try {
+    speechRecognizer = new SpeechRecognition();
+    speechRecognizer.continuous = true;
+    speechRecognizer.interimResults = true;
+    speechRecognizer.lang = currentSpeechLang;
+
+    speechRecognizer.onstart = () => {
+      isRecording = true;
+      const btn = document.getElementById('micButton');
+      const ring = document.getElementById('micPulseRing');
+      const label = document.getElementById('micLabel');
+      const statusText = document.getElementById('voiceStatusText');
+
+      if (btn) btn.classList.add('mic-recording');
+      if (ring) ring.classList.remove('hidden');
+      if (label) label.textContent = 'Listening...';
+      if (statusText) statusText.innerHTML = `<span class="text-amber-400 font-bold animate-pulse">● Listening now...</span> Speak your problem clearly into your mic.`;
+    };
+
+    speechRecognizer.onresult = (event) => {
+      let fullTranscript = '';
+      let interimTranscript = '';
+
+      for (let i = 0; i < event.results.length; ++i) {
+        if (event.results[i].isFinal) {
+          fullTranscript += event.results[i][0].transcript + ' ';
+        } else {
+          interimTranscript += event.results[i][0].transcript;
+        }
+      }
+
+      const combined = (fullTranscript + interimTranscript).trim();
+      const input = document.getElementById('transcriptInput');
+      if (input && combined.length > 0) {
+        input.value = combined;
+        // Visual indicator that text was received
+        input.classList.add('border-amber-500');
+        setTimeout(() => input.classList.remove('border-amber-500'), 800);
+      }
+    };
+
+    speechRecognizer.onerror = (event) => {
+      console.warn('Speech recognition error:', event.error);
+      stopRecording();
+      const statusText = document.getElementById('voiceStatusText');
+
+      if (event.error === 'not-allowed') {
+        showAlert('Microphone permission blocked. Please click the lock or camera icon in Chrome\'s URL bar and set Microphone to "Allow".', 'error');
+        if (statusText) statusText.textContent = 'Mic permission blocked in browser. Click Allow in URL bar.';
+      } else if (event.error === 'no-speech') {
+        if (statusText) statusText.textContent = 'No speech detected. Please speak closer to your microphone and try again.';
+      } else {
+        if (statusText) statusText.textContent = `Speech note: ${event.error}. You can also type or use the Presets above.`;
+      }
+    };
+
+    speechRecognizer.onend = () => {
+      stopRecording();
+      const statusText = document.getElementById('voiceStatusText');
+      if (statusText) statusText.textContent = 'Voice captured! Click "Draft Virtual Court Petition" below.';
+    };
+
+    speechRecognizer.start();
+
+  } catch (err) {
+    console.error('Failed to start speech recognizer:', err);
+    stopRecording();
+    showAlert('Could not start microphone: ' + err.message, 'warning');
   }
 }
 
