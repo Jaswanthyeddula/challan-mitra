@@ -72,9 +72,25 @@ ChallanMitra accurately distinguishes between the alleged infraction and statuto
 
 | Case Scenario | Alleged Violation Notice | Statutory Legal Defense Ground |
 | :--- | :--- | :--- |
-| **1. Emergency Vehicle Yield** | **Section 119, MV Act 1988** *(Disobedience of mandatory traffic sign / red light)* | **Section 194E, MV (Amendment) Act 2019** *(Mandatory statutory duty of driver to allow free passage to emergency vehicles)* read with **Regulation 27, MV (Driving) Regulations 2017** & **Doctrine of Necessity (Sec 81 IPC / Sec 35 BNS)**. |
-| **2. Camera Plate OCR Glitch** | **Section 183 / Section 119, MV Act 1988** | **Patent Clerical Error under Rule 50, CMVR 1989** *(Photographic capture clearly depicts vehicle classification mismatch, e.g., car vs two-wheeler)*. |
-| **3. Amber Light Dilemma Trap** | **Section 119, MV Act 1988** | **IRC:93-1985 Guidelines (Indian Roads Congress)** *(Signal controller clearance interval &lt;1.5s created an unavoidable dilemma zone where stopping risked rear-end collision)*. |
+| **1. Emergency Vehicle Yield** | **Section 119, MV Act 1988** *(Disobedience of mandatory traffic sign / red light)* | **Section 194E, MV (Amendment) Act 2019** *(Mandatory statutory duty of driver to allow free passage to emergency vehicles)* read with **Regulation 27, MV (Driving) Regulations 2017** & **Doctrine of Necessity (Section 19 BNS / Section 81 IPC)**. |
+| **2. Camera Plate OCR Glitch** | **Section 183 / Section 119, MV Act 1988** | **Patent Clerical Error under Rule 50, CMVR 1989 & Section 63 BSA / Section 65B IEA** *(Multi-attribute forensic comparison: camera photo depicts vehicle classification mismatch, e.g., 4-wheeler car vs 2-wheeler scooter, or color discrepancy)*. |
+| **3. Amber Light Dilemma Trap** | **Section 119, MV Act 1988** | **IRC:93-1985 Guidelines (Indian Roads Congress)** *(Signal clearance interval &lt;1.5s created an unavoidable dilemma zone where abrupt braking risked rear-end collision)* read with **Regulation 6, MV (Driving) Regulations 2017**. |
+| **4. Obscured Road Sign** | **Section 119, MV Act 1988** | **Section 116(1), MV Act 1988** *(Statutory obligation of authorities to maintain visible road markings and non-obstructed traffic signs)*. |
+
+---
+
+## 📷 Forensic Evidence Upload & Multi-Attribute Verification
+
+ChallanMitra includes a client-side Evidence Upload Studio with zero API keys:
+
+1. **Operation-Specific Document Checklist**: Dynamically highlights required documents based on the chosen dispute (e.g. ANPR Glitch requires Challan Photo + Vehicle Photo + RC Document, while Emergency Corridor requires Dashcam Footage).
+2. **Multi-Attribute Vehicle Verification**: Traffic cameras don't just misread plates—they often photograph a 4-Wheeler Car and fine a 2-Wheeler Scooter owner. ChallanMitra cross-checks:
+   - Registration Mark (HSRP plate OCR via Tesseract.js WASM)
+   - Vehicle Body Classification (Section 2(21) vs 2(27) MV Act)
+   - Vehicle Body Color
+   - Vahan RC Record (Form 23)
+3. **Real In-Browser OCR**: Scans images on the client side without paid cloud APIs. Random non-vehicle images (such as certificates or receipts) are honestly marked as `No plate recognized` without fabricating false data.
+4. **Automated Annexures**: Generates formal court annexures (Annexure A to D) embedded directly in the Virtual Traffic Court petition.
 
 ---
 
