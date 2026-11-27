@@ -10,7 +10,7 @@
  * - Vernacular support in Hindi and Telugu
  */
 
-const { triageCase, classifyGrievance, STATUTORY_REGISTRY } = require('../lib/legalEngine');
+const { triageCase, classifyGrievance, STATUTORY_REGISTRY, comparePlates } = require('../lib/legalEngine');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -168,6 +168,39 @@ console.log('====================================================\n');
   assert(
     result.challan_details.vehicle_number === 'TS 07 FA 1111',
     'Test 5.2: Live user vehicle number is strictly respected'
+  );
+}
+
+// TEST 6: Automated Number-Plate Optical OCR Comparison (Evidence Verification)
+{
+  // Scenario 6A: Mismatch detection (3 vs 8 character confusion: AP 29 BD 1234 vs AP 29 BD 1284)
+  const mismatchResult = comparePlates("AP 29 BD 1234", "AP 29 BD 1284");
+
+  assert(
+    mismatchResult.isMismatch === true,
+    'Test 6.1: Plate mismatch correctly detected between AP 29 BD 1234 and AP 29 BD 1284'
+  );
+
+  assert(
+    mismatchResult.result === 'Possible mismatch detected',
+    'Test 6.2: Result wording is softened to "Possible mismatch detected"'
+  );
+
+  assert(
+    mismatchResult.hasOcrConfusion === true,
+    'Test 6.3: Optical character confusion pair (3 vs 8) is identified'
+  );
+
+  assert(
+    mismatchResult.recommendation.includes('Verify original camera evidence'),
+    'Test 6.4: Recommendation advises verification of original camera evidence under Rule 50 CMVR'
+  );
+
+  // Scenario 6B: Exact match
+  const matchResult = comparePlates("TS 09 AB 1234", "TS 09 AB 1234");
+  assert(
+    matchResult.isMismatch === false,
+    'Test 6.5: Exact match identified when plates are identical'
   );
 }
 

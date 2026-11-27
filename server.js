@@ -3,7 +3,7 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 
-const { triageCase } = require('./lib/legalEngine');
+const { triageCase, comparePlates } = require('./lib/legalEngine');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -55,6 +55,24 @@ app.get('/api/presets/:id', (req, res) => {
     status: 'success',
     source: 'stored_preset',
     data: preset
+  });
+});
+
+// Automated Optical Number-Plate Comparison Endpoint
+app.post('/api/evidence/compare', (req, res) => {
+  const { challanPlate, vehiclePlate } = req.body;
+  if (!challanPlate || !vehiclePlate) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Both challanPlate and vehiclePlate are required for comparison.'
+    });
+  }
+
+  const comparison = comparePlates(challanPlate, vehiclePlate);
+  res.json({
+    status: 'success',
+    source: 'local_optical_engine',
+    data: comparison
   });
 });
 
