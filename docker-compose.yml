@@ -1,0 +1,10 @@
+services:
+  challan-mitra:
+    build: .
+    container_name: challan-mitra-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    restart: unless-stopped

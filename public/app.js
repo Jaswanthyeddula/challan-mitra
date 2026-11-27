@@ -1,0 +1,426 @@
+// ChallanMitra Voice-First Driver Copilot Client Application
+
+let currentCaseData = null;
+let isRecording = false;
+let speechRecognizer = null;
+let isSpeakingTts = false;
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  checkBackendHealth();
+  initSpeechRecognition();
+});
+
+// 1. Check Backend Health & Key Status
+async function checkBackendHealth() {
+  try {
+    const res = await fetch('/api/health');
+    const data = await res.json();
+    const modeText = document.getElementById('backendModeText');
+    const notice = document.getElementById('apiKeyNotice');
+    
+    if (data.hasApiKey) {
+      modeText.textContent = 'Live AI Enabled';
+      modeText.previousElementSibling.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+      if (notice) {
+        notice.classList.add('hidden');
+      }
+    } else {
+      modeText.textContent = 'Offline Presets Active';
+      modeText.previousElementSibling.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+    }
+  } catch (err) {
+    console.warn('Backend health check error:', err);
+  }
+}
+
+// 2. Load Stored Preset (100% Offline with Zero API Keys)
+async function loadPreset(presetId) {
+  clearAlert();
+  try {
+    const res = await fetch(`/api/presets/${presetId}`);
+    const result = await res.json();
+    
+    if (result.status === 'success' && result.data) {
+      const preset = result.data;
+      
+      // Populate Inputs
+      document.getElementById('transcriptInput').value = preset.user_transcript;
+      document.getElementById('vehicleInput').value = preset.challan_details.vehicle_number;
+      document.getElementById('challanInput').value = preset.challan_details.notice_number;
+
+      // Render Results
+      renderCaseResults(preset);
+
+      // Play Spoken Vernacular Feedback
+      playHindiSpeech(preset.legal_analysis.spoken_hindi);
+      
+      // Smooth scroll to results
+      document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+    }
+  } catch (err) {
+    showAlert('Failed to load preset: ' + err.message, 'error');
+  }
+}
+
+// 3. Speech Recognition (Speech-to-Text)
+function initSpeechRecognition() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    console.warn('SpeechRecognition API not natively supported in this browser.');
+    document.getElementById('voiceStatusText').textContent = 'Voice recognition not supported in browser; type in box or use Presets.';
+    return;
+  }
+
+  speechRecognizer = new SpeechRecognition();
+  speechRecognizer.continuous = false;
+  speechRecognizer.interimResults = true;
+  speechRecognizer.lang = 'hi-IN'; // Optimized for Hindi / Indian English code-mixing
+
+  speechRecognizer.onstart = () => {
+    isRecording = true;
+    document.getElementById('micButton').classList.add('mic-recording');
+    document.getElementById('micPulseRing').classList.remove('hidden');
+    document.getElementById('micLabel').textContent = 'Listening...';
+    document.getElementById('voiceStatusText').textContent = 'Listening to your voice... Speak your problem in Hindi/English.';
+  };
+
+  speechRecognizer.onresult = (event) => {
+    let transcript = '';
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    document.getElementById('transcriptInput').value = transcript;
+  };
+
+  speechRecognizer.onerror = (event) => {
+    console.warn('Speech recognition error:', event.error);
+    stopRecording();
+    document.getElementById('voiceStatusText').textContent = `Speech error: ${event.error}. You can also use the Presets above.`;
+  };
+
+  speechRecognizer.onend = () => {
+    stopRecording();
+    document.getElementById('voiceStatusText').textContent = 'Speech captured. Click "Draft Virtual Court Petition" below.';
+  };
+}
+
+function toggleVoiceRecording() {
+  if (!speechRecognizer) {
+    showAlert('Speech recognition is not supported in this browser. Please use the Presets above or type directly.', 'warning');
+    return;
+  }
+
+  if (isRecording) {
+    speechRecognizer.stop();
+    stopRecording();
+  } else {
+    try {
+      speechRecognizer.start();
+    } catch (e) {
+      console.warn('Recognizer start error:', e);
+    }
+  }
+}
+
+function stopRecording() {
+  isRecording = false;
+  const btn = document.getElementById('micButton');
+  const ring = document.getElementById('micPulseRing');
+  const label = document.getElementById('micLabel');
+  if (btn) btn.classList.remove('mic-recording');
+  if (ring) ring.classList.add('hidden');
+  if (label) label.textContent = 'Tap To Speak';
+}
+
+function clearTranscript() {
+  document.getElementById('transcriptInput').value = '';
+}
+
+// 4. Submit Triage to Backend (/api/triage)
+async function submitTriage() {
+  clearAlert();
+  const transcript = document.getElementById('transcriptInput').value.trim();
+  const vehicleNumber = document.getElementById('vehicleInput').value.trim();
+  const challanNumber = document.getElementById('challanInput').value.trim();
+
+  if (!transcript) {
+    showAlert('Please speak into the microphone, enter a grievance description, or select one of the Quick Presets above.', 'warning');
+    return;
+  }
+
+  setLoadingState(true);
+
+  try {
+    const res = await fetch('/api/triage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ transcript, vehicleNumber, challanNumber })
+    });
+
+    const response = await res.json();
+    setLoadingState(false);
+
+    // Requirement: Show clean "key not set" message if API key is missing or model unavailable
+    if (response.status === 'key_not_set' || response.status === 'ai_unavailable') {
+      showKeyNotSetBanner(response.message);
+      return;
+    }
+
+    if (response.status === 'success' && response.data) {
+      renderCaseResults(response.data);
+      if (response.data.legal_analysis && response.data.legal_analysis.spoken_hindi) {
+        playHindiSpeech(response.data.legal_analysis.spoken_hindi);
+      }
+      document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      showAlert(response.message || 'An error occurred during legal triage.', 'error');
+    }
+  } catch (err) {
+    setLoadingState(false);
+    showAlert('Network error: ' + err.message, 'error');
+  }
+}
+
+// 5. Render Case Results & Legal Petition
+function renderCaseResults(data) {
+  currentCaseData = data;
+  const section = document.getElementById('resultsSection');
+  section.classList.remove('hidden');
+
+  const challan = data.challan_details || {};
+  const analysis = data.legal_analysis || {};
+  const petition = data.court_petition || {};
+
+  // Header Details
+  document.getElementById('resNoticeNo').textContent = challan.notice_number || 'NOTICE-PENDING';
+  document.getElementById('resPenalty').textContent = `₹${(challan.penalty_amount || 1000).toLocaleString('en-IN')}`;
+  document.getElementById('resAllegedOffense').textContent = challan.alleged_offense || 'Violation under MV Act';
+  document.getElementById('resOffenseSection').textContent = challan.offense_section || 'Section 119, Motor Vehicles Act 1988';
+  document.getElementById('resDefenseSummary').textContent = analysis.defense_summary || 'Statutory defense identified under applicable Motor Vehicles rules.';
+
+  // Defense Validity Badge
+  const badge = document.getElementById('resValidityBadge');
+  badge.textContent = analysis.dispute_validity ? analysis.dispute_validity.replace(/_/g, ' ') : 'VALID DEFENSE';
+
+  // Statutory Sections Cited
+  const statList = document.getElementById('resStatutoryList');
+  statList.innerHTML = '';
+  const sections = analysis.statutory_defense_sections || [];
+  sections.forEach(sec => {
+    const li = document.createElement('li');
+    li.className = 'flex items-start gap-1.5';
+    li.innerHTML = `<span class="text-emerald-400">✓</span> <span>${sec}</span>`;
+    statList.appendChild(li);
+  });
+
+  // Spoken Hindi TTS text
+  document.getElementById('resSpokenHindi').textContent = `"${analysis.spoken_hindi || 'Aapka case Virtual Court ke liye analyze ho chuka hai.'}"`;
+
+  // Court Draft Petition
+  document.getElementById('petitionForum').textContent = petition.forum || "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI";
+  document.getElementById('petitionCaseRef').textContent = petition.case_reference || `IN RE: NOTICE NO. ${challan.notice_number || ''}`;
+  document.getElementById('petitionParties').innerHTML = `<strong>Applicant:</strong> ${petition.applicant || 'Registered Owner'} | <strong>Vehicle:</strong> ${challan.vehicle_number || ''}`;
+
+  const groundsContainer = document.getElementById('petitionGrounds');
+  groundsContainer.innerHTML = '';
+  const grounds = petition.grounds || [];
+  grounds.forEach(gr => {
+    const p = document.createElement('p');
+    p.textContent = gr;
+    groundsContainer.appendChild(p);
+  });
+
+  document.getElementById('petitionPrayer').textContent = petition.prayer || 'WHEREFORE, it is prayed that this Hon\'ble Virtual Court may be pleased to dismiss the notice in the interest of justice.';
+}
+
+// 6. Text-to-Speech (The App Speaks Back)
+function playHindiSpeech(text) {
+  if (!('speechSynthesis' in window)) return;
+
+  window.speechSynthesis.cancel(); // Stop any active speech
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.rate = 0.95; // Slightly slower for clear driver comprehension
+
+  // Attempt to select an Indian Hindi or Indian English voice
+  const voices = window.speechSynthesis.getVoices();
+  const hindiVoice = voices.find(v => v.lang.includes('hi') || v.lang === 'hi-IN' || v.name.includes('Hindi') || v.lang.includes('en-IN'));
+  if (hindiVoice) {
+    utterance.voice = hindiVoice;
+  }
+
+  utterance.onstart = () => {
+    isSpeakingTts = true;
+    document.getElementById('ttsStatus').textContent = 'Speaking...';
+    document.getElementById('ttsPlayButton').classList.add('bg-emerald-500');
+  };
+
+  utterance.onend = () => {
+    isSpeakingTts = false;
+    document.getElementById('ttsStatus').textContent = 'Click to Replay';
+    document.getElementById('ttsPlayButton').classList.remove('bg-emerald-500');
+  };
+
+  utterance.onerror = () => {
+    isSpeakingTts = false;
+    document.getElementById('ttsStatus').textContent = 'Speech Playback Error';
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function toggleTtsPlayback() {
+  if (isSpeakingTts) {
+    window.speechSynthesis.cancel();
+    isSpeakingTts = false;
+    document.getElementById('ttsStatus').textContent = 'Paused';
+  } else if (currentCaseData && currentCaseData.legal_analysis && currentCaseData.legal_analysis.spoken_hindi) {
+    playHindiSpeech(currentCaseData.legal_analysis.spoken_hindi);
+  }
+}
+
+// 7. Copy Petition Text
+function copyPetition() {
+  const card = document.getElementById('petitionCard');
+  if (!card) return;
+
+  navigator.clipboard.writeText(card.innerText).then(() => {
+    const btn = document.getElementById('copyBtnText');
+    btn.textContent = 'Copied!';
+    setTimeout(() => { btn.textContent = 'Copy Text'; }, 2000);
+  }).catch(err => {
+    showAlert('Could not copy text: ' + err.message, 'warning');
+  });
+}
+
+// 8. Download Petition as PDF
+function downloadPetitionPdf() {
+  if (!currentCaseData) {
+    showAlert('Please load or analyze a case before downloading.', 'warning');
+    return;
+  }
+
+  const noticeNo = (currentCaseData.challan_details && currentCaseData.challan_details.notice_number) || 'CHALLAN';
+  const petition = currentCaseData.court_petition || {};
+  const challan = currentCaseData.challan_details || {};
+  const analysis = currentCaseData.legal_analysis || {};
+
+  // Create clean printable iframe document
+  const printWindow = window.open('', '_blank');
+  if (!printWindow) {
+    // Fallback: Trigger browser window.print()
+    window.print();
+    return;
+  }
+
+  const groundsHtml = (petition.grounds || []).map(g => `<p style="margin-bottom: 8px;">${g}</p>`).join('');
+  const statutoryHtml = (analysis.statutory_defense_sections || []).map(s => `<li>${s}</li>`).join('');
+
+  printWindow.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <title>Virtual Court Draft Petition - ${noticeNo}</title>
+      <style>
+        body { font-family: 'Times New Roman', Times, serif; font-size: 13pt; line-height: 1.6; margin: 40px; color: #111; }
+        .header { text-align: center; font-weight: bold; text-transform: uppercase; margin-bottom: 24px; border-bottom: 2px solid #000; padding-bottom: 12px; }
+        .subhead { margin-bottom: 16px; font-weight: bold; }
+        .case-ref { font-family: monospace; font-size: 11pt; margin-bottom: 20px; }
+        .section-title { font-weight: bold; text-transform: uppercase; margin-top: 20px; margin-bottom: 8px; font-size: 11pt; border-bottom: 1px solid #ccc; }
+        .prayer { font-style: italic; margin-top: 20px; padding: 12px; background: #f9f9f9; border-left: 3px solid #333; }
+        .disclaimer { margin-top: 40px; font-size: 9pt; color: #666; border-top: 1px solid #ddd; padding-top: 10px; }
+        .sig { margin-top: 40px; text-align: right; }
+      </style>
+    </head>
+    <body>
+      <div class="header">
+        ${petition.forum || "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI"}
+      </div>
+      <div class="case-ref">
+        <strong>${petition.case_reference || `IN RE: ELECTRONIC CHALLAN NOTICE NO. ${noticeNo}`}</strong>
+      </div>
+      <div class="subhead">
+        <strong>Applicant:</strong> ${petition.applicant || 'Registered Owner / Driver'}<br>
+        <strong>Vehicle Registration:</strong> ${challan.vehicle_number || ''}<br>
+        <strong>Alleged Offense:</strong> ${challan.alleged_offense || ''} (${challan.offense_section || ''})<br>
+        <strong>Contested Penalty:</strong> ₹${challan.penalty_amount || 1000}
+      </div>
+
+      <div class="section-title">Statutory Legal Defense Basis</div>
+      <ul>${statutoryHtml}</ul>
+
+      <div class="section-title">Statement of Facts & Grounds of Dispute</div>
+      <div>${groundsHtml}</div>
+
+      <div class="section-title">Prayer</div>
+      <div class="prayer">
+        ${petition.prayer || 'WHEREFORE, it is respectfully prayed that this Hon\'ble Virtual Court may be pleased to dismiss the impugned notice.'}
+      </div>
+
+      <div class="sig">
+        <br><br>
+        ____________________________<br>
+        <strong>Applicant / Registered Owner</strong><br>
+        Date: ${new Date().toLocaleDateString('en-IN')}
+      </div>
+
+      <div class="disclaimer">
+        <strong>LEGAL DISCLAIMER:</strong> This is a computer-assisted draft petition generated by ChallanMitra for submission via the official Virtual Court portal (<a href="https://vcourts.gov.in">vcourts.gov.in</a>). It does not constitute formal legal counsel. The applicant must independently review the statements herein and authenticate their submission with official digital credentials on the portal.
+      </div>
+      <script>
+        window.onload = function() { window.print(); }
+      </script>
+    </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
+// UI Helpers
+function setLoadingState(isLoading) {
+  const btn = document.getElementById('analyzeButton');
+  const spinner = document.getElementById('analyzeSpinner');
+  const text = document.getElementById('analyzeBtnText');
+  if (isLoading) {
+    spinner.classList.remove('hidden');
+    text.textContent = 'Analyzing Legal Grounds...';
+    btn.disabled = true;
+  } else {
+    spinner.classList.add('hidden');
+    text.textContent = 'Draft Virtual Court Petition';
+    btn.disabled = false;
+  }
+}
+
+function showKeyNotSetBanner(message) {
+  const alert = document.getElementById('dynamicAlert');
+  alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-amber-950/80 border border-amber-600/50 text-amber-200';
+  alert.innerHTML = `
+    <div class="font-bold text-amber-300 mb-1 flex items-center gap-1.5">
+      <span>🔑</span> API Key Not Set (Evaluation Notice)
+    </div>
+    <p>${message}</p>
+    <div class="mt-2.5 pt-2 border-t border-amber-800/60 flex items-center gap-2">
+      <span class="text-slate-300">Quick Test:</span>
+      <button onclick="loadPreset('ambulance_yield')" class="text-[11px] underline text-amber-400 hover:text-amber-300 font-semibold">Test Preset 1 (Ambulance Case) &rarr;</button>
+    </div>
+  `;
+  alert.classList.remove('hidden');
+}
+
+function showAlert(message, type = 'error') {
+  const alert = document.getElementById('dynamicAlert');
+  if (type === 'error') {
+    alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-rose-950/80 border border-rose-600/50 text-rose-200';
+  } else {
+    alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-amber-950/80 border border-amber-600/50 text-amber-200';
+  }
+  alert.textContent = message;
+  alert.classList.remove('hidden');
+}
+
+function clearAlert() {
+  const alert = document.getElementById('dynamicAlert');
+  alert.classList.add('hidden');
+}

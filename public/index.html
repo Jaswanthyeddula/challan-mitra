@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChallanMitra - Voice-First Traffic Dispute Copilot</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
+  
+  <!-- Top Navigation & Cockpit Header -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-xl shadow-lg shadow-amber-500/20">
+          CM
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg tracking-tight flex items-center gap-2">
+            ChallanMitra <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Voice Copilot</span>
+          </h1>
+          <p class="text-xs text-slate-400">Virtual Traffic Court (vcourts.gov.in) Petition Assistant</p>
+        </div>
+      </div>
+      
+      <!-- System Status / Driver Badge -->
+      <div class="flex items-center space-x-2">
+        <span id="backendStatusBadge" class="hidden sm:inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="backendModeText">Offline Presets Active</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+
+    <!-- Zero-Key Notice & Evaluation Guidance -->
+    <div id="apiKeyNotice" class="p-4 rounded-xl bg-gradient-to-r from-amber-950/60 to-slate-900 border border-amber-600/40 text-amber-200 text-sm flex items-start gap-3">
+      <div class="text-xl">💡</div>
+      <div class="space-y-1">
+        <div class="font-semibold text-amber-300 flex items-center gap-2">
+          Hackathon Offline Evaluation Mode Active (Zero Keys Required)
+        </div>
+        <p class="text-xs text-amber-200/80 leading-relaxed">
+          The app starts and operates with <strong>no API keys and no .env file</strong>. Click any of the <strong>3 Stored Presets</strong> below to test the full voice playback and Virtual Court petition draft. To test live custom audio via Gemini, add <code class="bg-amber-950 px-1 py-0.5 rounded border border-amber-800 text-amber-100">GEMINI_API_KEY</code> in <code class="bg-amber-950 px-1 py-0.5 rounded border border-amber-800 text-amber-100">.env</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick Presets Bar (Judge Fail-Safe) -->
+    <section class="space-y-2">
+      <div class="flex items-center justify-between">
+        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+          Quick Demo Presets (Stored Responses — 1-Click Evaluation)
+        </label>
+        <span class="text-xs text-emerald-400">Works 100% Offline</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="presetsContainer">
+        <!-- Preset 1 -->
+        <button onclick="loadPreset('ambulance_yield')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-amber-500/50 transition-all group">
+          <div class="flex items-center justify-between text-xs font-semibold text-amber-400 mb-1">
+            <span>🚑 Preset 1</span>
+            <span class="text-[10px] bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">Sec 194E</span>
+          </div>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Emergency Vehicle Yield</div>
+          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Red light crossing forced by blaring ambulance; mandatory under Section 194E.</p>
+        </button>
+
+        <!-- Preset 2 -->
+        <button onclick="loadPreset('plate_ocr_glitch')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/50 transition-all group">
+          <div class="flex items-center justify-between text-xs font-semibold text-blue-400 mb-1">
+            <span>📷 Preset 2</span>
+            <span class="text-[10px] bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">OCR Error</span>
+          </div>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Camera Plate Glitch</div>
+          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Camera misread license plate; two-wheeler wrongly billed for sedan car.</p>
+        </button>
+
+        <!-- Preset 3 -->
+        <button onclick="loadPreset('signal_timer_defect')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-purple-500/50 transition-all group">
+          <div class="flex items-center justify-between text-xs font-semibold text-purple-400 mb-1">
+            <span>⏱️ Preset 3</span>
+            <span class="text-[10px] bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">IRC:93-1985</span>
+          </div>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Amber Light Dilemma Trap</div>
+          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Abrupt amber transition &lt;1.5s created unavoidable crash dilemma zone.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Voice Input Cockpit -->
+    <section class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 shadow-xl space-y-6">
+      
+      <div class="text-center space-y-2">
+        <span class="text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 inline-block">
+          Driver Voice Interface
+        </span>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white">Speak Your Challan Grievance</h2>
+        <p class="text-xs text-slate-400 max-w-md mx-auto">
+          Tap the microphone and describe what happened in Hindi, Hinglish, or English.
+        </p>
+      </div>
+
+      <!-- Giant Interactive Microphone Button -->
+      <div class="flex flex-col items-center justify-center py-4">
+        <div class="relative">
+          <div id="micPulseRing" class="absolute inset-0 rounded-full bg-amber-500/20 animate-ping hidden"></div>
+          <button id="micButton" onclick="toggleVoiceRecording()" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex flex-col items-center justify-center font-bold shadow-xl shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all">
+            <svg id="micIcon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 02-3-3V5a3 3 0 116 0v6a3 3 0 02-3 3z"></path>
+            </svg>
+            <span id="micLabel" class="text-[10px] uppercase font-extrabold mt-1">Tap To Speak</span>
+          </button>
+        </div>
+        <p id="voiceStatusText" class="text-xs text-slate-400 mt-4 font-mono">Microphone Ready • Click to start speech recognition</p>
+      </div>
+
+      <!-- Spoken Transcript Box -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <label class="font-medium text-slate-300">Spoken Grievance Transcript (Auto-filled by voice or editable):</label>
+          <button onclick="clearTranscript()" class="text-slate-500 hover:text-slate-300">Clear</button>
+        </div>
+        <textarea id="transcriptInput" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main ambulance ko rasta de raha tha..."></textarea>
+      </div>
+
+      <!-- Vehicle / Challan Metadata inputs (Optional) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <div>
+          <label class="text-[11px] font-medium text-slate-400 block mb-1">Vehicle Reg. Number (Optional):</label>
+          <input type="text" id="vehicleInput" value="DL 1C AB 1234" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
+        </div>
+        <div>
+          <label class="text-[11px] font-medium text-slate-400 block mb-1">Challan / Notice ID (Optional):</label>
+          <input type="text" id="challanInput" value="DL89230192348" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <!-- Action Button -->
+      <div class="pt-2">
+        <button id="analyzeButton" onclick="submitTriage()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-sm tracking-wide shadow-lg shadow-amber-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+          <span id="analyzeSpinner" class="hidden w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
+          <span id="analyzeBtnText">Draft Virtual Court Petition</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Alert Banner (For Key Not Set or Error) -->
+      <div id="dynamicAlert" class="hidden p-4 rounded-xl text-xs leading-relaxed"></div>
+    </section>
+
+    <!-- Results Section (Generated Case & Court Draft) -->
+    <section id="resultsSection" class="hidden space-y-6">
+
+      <!-- Case Header & Defense Classification Card -->
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-5">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div>
+            <span class="text-[10px] font-mono uppercase text-slate-400">Notice Reference</span>
+            <div id="resNoticeNo" class="font-mono font-bold text-base text-amber-400">DL89230192348</div>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-mono uppercase text-slate-400">Alleged Penalty</span>
+            <div id="resPenalty" class="font-mono font-extrabold text-base text-rose-400">₹1,000</div>
+          </div>
+        </div>
+
+        <!-- Offense vs Statutory Defense Mapping (Accurate Legal Framing) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <div class="p-4 rounded-xl bg-slate-950 border border-rose-900/30">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-rose-400 mb-1">
+              <span>⚠️</span> Alleged Offense (The Violation)
+            </div>
+            <div id="resAllegedOffense" class="font-bold text-sm text-slate-200">Violation of Mandatory Traffic Sign</div>
+            <div id="resOffenseSection" class="font-mono text-xs text-rose-300 mt-1">Section 119, Motor Vehicles Act 1988</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-950 border border-emerald-900/40">
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 mb-1">
+              <span>⚖️</span> Statutory Defense Ground
+            </div>
+            <div id="resValidityBadge" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-1">
+              STRONG DEFENSE
+            </div>
+            <div id="resDefenseSummary" class="text-xs text-slate-300 leading-relaxed">
+              Mandatory yield under Section 194E read with Regulation 11 (Emergency Vehicle Priority).
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Statutory Sections Cited -->
+        <div class="space-y-1">
+          <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Applicable Legal Provisions Cited:</label>
+          <ul id="resStatutoryList" class="space-y-1 text-xs text-emerald-300/90 font-mono">
+            <!-- Dynamic list -->
+          </ul>
+        </div>
+
+        <!-- Audio Player: Spoken Vernacular Feedback (TTS) -->
+        <div class="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 to-slate-950 border border-amber-600/30 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <button id="ttsPlayButton" onclick="toggleTtsPlayback()" class="w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-md transition-all">
+              <svg id="ttsIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+            <div>
+              <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                <span>🔊</span> Spoken Hindi Explanation
+              </div>
+              <p id="resSpokenHindi" class="text-xs text-slate-300 line-clamp-2 mt-0.5">
+                "Aapka challan ambulance ko rasta dene ke dauran kata hai..."
+              </p>
+            </div>
+          </div>
+          <span id="ttsStatus" class="text-[10px] font-mono text-slate-400">Click to Play</span>
+        </div>
+
+      </div>
+
+      <!-- Formal Virtual Traffic Court Draft Petition -->
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-bold text-base text-white flex items-center gap-2">
+              <span>📄</span> Virtual Traffic Court Draft Petition
+            </h3>
+            <p class="text-xs text-slate-400">Ready for review and submission on vcourts.gov.in</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="copyPetition()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+              <span>📋</span> <span id="copyBtnText">Copy Text</span>
+            </button>
+            <button onclick="downloadPetitionPdf()" class="text-xs px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md flex items-center gap-1.5 transition">
+              <span>📥</span> Download PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Petition Text Box (Formal Legal Structure) -->
+        <div id="petitionCard" class="p-5 rounded-xl bg-slate-950 border border-slate-800 font-serif text-xs text-slate-300 space-y-4 leading-relaxed max-h-96 overflow-y-auto">
+          <div id="petitionForum" class="text-center font-bold text-slate-200 border-b border-slate-800 pb-2 uppercase tracking-wide">
+            BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI
+          </div>
+          <div id="petitionCaseRef" class="font-mono text-[11px] text-amber-400 font-bold">
+            IN RE: ELECTRONIC CHALLAN NOTICE NO. DL89230192348
+          </div>
+          <div id="petitionParties" class="text-[11px] text-slate-300">
+            <strong>Applicant:</strong> Ramesh Kumar | <strong>Vehicle:</strong> DL 1C AB 1234
+          </div>
+          <div>
+            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">Grounds of Defense:</strong>
+            <div id="petitionGrounds" class="space-y-1.5 pl-2 border-l border-slate-800">
+              <!-- Dynamic grounds -->
+            </div>
+          </div>
+          <div>
+            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">Prayer:</strong>
+            <p id="petitionPrayer" class="italic text-slate-300">
+              WHEREFORE, it is most respectfully prayed that this Hon'ble Virtual Court may be pleased to dismiss the impugned notice in the interest of justice.
+            </p>
+          </div>
+        </div>
+
+        <!-- Submission Instructions to vcourts.gov.in -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="text-base">🌐</span>
+            <span class="text-slate-300">Official Portal for submission: <strong class="text-emerald-400">vcourts.gov.in</strong></span>
+          </div>
+          <a href="https://vcourts.gov.in" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold underline flex items-center gap-1">
+            Visit Virtual Court Portal &rarr;
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Prominent Legal Disclaimer (Requirement 10) -->
+    <footer class="p-4 rounded-xl bg-slate-900/50 border border-slate-800 text-center space-y-1">
+      <div class="text-xs font-semibold text-slate-400">⚖️ Legal Disclaimer</div>
+      <p class="text-[11px] text-slate-500 max-w-2xl mx-auto leading-relaxed">
+        ChallanMitra is an AI-powered dispute drafting assistant and does not constitute formal legal representation, advocacy, or advice. Generated documents are draft petitions for the Virtual Traffic Court and must be reviewed, verified, and officially filed by the registered vehicle owner on <a href="https://vcourts.gov.in" target="_blank" class="text-slate-400 underline">vcourts.gov.in</a>.
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

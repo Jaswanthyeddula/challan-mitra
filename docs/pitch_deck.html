@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ChallanMitra - Hackathon Pitch Deck</title>
+  <style>
+    @page { size: A4; margin: 20mm; }
+    body { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1e293b; max-width: 800px; margin: 0 auto; padding: 20px; }
+    h1 { color: #0f172a; font-size: 20pt; border-bottom: 2px solid #f59e0b; padding-bottom: 8px; margin-bottom: 4px; }
+    .subtitle { color: #64748b; font-size: 11pt; margin-bottom: 24px; font-weight: 500; }
+    h2 { color: #0f172a; font-size: 14pt; margin-top: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    h3 { color: #334155; font-size: 12pt; margin-top: 14px; margin-bottom: 6px; }
+    p, li { color: #334155; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; margin-bottom: 16px; font-size: 9.5pt; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 600; color: #0f172a; }
+    .page-break { page-break-after: always; }
+    .badge { display: inline-block; background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 4px; font-size: 9pt; font-weight: 600; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+    .footer { margin-top: 30px; border-top: 1px solid #e2e8f0; padding-top: 8px; font-size: 9pt; color: #94a3b8; text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- Slide 1 -->
+  <h1>🛡️ ChallanMitra</h1>
+  <div class="subtitle">Voice-First Traffic Dispute Copilot | Scaler × Wispr Flow National Hackathon</div>
+  <span class="badge">Track: Civic Services</span>
+  <span class="badge">Target: Virtual Traffic Court (vcourts.gov.in)</span>
+
+  <h2>1. Problem and Solution</h2>
+  
+  <h3>The Problem</h3>
+  <ul>
+    <li><strong>Automated Camera Flaws:</strong> Traffic cameras across Indian metros issue thousands of automated fines daily, with high false-positive rates (e.g. crossing stop lines to yield to emergency ambulances, OCR license plate transcription errors, and yellow signal dilemma traps).</li>
+    <li><strong>Crushing Impact on Gig Workers:</strong> A single ₹1,000 to ₹2,000 fine erases 1 to 2 days of net income for auto drivers, cabbies, and delivery riders.</li>
+    <li><strong>Inaccessible Dispute Portals:</strong> Less than 5% of drivers contest on the official Virtual Traffic Court (vcourts.gov.in) because the portal is text-heavy, desktop-centric, in complex English, and requires legal drafting skills. Drivers either surrender their wages or pay touts ₹500+.</li>
+  </ul>
+
+  <h3>The Solution: ChallanMitra</h3>
+  <ul>
+    <li><strong>Voice-First Intake:</strong> Drivers simply speak their grievance in everyday Hindi or Hinglish via their smartphone.</li>
+    <li><strong>Statutory Defense Ground Mapping:</strong> Automatically maps the alleged violation (e.g., Section 119) to actual statutory defenses under Section 194E of the Motor Vehicles Act 2019 (Duty to allow free passage to emergency vehicles), Regulation 11 of the Driving Regulations 2017, and the Doctrine of Necessity (Sec 81 IPC / Sec 35 BNS).</li>
+    <li><strong>Bilingual Voice Confirmation:</strong> Explains the legal standing back to the driver in clear, respectful spoken Hindi.</li>
+    <li><strong>Virtual Court Draft Petition:</strong> Produces a formal, structured petition ready for one-click review and submission on vcourts.gov.in.</li>
+  </ul>
+
+  <div class="page-break"></div>
+
+  <!-- Slide 2 -->
+  <h2>2. Who It Is For: Users & Numbers</h2>
+
+  <h3>Target Demographics in India</h3>
+  <ul>
+    <li><strong>Gig Delivery Riders (5+ Million):</strong> Delivery executives on Zomato, Swiggy, Blinkit, and Zepto who ride 8–12 hours daily in heavy urban traffic.</li>
+    <li><strong>Auto-Rickshaw & Cab Drivers (10+ Million):</strong> Commercial transit drivers on Ola, Uber, and city unions who frequently face automated red-light and stop-line fines.</li>
+    <li><strong>Everyday Motorists (40+ Million):</strong> Commuters in Tier-1/2 cities struggling with camera billing mistakes.</li>
+  </ul>
+
+  <div class="card">
+    <strong>Market Opportunity:</strong> 200M+ total registered vehicles in India; 15M+ commercial urban drivers who rely on daily vehicle mobility. Target: Reversing over ₹10 Crores in falsely attributed traffic penalties.
+  </div>
+
+  <h2>3. Dependencies, Costs & Fallbacks</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Component</th>
+        <th>Primary Tech</th>
+        <th>Cost</th>
+        <th>Failure Risk</th>
+        <th>Fallback Mechanism</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Speech Recognition</strong></td>
+        <td>Web Speech API (hi-IN) / Wispr Flow</td>
+        <td>₹0</td>
+        <td>Noise / Mic blocks</td>
+        <td>Drivers can type directly; system prompts for missing inputs without restart.</td>
+      </tr>
+      <tr>
+        <td><strong>Legal AI Brain</strong></td>
+        <td>Gemini 1.5 Flash (Structured JSON)</td>
+        <td>&lt;₹0.10/query</td>
+        <td>API limit or key expiry</td>
+        <td><strong>High-Fidelity Offline Presets:</strong> Operates 100% offline with zero keys.</td>
+      </tr>
+      <tr>
+        <td><strong>Voice Synthesis</strong></td>
+        <td>Browser SpeechSynthesis</td>
+        <td>₹0</td>
+        <td>Voice unavailable</td>
+        <td>Displays identical vernacular text in high-contrast visual card.</td>
+      </tr>
+      <tr>
+        <td><strong>Petition Export</strong></td>
+        <td>Client-side PDF Render</td>
+        <td>₹0</td>
+        <td>Popup blocked</td>
+        <td>In-app one-click copy + on-screen formatted text preview.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Launch Plan: Distribution & Growth</h2>
+  <ul>
+    <li><strong>Phase 1 (Weeks 1–4):</strong> Distribute QR codes and demonstration stickers across CNG fueling stations and EV battery-swapping hubs where auto and cab drivers rest. Partner with local driver WhatsApp groups.</li>
+    <li><strong>Phase 2 (Months 2–4):</strong> Onboard commercial intra-city logistics fleets (Porter, BluSmart) to batch-draft dispute petitions for their driver fleets.</li>
+    <li><strong>Phase 3 (Months 5–12):</strong> Partner with State Legal Services Authorities during quarterly <strong>National Lok Adalat</strong> settlement drives for mass dismissal of erroneous automated camera tickets.</li>
+  </ul>
+
+  <div class="footer">
+    ChallanMitra • Generated for Scaler × Wispr Flow Hackathon • Print to PDF via Browser
+  </div>
+
+</body>
+</html>

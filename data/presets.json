@@ -1,0 +1,124 @@
+{
+  "ambulance_yield": {
+    "id": "ambulance_yield",
+    "title": "Emergency Vehicle Yield",
+    "icon": "ambulance",
+    "tag": "Section 194E Defense",
+    "user_transcript": "Bhaiya, AIIMS flyover ke paas red light jump ka 1000 rupaye ka challan bhej diya, par main toh peeche se aati ambulance ko rasta de raha tha. Mere paas dashcam video aur photo proof hai, isko Virtual Court mein challenge karna hai.",
+    "challan_details": {
+      "notice_number": "DL89230192348",
+      "vehicle_number": "DL 1C AB 1234",
+      "location": "AIIMS Flyover Intersection, New Delhi",
+      "alleged_offense": "Violation of Mandatory Traffic Sign (Red Light Jump)",
+      "offense_section": "Section 119, Motor Vehicles Act 1988",
+      "penalty_amount": 1000,
+      "date_time": "2026-11-20 14:32 IST"
+    },
+    "legal_analysis": {
+      "dispute_validity": "STRONG_GROUNDS",
+      "statutory_defense_sections": [
+        "Section 194E, Motor Vehicles (Amendment) Act 2019 (Mandatory duty to yield to emergency vehicles)",
+        "Regulation 11, Motor Vehicles (Driving) Regulations 2017 (Priority right-of-way for emergency vehicles)",
+        "Doctrine of Necessity (Section 81 Indian Penal Code / Section 35 Bharatiya Nyaya Sanhita 2023)"
+      ],
+      "defense_summary": "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed passage of an active emergency ambulance carrying patients.",
+      "spoken_hindi": "Aapka challan ambulance ko rasta dene ke dauran kata hai. Motor Vahan Adhiniyam ki Dhara 194E aur Niyam 11 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya hai. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+      "recommended_action": "Download the draft dispute petition and submit with video evidence on the official portal (vcourts.gov.in)."
+    },
+    "court_petition": {
+      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. DL89230192348",
+      "applicant": "Ramesh Kumar (Registered Owner / Commercial Driver)",
+      "vehicle_details": "Commercial Motor Vehicle bearing Reg. No. DL 1C AB 1234",
+      "grounds": [
+        "1. That the applicant was issued an e-challan notice alleging violation of Section 119 of the Motor Vehicles Act, 1988 on 20-11-2026 at AIIMS Flyover Intersection.",
+        "2. That at the relevant time and date, an emergency medical ambulance with blaring sirens and flashing emergency lights approached immediately behind the applicant's vehicle.",
+        "3. That under Section 194E of the Motor Vehicles (Amendment) Act 2019, failure to allow free passage to emergency vehicles is an offence punishable with imprisonment or fine up to ₹10,000.",
+        "4. That furthermore, Regulation 11 of the Motor Vehicles (Driving) Regulations 2017 mandates every driver to allow unobstructed passage to emergency service vehicles.",
+        "5. That the applicant gently maneuvered forward across the stop line solely to avert obstruction to the medical ambulance in good faith, protected by the Doctrine of Necessity (Section 81 IPC / Section 35 BNS).",
+        "6. That contemporaneous dashcam footage and photographic proof demonstrating the active presence of the ambulance are annexed herewith as Annexure A-1."
+      ],
+      "prayer": "WHEREFORE, it is most respectfully prayed that this Hon'ble Virtual Court may be pleased to: (a) Accept the present dispute petition; (b) Examine the annexed evidence; and (c) Recall/Dismiss Notice No. DL89230192348 without imposing punitive penalty, in the interest of justice."
+    }
+  },
+  "plate_ocr_glitch": {
+    "id": "plate_ocr_glitch",
+    "title": "Camera OCR Plate Glitch",
+    "icon": "camera",
+    "tag": "Clerical Misidentification",
+    "user_transcript": "Sir, mera scooter garage mein khada tha aur mujhe Outer Ring Road par overspeeding ka 2000 ka camera challan aa gaya. Photo mein car dikh rahi hai jabki mera do-pahiya vahan hai.",
+    "challan_details": {
+      "notice_number": "DL55210984120",
+      "vehicle_number": "DL 8S CJ 5678",
+      "location": "Outer Ring Road Near Nehru Place, New Delhi",
+      "alleged_offense": "Dangerous Driving / Excessive Speeding",
+      "offense_section": "Section 183(1), Motor Vehicles Act 1988",
+      "penalty_amount": 2000,
+      "date_time": "2026-11-22 09:15 IST"
+    },
+    "legal_analysis": {
+      "dispute_validity": "PATENT_CLERICAL_ERROR",
+      "statutory_defense_sections": [
+        "Rule 50, Central Motor Vehicles Rules (CMVR) 1989 (Standard registration display markings)",
+        "Section 183 MV Act read with evidentiary requirements under Section 65B of Indian Evidence Act / Section 63 BSA"
+      ],
+      "defense_summary": "The automatic number plate recognition (ANPR) camera suffered an optical character recognition mismatch. The photographic capture clearly depicts a four-wheeler sedan, whereas the notice was erroneously generated against the applicant's registered two-wheeler scooter.",
+      "spoken_hindi": "Camera ne number plate padhne mein galti ki hai. Photo mein car dikh rahi hai jabki aapka vahan do-pahiya scooter hai. Humne clerical error ke aadhar par Virtual Court ke liye draft petition taiyar kar di hai.",
+      "recommended_action": "Attach vehicle Registration Certificate (RC) showing Two-Wheeler classification and contest on vcourts.gov.in."
+    },
+    "court_petition": {
+      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. DL55210984120",
+      "applicant": "Suresh Chandra (Registered Owner)",
+      "vehicle_details": "Two-Wheeler (Scooter) bearing Reg. No. DL 8S CJ 5678",
+      "grounds": [
+        "1. That the impugned notice alleges violation of Section 183(1) of the Motor Vehicles Act 1988 against vehicle No. DL 8S CJ 5678.",
+        "2. That the applicant is the lawful registered owner of a Two-Wheeler (Motorcycle/Scooter), as substantiated by the official Vahan Registration Certificate annexed hereto.",
+        "3. That a bare visual inspection of the camera snapshot embedded in the challan reveals that the offending vehicle is a four-wheeler passenger automobile (Car), not a two-wheeler.",
+        "4. That the ANPR camera system committed an optical transcription error (misreading character 'S' for '8' or similar alphanumeric glitch).",
+        "5. That holding the applicant liable for an infraction committed by an entirely distinct vehicle classification is an abuse of automated electronic enforcement."
+      ],
+      "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may summarily quash and cancel Challan Notice No. DL55210984120 on the ground of demonstrable clerical/mechanical misidentification."
+    }
+  },
+  "signal_timer_defect": {
+    "id": "signal_timer_defect",
+    "title": "Amber Light Dilemma Trap",
+    "icon": "clock",
+    "tag": "IRC:93-1985 Non-Compliance",
+    "user_transcript": "Sir, intersection par green ke turant baad bina sufficient yellow light ke red ho gaya. Gaadi tezi se rokta toh peeche wali bus se crash ho jata. Maine safe distance pe intersection cross kiya.",
+    "challan_details": {
+      "notice_number": "DL11029481920",
+      "vehicle_number": "DL 2C AK 9911",
+      "location": "ITO Intersection, New Delhi",
+      "alleged_offense": "Stop Line / Red Light Infringement",
+      "offense_section": "Section 119, Motor Vehicles Act 1988",
+      "penalty_amount": 1000,
+      "date_time": "2026-11-24 18:45 IST"
+    },
+    "legal_analysis": {
+      "dispute_validity": "TECHNICAL_SIGNAL_DEFECT",
+      "statutory_defense_sections": [
+        "Indian Roads Congress Guidelines (IRC:93-1985 / IRC:SP:12: Guidelines on Design & Operation of Traffic Signals)",
+        "Section 119 MV Act read with Regulation 6, Motor Vehicles (Driving) Regulations 2017"
+      ],
+      "defense_summary": "The signal controller exhibited an abrupt amber-to-red transition (<1.5 seconds instead of IRC mandatory 3-4 seconds clearance interval), creating an unavoidable dilemma zone where stopping would have provoked a catastrophic rear-end collision with following heavy traffic.",
+      "spoken_hindi": "Traffic signal ki peeli light ka samay niyamit IRC standard se kam tha. Achanak break lagane par peeche se aane wale vahan se takkar ka khatra tha. Is technical vajah par draft petition taiyar hai.",
+      "recommended_action": "Submit draft petition requesting inspection of signal controller phase logs for the ITO intersection."
+    },
+    "court_petition": {
+      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. DL11029481920",
+      "applicant": "Harish Verma (Registered Owner / Driver)",
+      "vehicle_details": "Motor Vehicle bearing Reg. No. DL 2C AK 9911",
+      "grounds": [
+        "1. That notice No. DL11029481920 was issued under Section 119 of the Motor Vehicles Act 1988 for alleged red light crossing.",
+        "2. That Indian Roads Congress guidelines (IRC:93-1985) mandate a minimum Amber/Yellow clearance interval of 3 to 5 seconds depending on arterial design speed to eliminate 'Dilemma Zones'.",
+        "3. That at the time of transit, the amber phase lasted less than 1.5 seconds before abrupt red illumination.",
+        "4. That had the applicant initiated emergency braking, a severe rear-end collision with following commercial transport vehicles was an immediate certainty.",
+        "5. That the crossing occurred during the defective clearance interval, governed by safe vehicle dynamics rather than intentional disobedience."
+      ],
+      "prayer": "WHEREFORE, it is prayed that this Hon'ble Court be pleased to direct verification of the municipal traffic signal timing logs and dismiss Notice No. DL11029481920."
+    }
+  }
+}
