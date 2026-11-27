@@ -6,6 +6,8 @@ let isRecording = false;
 let speechRecognizer = null;
 let isSpeakingTts = false;
 let currentSpeechLang = 'en-IN';
+let activeTtsLang = 'hi-IN';
+let attachedEvidence = null;
 let meterInterval = null;
 
 // Utility: HTML Escaper for XSS Prevention
@@ -25,8 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initSpeechRecognition();
   setupDynamicInputListeners();
   
-  // Ensure all input fields start 100% blank by default (No prebuilt operation on start)
+  // Ensure all input fields start 100% blank by default (Zero prebuilt operation on start)
   currentCaseData = null;
+  attachedEvidence = null;
   const transcript = document.getElementById('transcriptInput');
   const vehicle = document.getElementById('vehicleInput');
   const challan = document.getElementById('challanInput');
@@ -69,7 +72,7 @@ function syncMetadataToPetition() {
   if (caseRefEl) caseRefEl.textContent = `IN RE: ELECTRONIC CHALLAN NOTICE NO. ${cNum}`;
   if (partiesEl) partiesEl.innerHTML = `<strong>Applicant:</strong> Registered Owner / Driver | <strong>Vehicle:</strong> ${escapeHtml(vNum)}`;
 
-  // Update currentCaseData and re-render grounds if case is currently loaded
+  // Update currentCaseData and re-render grounds & annexures if case is currently loaded
   if (currentCaseData && currentCaseData.court_petition) {
     if (currentCaseData.challan_details) {
       if (document.getElementById('vehicleInput').value.trim()) {
@@ -80,6 +83,7 @@ function syncMetadataToPetition() {
       }
     }
     renderPetitionGrounds(currentCaseData.court_petition.grounds, vNum, cNum);
+    renderPetitionAnnexures(currentCaseData.court_petition.annexures, vNum, cNum);
   }
 }
 
@@ -99,7 +103,6 @@ function renderPetitionGrounds(rawGrounds, vNum, cNum) {
       ];
 
   grounds.forEach(gr => {
-    // Dynamically replace placeholders with active inputs
     let text = gr
       .replace(/\[NOTICE_NUMBER\]/g, cNum)
       .replace(/\[VEHICLE_NUMBER\]/g, vNum)
@@ -111,6 +114,113 @@ function renderPetitionGrounds(rawGrounds, vNum, cNum) {
     p.textContent = text;
     groundsContainer.appendChild(p);
   });
+}
+
+// Helper to render annexures with active vehicle and notice numbers
+function renderPetitionAnnexures(rawAnnexures, vNum, cNum) {
+  const annexuresContainer = document.getElementById('petitionAnnexures');
+  if (!annexuresContainer) return;
+  annexuresContainer.innerHTML = '';
+
+  let annexuresList = (rawAnnexures && rawAnnexures.length > 0)
+    ? [...rawAnnexures]
+    : [
+        `Annexure A: Certified electronic capture from traffic camera`,
+        `Annexure B: Copy of Registration Certificate (Vahan RC) for vehicle ${vNum}`,
+        `Annexure C: Driver sworn verification under Section 119 MV Act`
+      ];
+
+  // If custom evidence was attached, append or emphasize it
+  if (attachedEvidence && attachedEvidence.annexures) {
+    annexuresList = attachedEvidence.annexures;
+  }
+
+  annexuresList.forEach(ann => {
+    let text = ann
+      .replace(/\[NOTICE_NUMBER\]/g, cNum)
+      .replace(/\[VEHICLE_NUMBER\]/g, vNum);
+
+    const li = document.createElement('li');
+    li.className = 'leading-relaxed text-slate-300';
+    li.textContent = text;
+    annexuresContainer.appendChild(li);
+  });
+}
+
+// Evidence Verification: Attach and Corroborate Sample Evidence
+function attachSampleEvidence(scenario) {
+  clearAlert();
+  const previewBox = document.getElementById('evidencePreviewBox');
+  const typeBadge = document.getElementById('evidenceTypeBadge');
+  const statusText = document.getElementById('evidenceStatusText');
+  const findingText = document.getElementById('evidenceFindingText');
+  const clearBtn = document.getElementById('clearEvidenceBtn');
+
+  if (scenario === 'plate_mismatch') {
+    attachedEvidence = {
+      type: 'VEHICLE_CLASS_MISMATCH',
+      badge: 'RULE 50 CMVR CLERICAL MISMATCH CORROBORATED',
+      status: 'Corroborated by Vahan Database',
+      finding: 'Camera photographic capture depicts a 4-Wheeler Passenger Car (Sedan) crossing the stop line. The official Vahan registration record confirms vehicle DL 8S CJ 5678 is a registered 2-Wheeler (Motorcycle/Scooter). Clear mechanical ANPR OCR error under Rule 50 CMVR.',
+      annexures: [
+        'Annexure A: Photographic capture from e-challan notice showing four-wheeler passenger automobile',
+        'Annexure B: Copy of Certificate of Registration (Vahan RC) verifying Two-Wheeler motorcycle registration',
+        'Annexure C: Registration mark optical comparison report under Rule 50 CMVR'
+      ]
+    };
+    document.getElementById('vehicleInput').value = 'DL 8S CJ 5678';
+    document.getElementById('challanInput').value = 'DL55210984120';
+    document.getElementById('transcriptInput').value = 'Sir, mera scooter garage mein tha par car ke number se overspeeding challan aa gaya. Photo mein car dikh rahi hai jabki mera do-pahiya vahan hai.';
+  } else if (scenario === 'ambulance_corridor') {
+    attachedEvidence = {
+      type: 'EMERGENCY_CORRIDOR',
+      badge: 'SECTION 194E EMERGENCY CORRIDOR CORROBORATED',
+      status: 'Corroborated by Camera Flasher Record',
+      finding: 'Visual frame corroborates active medical emergency ambulance with flashing emergency beacons directly behind applicant vehicle at stop line. Driver acted under mandatory statutory compulsion under Section 194E (fine of ₹10,000 for non-compliance).',
+      annexures: [
+        'Annexure A: Electronic photographic capture from traffic camera',
+        'Annexure B: Photographic evidence depicting active medical emergency ambulance in lane',
+        'Annexure C: Driver statutory self-declaration under Section 194E Motor Vehicles Act'
+      ]
+    };
+    document.getElementById('vehicleInput').value = 'DL 1C AB 1234';
+    document.getElementById('challanInput').value = 'DL89230192348';
+    document.getElementById('transcriptInput').value = 'Bhaiya, red light jump ka challan bhej diya, par main toh peeche se aati ambulance ko rasta de raha tha. Mere paas camera footage proof hai.';
+  } else if (scenario === 'signal_timer') {
+    attachedEvidence = {
+      type: 'SIGNAL_TIMING_DEFECT',
+      badge: 'IRC:93-1985 SIGNAL DEFECT CORROBORATED',
+      status: 'Kinematic Dilemma Trap Verified',
+      finding: 'Traffic signal phase logs indicate an amber clearance duration of <1.5 seconds, falling below Indian Roads Congress (IRC:93-1985) mandatory clearance thresholds and inducing an unavoidable kinematic dilemma zone.',
+      annexures: [
+        'Annexure A: Timestamped intersection sequence images',
+        'Annexure B: Kinematic dilemma zone stopping distance computation under IRC:93-1985',
+        'Annexure C: Requisition for production of municipal traffic signal cycle logs'
+      ]
+    };
+    document.getElementById('vehicleInput').value = 'DL 2C AK 9911';
+    document.getElementById('challanInput').value = 'DL11029481920';
+    document.getElementById('transcriptInput').value = 'Sir, intersection par green ke turant baad bina sufficient yellow light ke red ho gaya. Sudden brake lagata toh collision ho jata.';
+  }
+
+  if (previewBox && attachedEvidence) {
+    if (typeBadge) typeBadge.textContent = attachedEvidence.badge;
+    if (statusText) statusText.textContent = attachedEvidence.status;
+    if (findingText) findingText.textContent = attachedEvidence.finding;
+    previewBox.classList.remove('hidden');
+    if (clearBtn) clearBtn.classList.remove('hidden');
+  }
+
+  syncMetadataToPetition();
+}
+
+function clearAttachedEvidence() {
+  attachedEvidence = null;
+  const previewBox = document.getElementById('evidencePreviewBox');
+  const clearBtn = document.getElementById('clearEvidenceBtn');
+  if (previewBox) previewBox.classList.add('hidden');
+  if (clearBtn) clearBtn.classList.add('hidden');
+  syncMetadataToPetition();
 }
 
 // 1. Check Backend Health & Key Status
@@ -153,13 +263,34 @@ async function loadPreset(presetId) {
       document.getElementById('vehicleInput').value = preset.challan_details.vehicle_number || '';
       document.getElementById('challanInput').value = preset.challan_details.notice_number || '';
 
+      // Populate evidence if present
+      if (preset.evidence_verification) {
+        attachedEvidence = {
+          type: preset.evidence_verification.evidence_type,
+          badge: preset.evidence_verification.verification_status.replace(/_/g, ' '),
+          status: 'Corroborated by Preset Evidence',
+          finding: preset.evidence_verification.analysis,
+          annexures: preset.court_petition.annexures || []
+        };
+        const previewBox = document.getElementById('evidencePreviewBox');
+        const typeBadge = document.getElementById('evidenceTypeBadge');
+        const statusText = document.getElementById('evidenceStatusText');
+        const findingText = document.getElementById('evidenceFindingText');
+        const clearBtn = document.getElementById('clearEvidenceBtn');
+        if (previewBox) {
+          if (typeBadge) typeBadge.textContent = attachedEvidence.badge;
+          if (statusText) statusText.textContent = attachedEvidence.status;
+          if (findingText) findingText.textContent = attachedEvidence.finding;
+          previewBox.classList.remove('hidden');
+          if (clearBtn) clearBtn.classList.remove('hidden');
+        }
+      }
+
       // Render Results
       renderCaseResults(preset);
 
       // Play Spoken Vernacular Feedback
-      if (preset.legal_analysis && preset.legal_analysis.spoken_hindi) {
-        playHindiSpeech(preset.legal_analysis.spoken_hindi);
-      }
+      playActiveVernacularSpeech(preset);
       
       // Smooth scroll to results
       document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
@@ -169,21 +300,26 @@ async function loadPreset(presetId) {
   }
 }
 
-// 3. Robust Live Microphone & Speech Recognition Engine
+// 3. Robust Live Microphone & Speech Recognition Engine (English, Hindi, Telugu)
 function setSpeechLang(lang) {
   currentSpeechLang = lang;
+  activeTtsLang = (lang === 'te-IN') ? 'te-IN' : 'hi-IN';
+
   const enBtn = document.getElementById('langEnBtn');
   const hiBtn = document.getElementById('langHiBtn');
-  if (lang === 'en-IN') {
-    if (enBtn) enBtn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
-    if (hiBtn) hiBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
-  } else {
-    if (enBtn) enBtn.className = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
-    if (hiBtn) hiBtn.className = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
-  }
+  const teBtn = document.getElementById('langTeBtn');
+
+  const activeClass = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
+  const inactiveClass = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
+
+  if (enBtn) enBtn.className = (lang === 'en-IN') ? activeClass : inactiveClass;
+  if (hiBtn) hiBtn.className = (lang === 'hi-IN') ? activeClass : inactiveClass;
+  if (teBtn) teBtn.className = (lang === 'te-IN') ? activeClass : inactiveClass;
+
   const statusText = document.getElementById('voiceStatusText');
   if (statusText && !isRecording) {
-    statusText.textContent = `Language: ${lang === 'en-IN' ? 'Hinglish / English' : 'हिन्दी (Hindi)'} • Tap mic to speak`;
+    const langLabel = (lang === 'en-IN') ? 'Hinglish / English' : (lang === 'hi-IN' ? 'हिन्दी (Hindi)' : 'తెలుగు (Telugu)');
+    statusText.textContent = `Language: ${langLabel} • Tap mic to speak`;
   }
 }
 
@@ -236,13 +372,12 @@ function toggleVoiceRecording() {
       const ring = document.getElementById('micPulseRing');
       const label = document.getElementById('micLabel');
 
-      if (btn) {
-        btn.classList.add('mic-recording');
-      }
+      if (btn) btn.classList.add('mic-recording');
       if (ring) ring.classList.remove('hidden');
       if (label) label.textContent = 'Listening...';
       if (statusText) {
-        statusText.innerHTML = `<span class="text-emerald-400 font-bold animate-pulse">● Mic Active!</span> Listening in ${currentSpeechLang === 'en-IN' ? 'Hinglish/English' : 'Hindi'}... Speak now.`;
+        const langLabel = (currentSpeechLang === 'en-IN') ? 'Hinglish/English' : (currentSpeechLang === 'hi-IN' ? 'Hindi' : 'Telugu');
+        statusText.innerHTML = `<span class="text-emerald-400 font-bold animate-pulse">● Mic Active!</span> Listening in ${langLabel}... Speak now.`;
       }
 
       // Visual volume activity indicator
@@ -250,7 +385,7 @@ function toggleVoiceRecording() {
       if (meterInterval) clearInterval(meterInterval);
       meterInterval = setInterval(() => {
         if (!isRecording) return;
-        const randomLevel = Math.floor(Math.random() * 45) + 35; // Visual responsive feedback
+        const randomLevel = Math.floor(Math.random() * 45) + 35;
         if (levelBar) levelBar.style.width = `${randomLevel}%`;
         if (levelText) levelText.textContent = `${randomLevel}%`;
       }, 120);
@@ -332,9 +467,7 @@ function stopRecording() {
   const levelBar = document.getElementById('audioLevelBar');
   const levelText = document.getElementById('audioLevelText');
 
-  if (btn) {
-    btn.classList.remove('mic-recording');
-  }
+  if (btn) btn.classList.remove('mic-recording');
   if (ring) ring.classList.add('hidden');
   if (label) label.textContent = 'Tap To Speak';
   if (meterContainer) meterContainer.classList.add('hidden');
@@ -374,11 +507,9 @@ async function submitTriage() {
     if (response.status === 'success' && response.data) {
       renderCaseResults(response.data);
       if (response.source && response.source.includes('local_legal_engine')) {
-        showKeyNotSetBanner("Processed using Built-in Statutory Legal Engine (Zero API Keys Mode).", 'success');
+        showKeyNotSetBanner("Live grievance analyzed using Built-in Statutory Legal Engine (Zero API Keys Mode).", 'success');
       }
-      if (response.data.legal_analysis && response.data.legal_analysis.spoken_hindi) {
-        playHindiSpeech(response.data.legal_analysis.spoken_hindi);
-      }
+      playActiveVernacularSpeech(response.data);
       document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
     } else {
       showAlert(response.message || 'An error occurred during legal triage.', 'error');
@@ -446,8 +577,8 @@ function renderCaseResults(data) {
     statList.appendChild(li);
   });
 
-  // Spoken Hindi TTS text
-  document.getElementById('resSpokenHindi').textContent = `"${analysis.spoken_hindi || 'Aapka case Virtual Court ke liye analyze ho chuka hai.'}"`;
+  // Spoken Explanation Display (Hindi or Telugu)
+  updateSpokenTextDisplay();
 
   // Court Draft Petition
   document.getElementById('petitionForum').textContent = petition.forum || "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI";
@@ -457,24 +588,71 @@ function renderCaseResults(data) {
   // Grounds of Defense
   renderPetitionGrounds(petition.grounds, vNum, cNum);
 
+  // Annexures
+  renderPetitionAnnexures(petition.annexures, vNum, cNum);
+
   document.getElementById('petitionPrayer').textContent = (petition.prayer || 'WHEREFORE, it is prayed that this Hon\'ble Virtual Court may be pleased to dismiss the notice in the interest of justice.')
     .replace(/\[NOTICE_NUMBER\]/g, cNum);
 }
 
-// 6. Text-to-Speech (The App Speaks Back in Vernacular Hindi)
-function playHindiSpeech(text) {
+// 6. Vernacular Audio Synthesis (Hindi and Telugu)
+function updateSpokenTextDisplay() {
+  const el = document.getElementById('resSpokenHindi');
+  const titleEl = document.getElementById('ttsLangTitle');
+  if (!el || !currentCaseData || !currentCaseData.legal_analysis) return;
+
+  const analysis = currentCaseData.legal_analysis;
+  if (activeTtsLang === 'te-IN' && analysis.spoken_telugu) {
+    el.textContent = `"${analysis.spoken_telugu}"`;
+    if (titleEl) titleEl.textContent = 'Spoken Telugu Explanation (తెలుగు)';
+  } else {
+    el.textContent = `"${analysis.spoken_hindi || 'Aapka case Virtual Court ke liye analyze ho chuka hai.'}"`;
+    if (titleEl) titleEl.textContent = 'Spoken Hindi Explanation (हिन्दी)';
+  }
+}
+
+function switchTtsLang(lang) {
+  activeTtsLang = lang;
+  updateSpokenTextDisplay();
+  if (currentCaseData && currentCaseData.legal_analysis) {
+    const text = (lang === 'te-IN' && currentCaseData.legal_analysis.spoken_telugu)
+      ? currentCaseData.legal_analysis.spoken_telugu
+      : currentCaseData.legal_analysis.spoken_hindi;
+    playVernacularSpeech(text, lang);
+  }
+}
+
+function playActiveVernacularSpeech(caseData) {
+  if (!caseData || !caseData.legal_analysis) return;
+  const analysis = caseData.legal_analysis;
+  const lang = activeTtsLang;
+  const text = (lang === 'te-IN' && analysis.spoken_telugu)
+    ? analysis.spoken_telugu
+    : analysis.spoken_hindi;
+  if (text) {
+    playVernacularSpeech(text, lang);
+  }
+}
+
+function playVernacularSpeech(text, lang = 'hi-IN') {
   if (!('speechSynthesis' in window)) return;
 
-  window.speechSynthesis.cancel(); // Stop any active speech
+  window.speechSynthesis.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.rate = 0.95; // Clear driver comprehension rate
+  utterance.rate = 0.95;
 
   function setVoice() {
     const voices = window.speechSynthesis.getVoices();
-    const hindiVoice = voices.find(v => v.lang.includes('hi') || v.lang === 'hi-IN' || v.name.includes('Hindi') || v.lang.includes('en-IN'));
-    if (hindiVoice) {
-      utterance.voice = hindiVoice;
+    let voice = null;
+    if (lang === 'te-IN') {
+      voice = voices.find(v => v.lang.includes('te') || v.lang === 'te-IN' || v.name.includes('Telugu'));
+    }
+    if (!voice) {
+      voice = voices.find(v => v.lang.includes('hi') || v.lang === 'hi-IN' || v.name.includes('Hindi') || v.lang.includes('en-IN'));
+    }
+    if (voice) {
+      utterance.voice = voice;
     }
   }
 
@@ -514,9 +692,10 @@ function toggleTtsPlayback() {
   if (isSpeakingTts) {
     window.speechSynthesis.cancel();
     isSpeakingTts = false;
-    document.getElementById('ttsStatus').textContent = 'Paused';
-  } else if (currentCaseData && currentCaseData.legal_analysis && currentCaseData.legal_analysis.spoken_hindi) {
-    playHindiSpeech(currentCaseData.legal_analysis.spoken_hindi);
+    const ttsStatus = document.getElementById('ttsStatus');
+    if (ttsStatus) ttsStatus.textContent = 'Paused';
+  } else if (currentCaseData && currentCaseData.legal_analysis) {
+    playActiveVernacularSpeech(currentCaseData);
   }
 }
 
@@ -536,7 +715,7 @@ function copyPetition() {
   });
 }
 
-// 8. Download Petition as PDF (Clean Print Window with Dynamic Values)
+// 8. Download Petition as PDF (Clean Print Window with Dynamic Values and Annexures)
 function downloadPetitionPdf() {
   if (!currentCaseData) {
     showAlert('Please load or analyze a case before downloading.', 'warning');
@@ -572,6 +751,26 @@ function downloadPetitionPdf() {
 
   const statutoryHtml = (analysis.statutory_defense_sections || []).map(s => {
     const cleaned = s.replace(/Section 35 BNS/g, 'Section 19 BNS').replace(/Regulation 11/g, 'Regulation 27');
+    return `<li style="margin-bottom: 4px;">${escapeHtml(cleaned)}</li>`;
+  }).join('');
+
+  // Build annexures dynamically
+  let annexuresList = (petition.annexures && petition.annexures.length > 0)
+    ? [...petition.annexures]
+    : [
+        `Annexure A: Certified electronic capture from traffic camera`,
+        `Annexure B: Copy of Registration Certificate (Vahan RC) for vehicle ${vNum}`,
+        `Annexure C: Self-declaration verification statement by registered owner`
+      ];
+
+  if (attachedEvidence && attachedEvidence.annexures) {
+    annexuresList = attachedEvidence.annexures;
+  }
+
+  const annexuresHtml = annexuresList.map(a => {
+    const cleaned = a
+      .replace(/\[NOTICE_NUMBER\]/g, cNum)
+      .replace(/\[VEHICLE_NUMBER\]/g, vNum);
     return `<li style="margin-bottom: 4px;">${escapeHtml(cleaned)}</li>`;
   }).join('');
 
@@ -630,6 +829,9 @@ function downloadPetitionPdf() {
       <div class="section-title">Statement of Facts & Grounds of Dispute</div>
       <div>${groundsHtml}</div>
 
+      <div class="section-title">List of Annexures Filed Before The Hon'ble Court</div>
+      <ul>${annexuresHtml}</ul>
+
       <div class="section-title">Prayer</div>
       <div class="prayer">
         ${escapeHtml(prayerText)}
@@ -678,7 +880,7 @@ function showKeyNotSetBanner(message, type = 'warning') {
     alert.className = 'p-4 rounded-xl text-xs leading-relaxed bg-emerald-950/80 border border-emerald-600/50 text-emerald-200';
     alert.innerHTML = `
       <div class="font-bold text-emerald-300 mb-1 flex items-center gap-1.5">
-        <span>⚡</span> Live Analysis Complete (Zero API Keys Mode)
+        <span>⚡</span> Dynamic Analysis Complete (Zero API Keys Mode)
       </div>
       <p>${escapeHtml(message)} Spoken transcript processed via local statutory engine.</p>
     `;

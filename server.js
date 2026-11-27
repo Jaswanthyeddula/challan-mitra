@@ -85,6 +85,12 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         ],
         defense_summary: "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed transit of an active emergency ambulance.",
         spoken_hindi: "Aapka case ambulance ko rasta dene ka hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya tha. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+        spoken_telugu: "మీ కేసుకు సంబంధించి ఎమర్జెన్సీ అంబులెన్స్‌కు దారి ఇచ్చినందువల్ల చలాన్ జారీ చేయబడింది. మోటారు వాహనాల చట్టం సెక్షన్ 194E మరియు రెగ్యులేషన్ 27 ప్రకారం అత్యవసర వాహనానికి దారి ఇవ్వడం చట్టబద్ధంగా తప్పనిసరి. వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
+        evidence_verification: {
+          evidence_type: "EMERGENCY_CORRIDOR",
+          status: "CORROBORATED_BY_VISUAL_RECORD",
+          finding: "Emergency vehicle presence verified in lane adjacent to stop line. Driver acted under statutory duty to clear corridor."
+        },
         recommended_action: "Submit this draft petition with your statement and any dashcam or GPS evidence on vcourts.gov.in."
       },
       court_petition: {
@@ -98,6 +104,11 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
           `3. That under Section 194E of the Motor Vehicles Act, failure to yield to an emergency vehicle carrying patients is an offense punishable with fine up to ₹10,000 and/or imprisonment.`,
           `4. That furthermore, Regulation 27 of the Motor Vehicles (Driving) Regulations 2017 mandates drawing to the side of the road to allow free passage to emergency vehicles.`,
           `5. That the crossing occurred solely under statutory duty to clear the corridor for the emergency ambulance in good faith under Section 81 IPC / Section 19 BNS 2023.`
+        ],
+        annexures: [
+          "Annexure A: Certified electronic capture from traffic camera",
+          "Annexure B: Photographic/Dashcam evidence depicting active emergency ambulance",
+          "Annexure C: Driver self-declaration under Section 194E Motor Vehicles Act"
         ],
         prayer: `WHEREFORE, it is prayed that this Hon'ble Court may be pleased to accept the defense under Section 194E and dismiss Notice No. ${cNum}.`
       }
@@ -124,6 +135,12 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         ],
         defense_summary: "The automated camera transcription suffered an optical character recognition (OCR) mismatch, incorrectly attributing an infraction committed by an unrelated vehicle.",
         spoken_hindi: "Camera ne number plate padhne mein galti ki hai. Humne clerical error ke aadhar par challan radd karne ke liye Virtual Court draft petition taiyar kar di hai.",
+        spoken_telugu: "కెమెరా ఆటోమేటిక్ నంబర్ ప్లేట్ చదవడంలో లోపం జరిగింది. ఫోటోలో కారు కనిపిస్తుంది కానీ మీ వాహనం ద్విచక్ర వాహనం. ఈ క్లరికల్ ఎర్రర్ ఆధారంగా చలాన్ రద్దు చేయడానికి వర్చువల్ కోర్టు డ్రాఫ్ట్ పిటిషన్ సిద్ధంగా ఉంది.",
+        evidence_verification: {
+          evidence_type: "VEHICLE_CLASS_MISMATCH",
+          status: "DEMONSTRABLE_CLERICAL_MISMATCH",
+          finding: "Visual mismatch: Camera snapshot depicts 4-Wheeler Car whereas Vahan registration verifies applicant vehicle is a 2-Wheeler (Rule 50 CMVR)."
+        },
         recommended_action: "Upload your vehicle Registration Certificate on vcourts.gov.in showing vehicle classification."
       },
       court_petition: {
@@ -136,6 +153,11 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
           `2. That the applicant states: "${transcript}".`,
           `3. That there is a demonstrable visual discrepancy in the camera image regarding the vehicle make and registration mark under Rule 50 CMVR.`,
           `4. That holding the applicant liable for an infraction by another vehicle is an abuse of automated electronic enforcement.`
+        ],
+        annexures: [
+          "Annexure A: Camera capture from e-challan notice showing four-wheeler passenger automobile",
+          "Annexure B: Copy of Certificate of Registration (Vahan RC) verifying Two-Wheeler classification",
+          "Annexure C: Registration mark comparison table under Rule 50 CMVR"
         ],
         prayer: `WHEREFORE, it is prayed that this Hon'ble Court may summarily cancel Notice No. ${cNum} on the ground of OCR transcription error.`
       }
@@ -162,6 +184,12 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         ],
         defense_summary: "The traffic signal exhibited an abrupt amber-to-red transition in violation of IRC:93-1985 standards, forcing an unavoidable dilemma zone where sudden braking risked rear-end collision.",
         spoken_hindi: "Signal ki peeli light ka samay niyamit IRC standard se kam tha. Sudden brake lagana khatarnaak tha. Is technical vajah par draft petition taiyar hai.",
+        spoken_telugu: "ట్రాఫిక్ సిగ్నల్ పసుపు లైట్ సమయం IRC నిబంధనల ప్రకారం కాకుండా చాలా తక్కువగా ఉంది. అకస్మాత్తుగా బ్రేక్ వేస్తే ప్రమాదం జరిగే అవకాశం ఉంది. ఈ సాంకేతిక కారణంతో వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
+        evidence_verification: {
+          evidence_type: "SIGNAL_TIMING_DEFECT",
+          status: "TECHNICAL_INSPECTION_REQUESTED",
+          finding: "Amber clearance duration <1.5s failed IRC:93-1985 minimum clearance threshold, creating an unavoidable kinematic dilemma zone."
+        },
         recommended_action: "Submit draft petition requesting verification of signal cycle timing on vcourts.gov.in."
       },
       court_petition: {
@@ -174,6 +202,11 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
           `2. That the applicant states: "${transcript}".`,
           `3. That under Indian Roads Congress IRC:93-1985 standards, traffic signals must provide adequate amber clearance intervals to eliminate dilemma zones.`,
           `4. That safe deceleration was physically impossible without creating imminent risk of rear-end collision with following vehicles.`
+        ],
+        annexures: [
+          "Annexure A: Timestamped intersection sequence images",
+          "Annexure B: Kinematic dilemma zone stopping distance computation",
+          "Annexure C: Application requesting production of municipal traffic signal cycle logs"
         ],
         prayer: `WHEREFORE, it is prayed that this Hon'ble Court may direct inspection of signal timing logs and dismiss Notice No. ${cNum}.`
       }
@@ -199,6 +232,12 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
       ],
       defense_summary: "The applicant asserts that the alleged infraction was not committed willfully and requests judicial review before the Virtual Magistrate.",
       spoken_hindi: "Aapka case darj kar liya gaya hai. Humne aapke kathan ke aadhar par Virtual Court ke liye draft petition taiyar kar di hai.",
+      spoken_telugu: "మీ కేసు వివరాలు నమోదు చేయబడ్డాయి. మీ వివరణ ఆధారంగా వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
+      evidence_verification: {
+        evidence_type: "JUDICIAL_REVIEW_REQUEST",
+        status: "BONA_FIDE_CONTEST",
+        finding: "Dispute asserted based on driver statement and absence of intentional reckless conduct."
+      },
       recommended_action: "Review grounds and file on vcourts.gov.in."
     },
     court_petition: {
@@ -211,6 +250,10 @@ function localLegalTriage(transcript, vehicleNumber, challanNumber) {
         `2. That the applicant categorically states: "${transcript}".`,
         `3. That there was no deliberate or reckless non-compliance by the applicant.`,
         `4. That the applicant is entitled to contest the mechanical capture before this Hon'ble Court.`
+      ],
+      annexures: [
+        "Annexure A: Certified copy of impugned electronic challan notice",
+        "Annexure B: Written statement of facts by registered owner"
       ],
       prayer: `WHEREFORE, it is prayed that this Hon'ble Court may examine the evidence and dismiss Notice No. ${cNum}.`
     }

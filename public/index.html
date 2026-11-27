@@ -119,13 +119,16 @@
           Tap the microphone and describe what happened. The browser transcribes your real voice live.
         </p>
 
-        <!-- Voice Language Toggle -->
+        <!-- Voice Language Toggle (Hinglish, Hindi, Telugu) -->
         <div class="inline-flex items-center gap-1.5 p-1 rounded-lg bg-slate-950 border border-slate-800 mt-2">
           <button id="langEnBtn" onclick="setSpeechLang('en-IN')" class="px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition">
             🇮🇳 Hinglish / English
           </button>
           <button id="langHiBtn" onclick="setSpeechLang('hi-IN')" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
             🇮🇳 हिन्दी (Hindi)
+          </button>
+          <button id="langTeBtn" onclick="setSpeechLang('te-IN')" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+            🇮🇳 తెలుగు (Telugu)
           </button>
         </div>
       </div>
@@ -178,6 +181,48 @@
             Challan / Notice ID:
           </label>
           <input type="text" id="challanInput" value="" placeholder="e.g. DL89230192348 (or detected from voice)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono placeholder-slate-600 focus:outline-none focus:border-amber-500">
+        </div>
+      </div>
+
+      <!-- Supporting Evidence & Challan Notice Annexure (Evidence-Backed Verification) -->
+      <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-semibold text-slate-300 flex items-center gap-1.5">
+            <span>📎</span> Supporting Evidence & Challan Snapshot <span class="text-[10px] text-emerald-400 font-mono">(Evidence Verification)</span>
+          </label>
+          <span class="text-[10px] text-slate-500">Optional Annexure</span>
+        </div>
+        
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          Verify e-challan camera evidence or RC details to substantiate vehicle classification mismatches, emergency vehicle presence, or signal timing defects:
+        </p>
+
+        <!-- Quick Evidence Test Scenarios -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[10px] text-slate-400 font-medium">Annexure Samples:</span>
+          <button type="button" onclick="attachSampleEvidence('plate_mismatch')" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-850 text-blue-300 border border-blue-500/30 text-[11px] transition">
+            📷 Camera vs RC Mismatch (Sedan vs Scooter)
+          </button>
+          <button type="button" onclick="attachSampleEvidence('ambulance_corridor')" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-850 text-amber-300 border border-amber-500/30 text-[11px] transition">
+            🚑 Ambulance Flasher Corroboration
+          </button>
+          <button type="button" onclick="attachSampleEvidence('signal_timer')" class="px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-850 text-purple-300 border border-purple-500/30 text-[11px] transition">
+            ⏱️ Dilemma Signal Phase Record
+          </button>
+          <button type="button" id="clearEvidenceBtn" onclick="clearAttachedEvidence()" class="hidden px-2 py-1 rounded bg-rose-950/50 hover:bg-rose-900 text-rose-300 border border-rose-800 text-[11px] transition">
+            ✕ Clear
+          </button>
+        </div>
+
+        <!-- Evidence Verification Live Card -->
+        <div id="evidencePreviewBox" class="hidden p-3 rounded-lg bg-slate-900 border border-slate-700/60 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="evidenceTypeBadge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+              EVIDENCE CORROBORATED
+            </span>
+            <span id="evidenceStatusText" class="text-[10px] font-mono text-emerald-400">Rule 50 CMVR Check Passed</span>
+          </div>
+          <div id="evidenceFindingText" class="text-slate-300 text-[11px] leading-relaxed"></div>
         </div>
       </div>
 
@@ -243,7 +288,7 @@
           </ul>
         </div>
 
-        <!-- Audio Player: Spoken Vernacular Feedback (TTS) -->
+        <!-- Audio Player: Spoken Vernacular Feedback (TTS in Hindi / Telugu) -->
         <div class="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 to-slate-950 border border-amber-600/30 flex items-center justify-between gap-4">
           <div class="flex items-center gap-3">
             <button id="ttsPlayButton" onclick="toggleTtsPlayback()" class="w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-md transition-all">
@@ -253,7 +298,8 @@
             </button>
             <div>
               <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                <span>🔊</span> Spoken Hindi Explanation
+                <span>🔊</span> <span id="ttsLangTitle">Spoken Explanation</span>
+                <span class="text-[10px] text-slate-400 font-normal">| <button onclick="switchTtsLang('hi-IN')" class="underline hover:text-white">Hindi</button> • <button onclick="switchTtsLang('te-IN')" class="underline hover:text-white">Telugu</button></span>
               </div>
               <p id="resSpokenHindi" class="text-xs text-slate-300 line-clamp-2 mt-0.5">
                 —
@@ -301,6 +347,12 @@
             <div id="petitionGrounds" class="space-y-1.5 pl-2 border-l border-slate-800">
               <!-- Dynamic grounds -->
             </div>
+          </div>
+          <div>
+            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">List of Annexures Attached:</strong>
+            <ul id="petitionAnnexures" class="space-y-1 text-slate-400 text-[11px] pl-4 list-disc font-mono">
+              <!-- Dynamic annexures -->
+            </ul>
           </div>
           <div>
             <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">Prayer:</strong>

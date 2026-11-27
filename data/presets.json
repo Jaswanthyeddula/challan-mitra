@@ -23,7 +23,13 @@
       ],
       "defense_summary": "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed transit of an active emergency ambulance carrying patients.",
       "spoken_hindi": "Aapka challan ambulance ko rasta dene ke dauran kata hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya hai. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
+      "spoken_telugu": "మీ కేసుకు సంబంధించి ఎమర్జెన్సీ అంబులెన్స్‌కు దారి ఇచ్చినందువల్ల చలాన్ జారీ చేయబడింది. మోటారు వాహనాల చట్టం సెక్షన్ 194E మరియు రెగ్యులేషన్ 27 ప్రకారం అత్యవసర వాహనానికి దారి ఇవ్వడం చట్టబద్ధంగా తప్పనిసరి. వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
       "recommended_action": "Download the draft dispute petition and submit with proof on the official portal (vcourts.gov.in)."
+    },
+    "evidence_verification": {
+      "evidence_type": "EMERGENCY_CORRIDOR",
+      "verification_status": "CORROBORATED_BY_VISUAL_RECORD",
+      "analysis": "Visual capture corroborates active emergency beacon/siren in corridor immediately adjacent to applicant vehicle. Failure to yield would have violated Section 194E (punishable with ₹10,000 fine)."
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
@@ -37,6 +43,11 @@
         "4. That furthermore, Regulation 27 of the Motor Vehicles (Driving) Regulations 2017 explicitly mandates drivers to draw their vehicle to the side of the road and stop to let an emergency vehicle pass.",
         "5. That the applicant drew forward past the stop line in good faith solely to prevent obstruction to medical emergency transit, protected under the Doctrine of Necessity (Section 81 IPC / Section 19 BNS 2023).",
         "6. That applicant requests verification of intersection camera footage to substantiate the presence of the emergency ambulance."
+      ],
+      "annexures": [
+        "Annexure A: Certified electronic capture from traffic intersection camera",
+        "Annexure B: Photographic evidence depicting active medical emergency ambulance in lane",
+        "Annexure C: Self-declaration affidavit under Section 194E Motor Vehicles Act"
       ],
       "prayer": "WHEREFORE, it is most respectfully prayed that this Hon'ble Virtual Court may be pleased to examine the emergency circumstances and dismiss Notice No. [NOTICE_NUMBER] in the interest of justice."
     }
@@ -64,7 +75,13 @@
       ],
       "defense_summary": "The automatic number plate recognition (ANPR) camera suffered an optical character recognition mismatch. The photographic capture clearly depicts a four-wheeler sedan, whereas the notice was erroneously generated against the applicant's registered two-wheeler scooter.",
       "spoken_hindi": "Camera ne number plate padhne mein galti ki hai. Photo mein car dikh rahi hai jabki aapka vahan do-pahiya scooter hai. Humne clerical error ke aadhar par Virtual Court ke liye draft petition taiyar kar di hai.",
+      "spoken_telugu": "కెమెరా ఆటోమేటిక్ నంబర్ ప్లేట్ చదవడంలో లోపం జరిగింది. ఫోటోలో కారు కనిపిస్తుంది కానీ మీ వాహనం ద్విచక్ర వాహనం. ఈ క్లరికల్ ఎర్రర్ ఆధారంగా చలాన్ రద్దు చేయడానికి వర్చువల్ కోర్టు డ్రాఫ్ట్ పిటిషన్ సిద్ధంగా ఉంది.",
       "recommended_action": "Attach vehicle Registration Certificate (RC) showing Two-Wheeler classification and contest on vcourts.gov.in."
+    },
+    "evidence_verification": {
+      "evidence_type": "VEHICLE_CLASS_MISMATCH",
+      "verification_status": "DEMONSTRABLE_CLERICAL_MISMATCH",
+      "analysis": "Visual evidence mismatch detected: Challan capture depicts LMV 4-Wheeler Passenger Sedan, whereas official Vahan database registration classifies applicant vehicle as 2-Wheeler (M-Cycle/Scooter). Clear Rule 50 CMVR OCR error."
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
@@ -77,6 +94,11 @@
         "3. That a visual inspection of the camera snapshot embedded in the challan reveals that the captured vehicle is a four-wheeler passenger automobile (Car), not a two-wheeler.",
         "4. That the ANPR camera system committed an optical transcription error (misreading character registration mark under Rule 50 CMVR).",
         "5. That holding the applicant liable for an infraction committed by an entirely distinct vehicle classification is an abuse of automated electronic enforcement."
+      ],
+      "annexures": [
+        "Annexure A: Photographic capture from e-challan notice showing four-wheeler passenger car",
+        "Annexure B: Copy of Certificate of Registration (Vahan RC) verifying Two-Wheeler motorcycle registration",
+        "Annexure C: Comparison matrix demonstrating OCR misread character under Rule 50 CMVR"
       ],
       "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may summarily quash and cancel Challan Notice No. [NOTICE_NUMBER] on the ground of demonstrable clerical misidentification."
     }
@@ -104,7 +126,13 @@
       ],
       "defense_summary": "The signal controller exhibited an abrupt amber-to-red transition in violation of IRC:93-1985 standards, creating an unavoidable dilemma zone where stopping would have provoked a severe rear-end collision with following traffic.",
       "spoken_hindi": "Traffic signal ki peeli light ka samay niyamit IRC standard se kam tha. Achanak break lagane par peeche se aane wale vahan se takkar ka khatra tha. Is technical vajah par draft petition taiyar hai.",
+      "spoken_telugu": "ట్రాఫిక్ సిగ్నల్ పసుపు లైట్ సమయం IRC నిబంధనల ప్రకారం కాకుండా చాలా తక్కువగా ఉంది. అకస్మాత్తుగా బ్రేక్ వేస్తే ప్రమాదం జరిగే అవకాశం ఉంది. ఈ సాంకేతిక కారణంతో వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
       "recommended_action": "Submit draft petition requesting inspection of signal controller phase logs for the intersection."
+    },
+    "evidence_verification": {
+      "evidence_type": "SIGNAL_TIMING_DEFECT",
+      "verification_status": "TECHNICAL_INSPECTION_REQUESTED",
+      "analysis": "Signal phase transition calculation: Amber clearance interval measured <1.5s against IRC:93-1985 mandatory minimum clearance, creating an unavoidable kinematic dilemma zone."
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
@@ -117,6 +145,11 @@
         "3. That at the time of transit, the amber phase transition was abrupt, leaving insufficient distance for safe deceleration.",
         "4. That had the applicant initiated emergency braking, a severe rear-end collision with following transport vehicles was an immediate certainty.",
         "5. That the crossing occurred during the defective clearance interval, governed by safe vehicle dynamics rather than intentional disobedience."
+      ],
+      "annexures": [
+        "Annexure A: Timestamped intersection sequence images",
+        "Annexure B: Technical computation sheet of dilemma zone stopping distance vs speed",
+        "Annexure C: Application requesting production of municipal signal controller cycle logs"
       ],
       "prayer": "WHEREFORE, it is prayed that this Hon'ble Court be pleased to direct verification of the municipal traffic signal timing logs and dismiss Notice No. [NOTICE_NUMBER]."
     }
