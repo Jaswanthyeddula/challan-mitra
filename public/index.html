@@ -23,6 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- Tesseract.js for Real Offline Browser-Based OCR (Runs 100% locally via WASM with Zero API Keys) -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
   
@@ -260,9 +262,12 @@
                 <span>Upload Challan Photo</span>
               </span>
             </label>
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="text-slate-500">Extracted Plate:</span>
-              <span id="challanDetectedPlate" class="font-mono text-amber-300 font-bold">—</span>
+            <div class="space-y-1 pt-1 border-t border-slate-850">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-slate-400 font-medium">Extracted Plate:</span>
+                <span id="challanOcrStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
+              </div>
+              <input type="text" id="challanDetectedPlate" placeholder="Auto-detected or enter plate" class="w-full font-mono text-amber-300 font-bold bg-slate-900 border border-slate-800 focus:border-amber-500 rounded px-2 py-1 text-xs outline-none" oninput="onPlateManualEdit()">
             </div>
           </div>
         </div>
@@ -291,9 +296,12 @@
                 <span>Upload Vehicle Photo</span>
               </span>
             </label>
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="text-slate-500">Extracted Plate:</span>
-              <span id="vehicleDetectedPlate" class="font-mono text-blue-300 font-bold">—</span>
+            <div class="space-y-1 pt-1 border-t border-slate-850">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-slate-400 font-medium">Extracted Plate:</span>
+                <span id="vehicleOcrStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
+              </div>
+              <input type="text" id="vehicleDetectedPlate" placeholder="Auto-detected or enter plate" class="w-full font-mono text-blue-300 font-bold bg-slate-900 border border-slate-800 focus:border-blue-500 rounded px-2 py-1 text-xs outline-none" oninput="onPlateManualEdit()">
             </div>
           </div>
         </div>
@@ -325,9 +333,16 @@
                 <span>Upload RC Document</span>
               </span>
             </label>
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="text-slate-500">Status:</span>
-              <span id="rcVerifiedStatus" class="font-mono text-slate-400">Not Uploaded</span>
+            <div class="space-y-1 pt-1 border-t border-slate-850">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-slate-400 font-medium">Registered Category:</span>
+                <span id="rcVerifiedStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
+              </div>
+              <select id="rcClassSelect" class="w-full font-mono text-emerald-300 bg-slate-900 border border-slate-800 focus:border-emerald-500 rounded px-2 py-1 text-xs outline-none" onchange="onRcClassChange()">
+                <option value="Two-Wheeler (Motorcycle/Scooter)">Two-Wheeler (Motorcycle/Scooter)</option>
+                <option value="Four-Wheeler (Passenger Car/LMV)">Four-Wheeler (Passenger Car/LMV)</option>
+                <option value="Commercial Transport Vehicle">Commercial Transport Vehicle</option>
+              </select>
             </div>
           </div>
         </div>
@@ -359,9 +374,16 @@
                 <span>Upload Dashcam Clip</span>
               </span>
             </label>
-            <div class="flex items-center justify-between text-[10px]">
-              <span class="text-slate-500">Status:</span>
-              <span id="dashcamVerifiedStatus" class="font-mono text-slate-400">Not Uploaded</span>
+            <div class="space-y-1 pt-1 border-t border-slate-850">
+              <div class="flex items-center justify-between text-[10px]">
+                <span class="text-slate-400 font-medium">Claim Finding:</span>
+                <span id="dashcamVerifiedStatus" class="font-mono text-slate-500 text-[10px]">Awaiting file</span>
+              </div>
+              <select id="dashcamFindingSelect" class="w-full font-mono text-purple-300 bg-slate-900 border border-slate-800 focus:border-purple-500 rounded px-2 py-1 text-xs outline-none" onchange="onDashcamFindingChange()">
+                <option value="Active Emergency Beacon Flasher in Adjacent Corridor">Emergency Beacon Flasher Active</option>
+                <option value="Amber Dilemma Zone (<1.5s Clearance Transition)">Amber Dilemma (&lt;1.5s Yellow)</option>
+                <option value="Obstruction / Diverted Traffic Flow Condition">Obstruction / Diverted Flow</option>
+              </select>
             </div>
           </div>
         </div>

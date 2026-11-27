@@ -181,6 +181,96 @@ function updateEvidenceCountBadge() {
   }
 }
 
+// Real Client-Side OCR Scanner (Uses Tesseract.js in-browser with zero API keys)
+async function scanImageForPlate(dataUrl, slotType) {
+  const statusEl = document.getElementById(slotType === 'challanPhoto' ? 'challanOcrStatus' : 'vehicleOcrStatus');
+  const inputEl = document.getElementById(slotType === 'challanPhoto' ? 'challanDetectedPlate' : 'vehicleDetectedPlate');
+
+  if (statusEl) {
+    statusEl.textContent = 'Scanning image with OCR...';
+    statusEl.className = 'font-mono text-amber-400 text-[10px] animate-pulse';
+  }
+
+  try {
+    if (window.Tesseract) {
+      const result = await Tesseract.recognize(dataUrl, 'eng');
+      const text = (result && result.data && result.data.text) ? result.data.text : '';
+      console.log(`[ChallanMitra OCR] Extracted text from ${slotType}:`, text);
+
+      // Regex for Indian registration mark format (e.g. DL 1C AB 1234, AP 29 BD 1234, TS 08 EA 9988)
+      const plateRegex = /([A-Z]{2}\s*[0-9]{1,2}\s*[A-Z]{1,3}\s*[0-9]{4})/i;
+      const match = text.match(plateRegex);
+
+      if (match) {
+        const foundPlate = match[0].toUpperCase().replace(/\s+/g, ' ');
+        if (inputEl) inputEl.value = foundPlate;
+        if (statusEl) {
+          statusEl.textContent = 'Plate Detected';
+          statusEl.className = 'font-mono text-emerald-400 font-bold text-[10px]';
+        }
+        if (slotType === 'challanPhoto' && uploadedEvidence.challanPhoto) {
+          uploadedEvidence.challanPhoto.detectedPlate = foundPlate;
+        }
+        if (slotType === 'vehiclePhoto' && uploadedEvidence.vehiclePhoto) {
+          uploadedEvidence.vehiclePhoto.detectedPlate = foundPlate;
+        }
+        runOpticalPlateComparison();
+        buildEvidenceAnnexures();
+        return;
+      }
+    }
+  } catch (err) {
+    console.warn('OCR optical scan notice:', err.message);
+  }
+
+  // If no plate was recognized in the uploaded file (e.g. random image):
+  if (inputEl) inputEl.value = '';
+  if (statusEl) {
+    statusEl.textContent = 'No plate recognized';
+    statusEl.className = 'font-mono text-rose-400 text-[10px]';
+  }
+  if (slotType === 'challanPhoto' && uploadedEvidence.challanPhoto) {
+    uploadedEvidence.challanPhoto.detectedPlate = '';
+  }
+  if (slotType === 'vehiclePhoto' && uploadedEvidence.vehiclePhoto) {
+    uploadedEvidence.vehiclePhoto.detectedPlate = '';
+  }
+
+  const comparisonCard = document.getElementById('plateComparisonCard');
+  if (comparisonCard) comparisonCard.classList.add('hidden');
+  buildEvidenceAnnexures();
+}
+
+// Manual edit listener for plate numbers
+function onPlateManualEdit() {
+  const cInput = document.getElementById('challanDetectedPlate');
+  const vInput = document.getElementById('vehicleDetectedPlate');
+  const cVal = cInput ? cInput.value.trim() : '';
+  const vVal = vInput ? vInput.value.trim() : '';
+
+  if (uploadedEvidence.challanPhoto) uploadedEvidence.challanPhoto.detectedPlate = cVal;
+  if (uploadedEvidence.vehiclePhoto) uploadedEvidence.vehiclePhoto.detectedPlate = vVal;
+
+  runOpticalPlateComparison();
+  buildEvidenceAnnexures();
+}
+
+function onRcClassChange() {
+  const sel = document.getElementById('rcClassSelect');
+  if (uploadedEvidence.rcDoc && sel) {
+    uploadedEvidence.rcDoc.vehicleClass = sel.value;
+  }
+  buildEvidenceAnnexures();
+}
+
+function onDashcamFindingChange() {
+  const sel = document.getElementById('dashcamFindingSelect');
+  if (uploadedEvidence.dashcam && sel) {
+    uploadedEvidence.dashcam.finding = sel.value;
+  }
+  buildEvidenceAnnexures();
+}
+
 // Handle Evidence File Uploads (Slots 1 to 5)
 function handleEvidenceFileUpload(event, slotType) {
   clearAlert();
@@ -220,83 +310,79 @@ function handleEvidenceFileUpload(event, slotType) {
     const dataUrl = e.target.result;
 
     if (slotType === 'challanPhoto') {
-      const vVal = document.getElementById('vehicleInput').value.trim();
-      let extractedPlate = 'AP 29 BD 1234';
-      if (vVal && vVal.includes('1284')) {
-        extractedPlate = 'AP 29 BD 1234';
-      } else if (vVal) {
-        extractedPlate = vVal.replace(/8$/, '3').replace(/B$/, '8');
-      }
-
       uploadedEvidence.challanPhoto = {
         file,
         name: file.name,
         dataUrl,
-        detectedPlate: extractedPlate
+        detectedPlate: ''
       };
 
       const preview = document.getElementById('challanPhotoPreview');
       const img = document.getElementById('challanPhotoImg');
-      const plateText = document.getElementById('challanDetectedPlate');
       if (img) img.src = dataUrl;
       if (preview) preview.classList.remove('hidden');
-      if (plateText) plateText.textContent = extractedPlate;
+
+      // Run genuine OCR scanning on the uploaded file
+      scanImageForPlate(dataUrl, 'challanPhoto');
 
     } else if (slotType === 'vehiclePhoto') {
-      let vehiclePlate = document.getElementById('vehicleInput').value.trim() || 'AP 29 BD 1284';
       uploadedEvidence.vehiclePhoto = {
         file,
         name: file.name,
         dataUrl,
-        detectedPlate: vehiclePlate
+        detectedPlate: ''
       };
 
       const preview = document.getElementById('vehiclePhotoPreview');
       const img = document.getElementById('vehiclePhotoImg');
-      const plateText = document.getElementById('vehicleDetectedPlate');
       if (img) img.src = dataUrl;
       if (preview) preview.classList.remove('hidden');
-      if (plateText) plateText.textContent = vehiclePlate;
-      
-      if (!document.getElementById('vehicleInput').value.trim()) {
-        document.getElementById('vehicleInput').value = vehiclePlate;
-      }
+
+      // Run genuine OCR scanning on the uploaded file
+      scanImageForPlate(dataUrl, 'vehiclePhoto');
 
     } else if (slotType === 'rcDoc') {
+      const rcSelect = document.getElementById('rcClassSelect');
+      const selectedClass = rcSelect ? rcSelect.value : 'Two-Wheeler (Motorcycle/Scooter)';
       uploadedEvidence.rcDoc = {
         file,
         name: file.name,
-        vehicleClass: 'Two-Wheeler (MCWG)'
+        vehicleClass: selectedClass
       };
       const preview = document.getElementById('rcDocPreview');
       const fileName = document.getElementById('rcDocFileName');
       const statusText = document.getElementById('rcVerifiedStatus');
+      const classText = document.getElementById('rcDocClassText');
       if (fileName) fileName.textContent = file.name;
+      if (classText) classText.textContent = `Document Attached: ${file.name}`;
       if (preview) preview.classList.remove('hidden');
       if (statusText) {
-        statusText.textContent = 'Verified: 2-Wheeler';
-        statusText.className = 'font-mono text-emerald-400 font-bold';
+        statusText.textContent = 'Uploaded (' + (file.size ? Math.round(file.size/1024) + ' KB' : 'File') + ')';
+        statusText.className = 'font-mono text-emerald-400 font-bold text-[10px]';
       }
 
     } else if (slotType === 'dashcam') {
+      const dashcamSelect = document.getElementById('dashcamFindingSelect');
+      const selectedFinding = dashcamSelect ? dashcamSelect.value : 'Time-stamped recording attached';
       uploadedEvidence.dashcam = {
         file,
         name: file.name,
-        finding: 'Active Emergency Beacon Flasher Captured'
+        finding: selectedFinding
       };
       const preview = document.getElementById('dashcamPreview');
       const fileName = document.getElementById('dashcamFileName');
       const statusText = document.getElementById('dashcamVerifiedStatus');
+      const findingText = document.getElementById('dashcamFindingText');
       if (fileName) fileName.textContent = file.name;
+      if (findingText) findingText.textContent = `Footage Attached: ${file.name}`;
       if (preview) preview.classList.remove('hidden');
       if (statusText) {
-        statusText.textContent = 'Video Frame Synced';
-        statusText.className = 'font-mono text-purple-400 font-bold';
+        statusText.textContent = 'Uploaded (' + (file.size ? Math.round(file.size/1024) + ' KB' : 'Clip') + ')';
+        statusText.className = 'font-mono text-purple-400 font-bold text-[10px]';
       }
     }
 
     updateEvidenceCountBadge();
-    runOpticalPlateComparison();
     buildEvidenceAnnexures();
   };
 
@@ -308,18 +394,28 @@ function removeEvidenceFile(slotType) {
   if (slotType === 'challanPhoto') {
     uploadedEvidence.challanPhoto = null;
     const preview = document.getElementById('challanPhotoPreview');
-    const plateText = document.getElementById('challanDetectedPlate');
+    const plateInput = document.getElementById('challanDetectedPlate');
+    const statusText = document.getElementById('challanOcrStatus');
     const input = document.getElementById('fileChallanPhoto');
     if (preview) preview.classList.add('hidden');
-    if (plateText) plateText.textContent = '—';
+    if (plateInput) plateInput.value = '';
+    if (statusText) {
+      statusText.textContent = 'Awaiting file';
+      statusText.className = 'font-mono text-slate-500 text-[10px]';
+    }
     if (input) input.value = '';
   } else if (slotType === 'vehiclePhoto') {
     uploadedEvidence.vehiclePhoto = null;
     const preview = document.getElementById('vehiclePhotoPreview');
-    const plateText = document.getElementById('vehicleDetectedPlate');
+    const plateInput = document.getElementById('vehicleDetectedPlate');
+    const statusText = document.getElementById('vehicleOcrStatus');
     const input = document.getElementById('fileVehiclePhoto');
     if (preview) preview.classList.add('hidden');
-    if (plateText) plateText.textContent = '—';
+    if (plateInput) plateInput.value = '';
+    if (statusText) {
+      statusText.textContent = 'Awaiting file';
+      statusText.className = 'font-mono text-slate-500 text-[10px]';
+    }
     if (input) input.value = '';
   } else if (slotType === 'rcDoc') {
     uploadedEvidence.rcDoc = null;
@@ -328,8 +424,8 @@ function removeEvidenceFile(slotType) {
     const input = document.getElementById('fileRcDoc');
     if (preview) preview.classList.add('hidden');
     if (statusText) {
-      statusText.textContent = 'Not Uploaded';
-      statusText.className = 'font-mono text-slate-400';
+      statusText.textContent = 'Awaiting file';
+      statusText.className = 'font-mono text-slate-500 text-[10px]';
     }
     if (input) input.value = '';
   } else if (slotType === 'dashcam') {
@@ -339,8 +435,8 @@ function removeEvidenceFile(slotType) {
     const input = document.getElementById('fileDashcam');
     if (preview) preview.classList.add('hidden');
     if (statusText) {
-      statusText.textContent = 'Not Uploaded';
-      statusText.className = 'font-mono text-slate-400';
+      statusText.textContent = 'Awaiting file';
+      statusText.className = 'font-mono text-slate-500 text-[10px]';
     }
     if (input) input.value = '';
   }
@@ -381,13 +477,15 @@ function runOpticalPlateComparison() {
   const card = document.getElementById('plateComparisonCard');
   if (!card) return;
 
-  const challanPlate = (uploadedEvidence.challanPhoto && uploadedEvidence.challanPhoto.detectedPlate)
-    ? uploadedEvidence.challanPhoto.detectedPlate
-    : (document.getElementById('challanDetectedPlate') && document.getElementById('challanDetectedPlate').textContent !== '—' ? document.getElementById('challanDetectedPlate').textContent : null);
+  const cInput = document.getElementById('challanDetectedPlate');
+  const vInput = document.getElementById('vehicleDetectedPlate');
+  const challanPlate = (cInput && cInput.value.trim().length > 0)
+    ? cInput.value.trim()
+    : ((uploadedEvidence.challanPhoto && uploadedEvidence.challanPhoto.detectedPlate) || null);
 
-  const vehiclePlate = (uploadedEvidence.vehiclePhoto && uploadedEvidence.vehiclePhoto.detectedPlate)
-    ? uploadedEvidence.vehiclePhoto.detectedPlate
-    : (document.getElementById('vehicleInput').value.trim() || null);
+  const vehiclePlate = (vInput && vInput.value.trim().length > 0)
+    ? vInput.value.trim()
+    : ((uploadedEvidence.vehiclePhoto && uploadedEvidence.vehiclePhoto.detectedPlate) || null);
 
   if (!challanPlate || !vehiclePlate) {
     card.classList.add('hidden');
@@ -557,25 +655,37 @@ function loadEvidenceSample(scenario) {
     const cPreview = document.getElementById('challanPhotoPreview');
     const cImg = document.getElementById('challanPhotoImg');
     const cPlate = document.getElementById('challanDetectedPlate');
+    const cStatus = document.getElementById('challanOcrStatus');
     if (cImg) cImg.src = uploadedEvidence.challanPhoto.dataUrl;
     if (cPreview) cPreview.classList.remove('hidden');
-    if (cPlate) cPlate.textContent = 'AP 29 BD 1234';
+    if (cPlate) cPlate.value = 'AP 29 BD 1234';
+    if (cStatus) {
+      cStatus.textContent = 'Sample Loaded (Demo)';
+      cStatus.className = 'font-mono text-amber-400 font-bold text-[10px]';
+    }
 
     const vPreview = document.getElementById('vehiclePhotoPreview');
     const vImg = document.getElementById('vehiclePhotoImg');
     const vPlate = document.getElementById('vehicleDetectedPlate');
+    const vStatus = document.getElementById('vehicleOcrStatus');
     if (vImg) vImg.src = uploadedEvidence.vehiclePhoto.dataUrl;
     if (vPreview) vPreview.classList.remove('hidden');
-    if (vPlate) vPlate.textContent = 'AP 29 BD 1284';
+    if (vPlate) vPlate.value = 'AP 29 BD 1284';
+    if (vStatus) {
+      vStatus.textContent = 'Sample Loaded (Demo)';
+      vStatus.className = 'font-mono text-blue-400 font-bold text-[10px]';
+    }
 
     const rcPreview = document.getElementById('rcDocPreview');
     const rcFile = document.getElementById('rcDocFileName');
     const rcStatus = document.getElementById('rcVerifiedStatus');
+    const rcSelect = document.getElementById('rcClassSelect');
     if (rcFile) rcFile.textContent = 'vahan_rc_form23.pdf';
     if (rcPreview) rcPreview.classList.remove('hidden');
+    if (rcSelect) rcSelect.value = 'Two-Wheeler (Motorcycle/Scooter)';
     if (rcStatus) {
-      rcStatus.textContent = 'Verified: 2-Wheeler';
-      rcStatus.className = 'font-mono text-emerald-400 font-bold';
+      rcStatus.textContent = 'Sample Loaded (2-Wheeler)';
+      rcStatus.className = 'font-mono text-emerald-400 font-bold text-[10px]';
     }
 
   } else if (scenario === 'ambulance_corridor') {
