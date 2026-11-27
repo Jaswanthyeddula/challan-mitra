@@ -69,15 +69,16 @@ app.get('/api/presets/:id', (req, res) => {
 
 // Automated Optical Number-Plate Comparison Endpoint
 app.post('/api/evidence/compare', (req, res) => {
-  const { challanPlate, vehiclePlate } = req.body;
-  if (!challanPlate || !vehiclePlate) {
+  const { challanPlate, vehiclePlate, actualPlate } = req.body;
+  const targetVehiclePlate = vehiclePlate || actualPlate;
+  if (!challanPlate || !targetVehiclePlate) {
     return res.status(400).json({
       status: 'error',
-      message: 'Both challanPlate and vehiclePlate are required for comparison.'
+      message: 'Both challanPlate and vehiclePlate (or actualPlate) are required for comparison.'
     });
   }
 
-  const comparison = comparePlates(challanPlate, vehiclePlate);
+  const comparison = comparePlates(challanPlate, targetVehiclePlate);
   res.json({
     status: 'success',
     source: 'local_optical_engine',

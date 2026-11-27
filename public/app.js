@@ -45,10 +45,18 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupDynamicInputListeners() {
   const vehicleInput = document.getElementById('vehicleInput');
   const challanInput = document.getElementById('challanInput');
+  const transcriptInput = document.getElementById('transcriptInput');
+
+  if (transcriptInput) {
+    transcriptInput.addEventListener('input', () => {
+      autoDetectDisputeOperation(transcriptInput.value);
+    });
+  }
 
   if (vehicleInput) {
     vehicleInput.addEventListener('input', () => {
       syncMetadataToPetition();
+      onPlateManualEdit();
     });
   }
 
@@ -155,6 +163,170 @@ let uploadedEvidence = {
   dashcam: null,
   supporting: []
 };
+
+let currentDisputeOperation = 'plate_mismatch';
+
+// 1. Operation-Aware Document Checklist & Highlighting
+function selectDisputeOperation(opType) {
+  currentDisputeOperation = opType;
+
+  // Update operation buttons
+  const ops = ['plate_mismatch', 'ambulance_corridor', 'signal_timer', 'obscured_sign', 'general'];
+  ops.forEach(op => {
+    const btn = document.getElementById(`opBtn_${op}`);
+    if (btn) {
+      if (op === opType) {
+        btn.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-amber-500 text-slate-950 transition';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
+      }
+    }
+  });
+
+  const nameEl = document.getElementById('activeOperationName');
+  const checklistEl = document.getElementById('operationChecklistItems');
+
+  // Reset all slot card borders and badges
+  const resetSlot = (cardId, badgeId, defaultText, defaultColor) => {
+    const card = document.getElementById(cardId);
+    const badge = document.getElementById(badgeId);
+    if (card) card.className = 'p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-slate-700 transition flex flex-col justify-between';
+    if (badge) {
+      badge.textContent = defaultText;
+      badge.className = `text-[10px] font-mono ${defaultColor} px-2 py-0.5 rounded border`;
+    }
+  };
+
+  const highlightSlot = (cardId, badgeId, text, borderClass, badgeClass) => {
+    const card = document.getElementById(cardId);
+    const badge = document.getElementById(badgeId);
+    if (card) card.className = `p-3.5 rounded-xl bg-slate-950 border-2 ${borderClass} transition flex flex-col justify-between shadow-lg`;
+    if (badge) {
+      badge.textContent = text;
+      badge.className = `text-[10px] font-mono font-bold ${badgeClass} px-2 py-0.5 rounded border`;
+    }
+  };
+
+  resetSlot('slotCard_challanPhoto', 'badgeSlot1', 'Camera Frame', 'text-amber-400 bg-amber-500/10 border-amber-500/20');
+  resetSlot('slotCard_vehiclePhoto', 'badgeSlot2', 'Physical Vehicle', 'text-blue-400 bg-blue-500/10 border-blue-500/20');
+  resetSlot('slotCard_rcDoc', 'badgeSlot3', 'Vahan Form 23', 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20');
+  resetSlot('slotCard_dashcam', 'badgeSlot4', 'Video Clip', 'text-purple-400 bg-purple-500/10 border-purple-500/20');
+  resetSlot('slotCard_supporting', 'badgeSlot5', 'Site Proof', 'text-slate-400 bg-slate-800 border-slate-700');
+
+  if (opType === 'plate_mismatch') {
+    if (nameEl) nameEl.innerHTML = `<span>📷</span> Camera ANPR / Vehicle Misidentification`;
+    if (checklistEl) {
+      checklistEl.innerHTML = `
+        <div class="p-2 rounded bg-slate-900 border border-amber-500/50 text-amber-300">
+          <span class="font-bold">1. Challan Photo (REQUIRED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Examine vehicle body model & plate captured by camera</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-blue-500/50 text-blue-300">
+          <span class="font-bold">2. Vehicle Photo (REQUIRED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Prove actual vehicle body (2W vs 4W) & physical plate</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-emerald-500/50 text-emerald-300">
+          <span class="font-bold">3. RC Document (RECOMMENDED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Form 23 proof of lawful registered vehicle class (Rule 50 CMVR)</span>
+        </div>
+      `;
+    }
+    highlightSlot('slotCard_challanPhoto', 'badgeSlot1', '⭐ REQUIRED', 'border-amber-500/80 shadow-amber-500/10', 'text-amber-300 bg-amber-500/20 border-amber-500/40');
+    highlightSlot('slotCard_vehiclePhoto', 'badgeSlot2', '⭐ REQUIRED', 'border-blue-500/80 shadow-blue-500/10', 'text-blue-300 bg-blue-500/20 border-blue-500/40');
+    highlightSlot('slotCard_rcDoc', 'badgeSlot3', '⭐ RECOMMENDED', 'border-emerald-500/60 shadow-emerald-500/10', 'text-emerald-300 bg-emerald-500/20 border-emerald-500/40');
+
+  } else if (opType === 'ambulance_corridor') {
+    if (nameEl) nameEl.innerHTML = `<span>🚑</span> Emergency Ambulance Yielding (Section 194E)`;
+    if (checklistEl) {
+      checklistEl.innerHTML = `
+        <div class="p-2 rounded bg-slate-900 border border-purple-500/50 text-purple-300">
+          <span class="font-bold">1. Dashcam Footage (REQUIRED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Time-stamped recording of active ambulance flasher / siren behind</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-amber-500/40 text-amber-300">
+          <span class="font-bold">2. Challan Photo (RECOMMENDED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Rear camera frame depicting emergency vehicle in corridor</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-slate-700 text-slate-400">
+          <span class="font-bold">3. Vehicle Photo / RC (OPTIONAL):</span>
+          <span class="block text-[10px] text-slate-500 font-sans mt-0.5">Not required for emergency priority defense</span>
+        </div>
+      `;
+    }
+    highlightSlot('slotCard_dashcam', 'badgeSlot4', '⭐ REQUIRED', 'border-purple-500/80 shadow-purple-500/10', 'text-purple-300 bg-purple-500/20 border-purple-500/40');
+    highlightSlot('slotCard_challanPhoto', 'badgeSlot1', '⭐ RECOMMENDED', 'border-amber-500/60 shadow-amber-500/10', 'text-amber-300 bg-amber-500/20 border-amber-500/40');
+
+  } else if (opType === 'signal_timer') {
+    if (nameEl) nameEl.innerHTML = `<span>⏱️</span> Amber Signal Dilemma Zone (IRC:93-1985)`;
+    if (checklistEl) {
+      checklistEl.innerHTML = `
+        <div class="p-2 rounded bg-slate-900 border border-purple-500/50 text-purple-300">
+          <span class="font-bold">1. Dashcam Footage (REQUIRED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Video showing yellow signal transition duration under 1.5s</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-amber-500/40 text-amber-300">
+          <span class="font-bold">2. Challan Photo (RECOMMENDED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Timestamped stop line crossing sequence</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-slate-700 text-slate-400">
+          <span class="font-bold">3. Vehicle Photo (OPTIONAL):</span>
+          <span class="block text-[10px] text-slate-500 font-sans mt-0.5">Not required for timing dilemma defense</span>
+        </div>
+      `;
+    }
+    highlightSlot('slotCard_dashcam', 'badgeSlot4', '⭐ REQUIRED', 'border-purple-500/80 shadow-purple-500/10', 'text-purple-300 bg-purple-500/20 border-purple-500/40');
+    highlightSlot('slotCard_challanPhoto', 'badgeSlot1', '⭐ RECOMMENDED', 'border-amber-500/60 shadow-amber-500/10', 'text-amber-300 bg-amber-500/20 border-amber-500/40');
+
+  } else if (opType === 'obscured_sign') {
+    if (nameEl) nameEl.innerHTML = `<span>🪧</span> Obscured Signboard / Road Geometry (Section 116)`;
+    if (checklistEl) {
+      checklistEl.innerHTML = `
+        <div class="p-2 rounded bg-slate-900 border border-slate-600 text-slate-200">
+          <span class="font-bold">1. Supporting Photos (REQUIRED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Photographs showing hidden sign, overgrown tree branches, or missing board</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-amber-500/40 text-amber-300">
+          <span class="font-bold">2. Challan Photo (RECOMMENDED):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">Location reference where violation was recorded</span>
+        </div>
+        <div class="p-2 rounded bg-slate-900 border border-slate-700 text-slate-400">
+          <span class="font-bold">3. Vehicle Photo (OPTIONAL):</span>
+          <span class="block text-[10px] text-slate-500 font-sans mt-0.5">Optional reference</span>
+        </div>
+      `;
+    }
+    highlightSlot('slotCard_supporting', 'badgeSlot5', '⭐ REQUIRED', 'border-amber-500/80 shadow-amber-500/10', 'text-amber-300 bg-amber-500/20 border-amber-500/40');
+    highlightSlot('slotCard_challanPhoto', 'badgeSlot1', '⭐ RECOMMENDED', 'border-amber-500/60 shadow-amber-500/10', 'text-amber-300 bg-amber-500/20 border-amber-500/40');
+
+  } else {
+    if (nameEl) nameEl.innerHTML = `<span>⚖️</span> General Contest / Driver Statement`;
+    if (checklistEl) {
+      checklistEl.innerHTML = `
+        <div class="p-2 rounded bg-slate-900 border border-slate-700 text-slate-300 col-span-3">
+          <span class="font-bold">Driver Sworn Statement (Section 119/208 MV Act):</span>
+          <span class="block text-[10px] text-slate-400 font-sans mt-0.5">No digital uploads are compulsory. Your petition will be formulated on your factual statement for summary disposal before the Virtual Court.</span>
+        </div>
+      `;
+    }
+  }
+
+  runOpticalPlateComparison();
+  buildEvidenceAnnexures();
+}
+
+// Auto-detect operation from transcript keywords
+function autoDetectDisputeOperation(text) {
+  const lower = (text || '').toLowerCase();
+  if (lower.includes('ambulance') || lower.includes('patient') || lower.includes('hospital') || lower.includes('siren')) {
+    selectDisputeOperation('ambulance_corridor');
+  } else if (lower.includes('camera') || lower.includes('plate') || lower.includes('mismatch') || lower.includes('scooter') || lower.includes('sedan') || lower.includes('do-pahiya')) {
+    selectDisputeOperation('plate_mismatch');
+  } else if (lower.includes('yellow') || lower.includes('amber') || lower.includes('peeli') || (lower.includes('signal') && lower.includes('timer'))) {
+    selectDisputeOperation('signal_timer');
+  } else if (lower.includes('sign') || lower.includes('board') || lower.includes('tree') || lower.includes('hidden') || lower.includes('ped')) {
+    selectDisputeOperation('obscured_sign');
+  }
+}
 
 // Update count badge & clear button
 function updateEvidenceCountBadge() {
@@ -472,7 +644,7 @@ function clearAllEvidence() {
   syncMetadataToPetition();
 }
 
-// Automated Number-Plate Optical OCR Comparison
+// Automated Multi-Attribute Forensic Evidence Comparison
 function runOpticalPlateComparison() {
   const card = document.getElementById('plateComparisonCard');
   if (!card) return;
@@ -487,15 +659,31 @@ function runOpticalPlateComparison() {
     ? vInput.value.trim()
     : ((uploadedEvidence.vehiclePhoto && uploadedEvidence.vehiclePhoto.detectedPlate) || null);
 
-  if (!challanPlate || !vehiclePlate) {
+  // Read vehicle visual attributes (Body Type & Color)
+  const cTypeEl = document.getElementById('challanVehicleType');
+  const vTypeEl = document.getElementById('vehicleActualType');
+  const cColorEl = document.getElementById('challanVehicleColor');
+  const vColorEl = document.getElementById('vehicleActualColor');
+  const rcClassEl = document.getElementById('rcClassSelect');
+
+  const challanType = cTypeEl ? cTypeEl.value : 'Four-Wheeler (Car/Sedan)';
+  const vehicleType = vTypeEl ? vTypeEl.value : 'Two-Wheeler (Motorcycle/Scooter)';
+  const challanColor = cColorEl ? cColorEl.value : 'Red';
+  const vehicleColor = vColorEl ? vColorEl.value : 'White';
+  const rcClass = rcClassEl ? rcClassEl.value : 'Two-Wheeler (Motorcycle/Scooter)';
+
+  // Only hide card if NO plate AND NO photos are uploaded
+  if (!challanPlate && !vehiclePlate && !uploadedEvidence.challanPhoto && !uploadedEvidence.vehiclePhoto) {
     card.classList.add('hidden');
     return;
   }
 
-  const cleanC = challanPlate.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
-  const cleanV = vehiclePlate.replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  const cleanC = (challanPlate || 'UNSPECIFIED').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  const cleanV = (vehiclePlate || 'UNSPECIFIED').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
 
-  const isMismatch = (cleanC !== cleanV);
+  const isPlateMismatch = (cleanC !== cleanV);
+  const isTypeMismatch = (challanType !== vehicleType);
+  const isColorMismatch = (challanColor !== vehicleColor);
 
   // Compute character diffs
   const diffs = [];
@@ -522,37 +710,76 @@ function runOpticalPlateComparison() {
     ocrPairs.some(p => p[0] === d.challan && p[1] === d.vehicle)
   );
 
-  let explanation = '';
-  if (diffs.length > 0 && hasOcrConfusion) {
-    const desc = diffs.map(d => `Position ${d.pos}: '${d.challan}' in camera snapshot vs '${d.vehicle}' on vehicle`).join(', ');
-    explanation = `Optical character OCR misclassification detected (${desc}). Camera sensor distortion under Rule 50 CMVR.`;
-  } else if (diffs.length > 0) {
-    explanation = `Character discrepancy detected at ${diffs.length} position(s) between camera capture and registered vehicle.`;
+  let plateFinding = '';
+  if (isPlateMismatch && hasOcrConfusion) {
+    const desc = diffs.map(d => `Pos ${d.pos}: '${d.challan}' vs '${d.vehicle}'`).join(', ');
+    plateFinding = `Optical OCR mismatch (${desc})`;
+  } else if (isPlateMismatch) {
+    plateFinding = `Alphanumeric mismatch (${diffs.length} char difference)`;
   } else {
-    explanation = `Plate numbers match exactly (${challanPlate}).`;
+    plateFinding = `Plates match exactly`;
   }
 
-  // Populate comparison table exactly as requested
-  const tblC = document.getElementById('tblChallanPlate');
-  const tblV = document.getElementById('tblVehiclePlate');
-  const tblR = document.getElementById('tblComparisonResult');
+  // Populate Multi-Attribute Comparison Table
+  const tblCPlate = document.getElementById('tblChallanPlate');
+  const tblVPlate = document.getElementById('tblVehiclePlate');
+  const tblPlateF = document.getElementById('tblPlateFinding');
+
+  const tblCType = document.getElementById('tblChallanType');
+  const tblVType = document.getElementById('tblVehicleType');
+  const tblTypeF = document.getElementById('tblTypeFinding');
+
+  const tblCColor = document.getElementById('tblChallanColor');
+  const tblVColor = document.getElementById('tblVehicleColor');
+  const tblColorF = document.getElementById('tblColorFinding');
+
+  const tblRc = document.getElementById('tblRcStatus');
   const tblRec = document.getElementById('tblRecommendation');
   const badge = document.getElementById('comparisonStatusBadge');
 
-  if (tblC) tblC.textContent = challanPlate;
-  if (tblV) tblV.textContent = vehiclePlate;
-  if (tblR) {
-    tblR.textContent = isMismatch ? 'Possible mismatch detected' : 'Numbers match';
-    tblR.className = isMismatch ? 'py-2 font-bold text-rose-400' : 'py-2 font-bold text-emerald-400';
+  if (tblCPlate) tblCPlate.textContent = challanPlate || '—';
+  if (tblVPlate) tblVPlate.textContent = vehiclePlate || '—';
+  if (tblPlateF) {
+    tblPlateF.textContent = plateFinding;
+    tblPlateF.className = isPlateMismatch ? 'py-2 pr-3 font-bold text-rose-400' : 'py-2 pr-3 font-bold text-emerald-400';
   }
-  if (tblRec) {
-    tblRec.textContent = isMismatch
-      ? 'Verify original camera evidence'
-      : 'If challenging on emergency or signal grounds, proceed with statutory defense.';
+
+  if (tblCType) tblCType.textContent = challanType;
+  if (tblVType) tblVType.textContent = vehicleType;
+  if (tblTypeF) {
+    tblTypeF.textContent = isTypeMismatch ? 'Statutory Class Mismatch (Rule 50 CMVR)' : 'Classification Matches';
+    tblTypeF.className = isTypeMismatch ? 'py-2 pr-3 font-bold text-rose-400' : 'py-2 pr-3 font-bold text-emerald-400';
   }
+
+  if (tblCColor) tblCColor.textContent = challanColor;
+  if (tblVColor) tblVColor.textContent = vehicleColor;
+  if (tblColorF) {
+    tblColorF.textContent = isColorMismatch ? `Color Discrepancy (${challanColor} vs ${vehicleColor})` : 'Color Matches';
+    tblColorF.className = isColorMismatch ? 'py-2 pr-3 font-bold text-amber-400' : 'py-2 pr-3 font-bold text-emerald-400';
+  }
+
+  if (tblRc) {
+    tblRc.textContent = uploadedEvidence.rcDoc ? `Form 23 Attached (${rcClass})` : `Pending RC Upload`;
+  }
+
+  // Synthesize Judicial Recommendation
+  let recommendation = '';
+  if (isTypeMismatch && isPlateMismatch) {
+    recommendation = `Substantive Grounds for Dismissal: Camera record depicts a ${challanColor} ${challanType} with misread plate '${challanPlate || 'Capture'}', whereas applicant lawfully owns a ${vehicleColor} ${vehicleType} bearing '${vehiclePlate || 'HSRP'}'. Request summary dismissal under Rule 50 CMVR and Section 63 BSA 2023.`;
+  } else if (isTypeMismatch) {
+    recommendation = `Vehicle Classification Conflict: Camera snapshot depicts a ${challanType}, whereas applicant's vehicle is registered as a ${vehicleType}. Imposition of penalty violates Section 2(21) vs 2(27) MV Act.`;
+  } else if (isPlateMismatch) {
+    recommendation = `Optical Transcription Error: Camera ANPR misread license plate (${plateFinding}). Verify intersection camera raw logs under Section 63 BSA 2023.`;
+  } else {
+    recommendation = `Vehicle attributes and plates match. Proceed with statutory defense based on emergency ambulance corridor or signal timing dilemma.`;
+  }
+
+  if (tblRec) tblRec.textContent = recommendation;
+
   if (badge) {
-    badge.textContent = isMismatch ? 'MISMATCH DETECTED' : 'EXACT MATCH';
-    badge.className = isMismatch
+    const hasAnyDiscrepancy = isPlateMismatch || isTypeMismatch || isColorMismatch;
+    badge.textContent = hasAnyDiscrepancy ? 'DISCREPANCY DETECTED' : 'EXACT MATCH';
+    badge.className = hasAnyDiscrepancy
       ? 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono'
       : 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono';
   }
@@ -562,9 +789,11 @@ function runOpticalPlateComparison() {
   const visualV = document.getElementById('plateVisualVehicleText');
   const diffExp = document.getElementById('plateDiffExplanation');
 
-  if (visualC) visualC.textContent = challanPlate;
-  if (visualV) visualV.textContent = vehiclePlate;
-  if (diffExp) diffExp.textContent = explanation;
+  if (visualC) visualC.textContent = challanPlate || '—';
+  if (visualV) visualV.textContent = vehiclePlate || '—';
+  if (diffExp) {
+    diffExp.textContent = `${plateFinding} • Vehicle Body: ${challanType} (in camera) vs ${vehicleType} (on record)`;
+  }
 
   card.classList.remove('hidden');
 }
@@ -575,24 +804,29 @@ function buildEvidenceAnnexures() {
   const vNum = document.getElementById('vehicleInput').value.trim() || '[Vehicle Reg. Number]';
   const cNum = document.getElementById('challanInput').value.trim() || '[Challan Notice ID]';
 
+  const cType = document.getElementById('challanVehicleType') ? document.getElementById('challanVehicleType').value : 'Four-Wheeler';
+  const vType = document.getElementById('vehicleActualType') ? document.getElementById('vehicleActualType').value : 'Two-Wheeler';
+  const cColor = document.getElementById('challanVehicleColor') ? document.getElementById('challanVehicleColor').value : 'Red';
+  const vColor = document.getElementById('vehicleActualColor') ? document.getElementById('vehicleActualColor').value : 'White';
+
   if (uploadedEvidence.challanPhoto) {
-    annexures.push(`Annexure A: Electronic photographic capture from traffic camera (Extracted Plate: ${uploadedEvidence.challanPhoto.detectedPlate || 'Captured'})`);
+    annexures.push(`Annexure A: Certified electronic capture from traffic camera (Depicting ${cColor} ${cType}, Plate: ${uploadedEvidence.challanPhoto.detectedPlate || 'Captured'})`);
   } else {
-    annexures.push(`Annexure A: Requisition for certified electronic camera snapshot from traffic enforcement server`);
+    annexures.push(`Annexure A: Requisition for production of certified electronic camera snapshot from traffic enforcement server`);
   }
 
   if (uploadedEvidence.vehiclePhoto) {
-    annexures.push(`Annexure B: Photographic proof of registered vehicle bearing HSRP plate ${uploadedEvidence.vehiclePhoto.detectedPlate || vNum}`);
+    annexures.push(`Annexure B: Photographic proof of registered vehicle (Confirming ${vColor} ${vType} bearing HSRP plate ${uploadedEvidence.vehiclePhoto.detectedPlate || vNum})`);
   } else if (uploadedEvidence.rcDoc) {
-    annexures.push(`Annexure B: Copy of Certificate of Registration (Vahan RC Form 23) verifying vehicle ${vNum} (${uploadedEvidence.rcDoc.vehicleClass || 'Two-Wheeler'})`);
+    annexures.push(`Annexure B: Copy of Certificate of Registration (Vahan RC Form 23) verifying lawful ownership of ${vType}`);
   } else {
     annexures.push(`Annexure B: Vahan digital registration record verification for vehicle ${vNum}`);
   }
 
   if (uploadedEvidence.challanPhoto && uploadedEvidence.vehiclePhoto) {
-    annexures.push(`Annexure C: Automated Optical Character Comparison Report under Rule 50 CMVR and Section 63 BSA 2023`);
+    annexures.push(`Annexure C: Automated Forensic Vehicle Classification & Optical Comparison Report under Rule 50 CMVR & Section 63 BSA 2023`);
   } else if (uploadedEvidence.dashcam) {
-    annexures.push(`Annexure C: Time-stamped dashcam audio-video recording verifying emergency transit / signal dilemma`);
+    annexures.push(`Annexure C: Time-stamped dashcam audio-video recording (${uploadedEvidence.dashcam.finding || 'Emergency corridor log'})`);
   } else {
     annexures.push(`Annexure C: Driver statutory sworn self-declaration under Section 119/194E Motor Vehicles Act`);
   }
@@ -602,10 +836,10 @@ function buildEvidenceAnnexures() {
   }
 
   attachedEvidence = {
-    type: (uploadedEvidence.challanPhoto && uploadedEvidence.vehiclePhoto) ? 'VEHICLE_CLASS_MISMATCH' : 'ATTACHED_USER_PROOF',
-    badge: (uploadedEvidence.challanPhoto && uploadedEvidence.vehiclePhoto) ? 'RULE 50 CMVR OPTICAL MISMATCH' : 'DOCUMENTARY PROOF ATTACHED',
-    status: `${annexures.length} Evidentiary Annexures Prepared`,
-    finding: document.getElementById('plateDiffExplanation') ? document.getElementById('plateDiffExplanation').textContent : 'Supporting evidence attached by applicant.',
+    type: 'FORENSIC_VEHICLE_DISCREPANCY',
+    badge: 'RULE 50 CMVR VEHICLE CLASSIFICATION MISMATCH',
+    status: `${annexures.length} Evidentiary Annexures Filed`,
+    finding: `Camera snapshot depicts a ${cColor} ${cType}, whereas applicant vehicle is a ${vColor} ${vType} bearing plate ${vNum}.`,
     annexures: annexures
   };
 
@@ -920,6 +1154,7 @@ function toggleVoiceRecording() {
         transcriptInput.value = fullText;
         transcriptInput.classList.add('border-amber-500');
         setTimeout(() => transcriptInput.classList.remove('border-amber-500'), 300);
+        autoDetectDisputeOperation(fullText);
       }
     };
 
