@@ -165,19 +165,19 @@
         <textarea id="transcriptInput" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main ambulance ko rasta de raha tha..."></textarea>
       </div>
 
-      <!-- Vehicle / Challan Metadata inputs (Editable - Updates petition live) -->
+      <!-- Vehicle / Challan Metadata inputs (Starts 100% Blank by default) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
         <div>
           <label class="text-[11px] font-medium text-slate-400 block mb-1">
-            Vehicle Reg. Number <span class="text-slate-500 font-normal">(Sample: DL 1C AB 1234 - edit to update)</span>:
+            Vehicle Reg. Number:
           </label>
-          <input type="text" id="vehicleInput" value="DL 1C AB 1234" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
+          <input type="text" id="vehicleInput" value="" placeholder="e.g. DL 1C AB 1234 (or detected from voice)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono placeholder-slate-600 focus:outline-none focus:border-amber-500">
         </div>
         <div>
           <label class="text-[11px] font-medium text-slate-400 block mb-1">
-            Challan / Notice ID <span class="text-slate-500 font-normal">(Sample: DL89230192348 - edit to update)</span>:
+            Challan / Notice ID:
           </label>
-          <input type="text" id="challanInput" value="DL89230192348" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono focus:outline-none focus:border-amber-500">
+          <input type="text" id="challanInput" value="" placeholder="e.g. DL89230192348 (or detected from voice)" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-3 py-2 text-xs text-slate-200 font-mono placeholder-slate-600 focus:outline-none focus:border-amber-500">
         </div>
       </div>
 

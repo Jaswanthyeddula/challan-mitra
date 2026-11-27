@@ -11,12 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initSpeechRecognition();
   setupDynamicInputListeners();
   
-  // Requirement: Do NOT auto-load any preset on fresh start. Start completely clean!
+  // Requirement: Ensure all input fields start 100% BLANK by default!
   currentCaseData = null;
+  const transcript = document.getElementById('transcriptInput');
+  const vehicle = document.getElementById('vehicleInput');
+  const challan = document.getElementById('challanInput');
   const resultsSection = document.getElementById('resultsSection');
-  if (resultsSection) {
-    resultsSection.classList.add('hidden');
-  }
+
+  if (transcript) transcript.value = '';
+  if (vehicle) vehicle.value = '';
+  if (challan) challan.value = '';
+  if (resultsSection) resultsSection.classList.add('hidden');
 });
 
 // Setup dynamic real-time input listeners (Requirement 4)

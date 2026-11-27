@@ -61,8 +61,8 @@ app.get('/api/presets/:id', (req, res) => {
 // Local Rule-Based Legal Engine (Runs 100% Offline with Zero API Keys)
 function localLegalTriage(transcript, vehicleNumber, challanNumber) {
   const text = (transcript || '').toLowerCase();
-  const vNum = vehicleNumber || 'DL 1C AB 1234';
-  const cNum = challanNumber || ('DL' + Math.floor(1000000000 + Math.random() * 9000000000));
+  const vNum = (vehicleNumber && vehicleNumber.trim().length > 0) ? vehicleNumber.trim() : 'Vehicle Pending Verification';
+  const cNum = (challanNumber && challanNumber.trim().length > 0) ? challanNumber.trim() : 'E-CHALLAN-PENDING';
   
   // Scenario 1: Emergency Vehicle / Ambulance Yield
   if (text.includes('ambulance') || text.includes('hospital') || text.includes('emergency') || text.includes('patient') || text.includes('rasta') || text.includes('side')) {
