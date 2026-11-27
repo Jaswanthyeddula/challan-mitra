@@ -24,12 +24,12 @@ try {
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
-  const hasGeminiKey = Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0);
+  const hasGeminiKey = Boolean(process.env.ENABLE_GEMINI === 'true' && process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0);
   res.json({
     status: 'ok',
     service: 'ChallanMitra Backend',
     version: '1.0.0',
-    mode: hasGeminiKey ? 'live_ai_enabled' : 'offline_presets_only',
+    mode: hasGeminiKey ? 'live_cloud_llm' : 'zero_key_statutory_engine',
     hasApiKey: hasGeminiKey,
     port: PORT,
     timestamp: new Date().toISOString()
@@ -271,15 +271,15 @@ app.post('/api/triage', async (req, res) => {
     });
   }
 
-  const geminiApiKey = process.env.GEMINI_API_KEY;
+  const enableGemini = process.env.ENABLE_GEMINI === 'true' && Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim().length > 0);
 
-  // If no Gemini API key is provided, use the built-in Local Legal Engine (Zero Keys Required!)
-  if (!geminiApiKey || geminiApiKey.trim().length === 0 || geminiApiKey === 'your_gemini_api_key_here') {
+  // Default: Built-in Statutory Legal Engine (Zero Keys Required, 100% Offline, Instant response)
+  if (!enableGemini) {
     const localResult = localLegalTriage(transcript, vehicleNumber, challanNumber);
     return res.json({
       status: 'success',
       source: 'local_legal_engine',
-      notice: 'Processed via Local Legal Parser (No API Key Required)',
+      notice: 'Processed via Built-in Statutory Legal Engine (Zero API Keys Mode)',
       data: localResult
     });
   }

@@ -237,9 +237,9 @@ async function checkBackendHealth() {
           modeText.previousElementSibling.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
         }
       } else {
-        modeText.textContent = 'Zero-Key Mode (Presets Active)';
+        modeText.textContent = 'Zero-Key Mode (Statutory Engine Active)';
         if (modeText.previousElementSibling) {
-          modeText.previousElementSibling.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+          modeText.previousElementSibling.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
         }
       }
     }
