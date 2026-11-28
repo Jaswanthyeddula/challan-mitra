@@ -66,10 +66,10 @@ app.get('/api/presets/:id', (req, res) => {
 });
 
 app.post('/api/evidence/compare', (req, res) => {
-  const { challanPlate, vehiclePlate, actualPlate } = req.body;
+  const { challanPlate, vehiclePlate, actualPlate } = req.body || {};
   const targetPlate = vehiclePlate || actualPlate;
 
-  if (!challanPlate || !targetPlate) {
+  if (typeof challanPlate !== 'string' || typeof targetPlate !== 'string' || !challanPlate.trim() || !targetPlate.trim()) {
     return res.status(400).json({
       status: 'error',
       message: 'Both challanPlate and vehiclePlate are required.'
@@ -85,17 +85,30 @@ app.post('/api/evidence/compare', (req, res) => {
 });
 
 app.post('/api/triage', (req, res) => {
-  const { transcript, vehicleNumber, challanNumber, attachedEvidence } = req.body;
+  const { transcript, vehicleNumber, challanNumber, attachedEvidence } = req.body || {};
 
-  if (!transcript || !transcript.trim()) {
+  if (typeof transcript !== 'string' || !transcript.trim()) {
     return res.status(400).json({
       status: 'error',
       message: 'Grievance description or transcript is required.'
     });
   }
 
+  if ((vehicleNumber != null && typeof vehicleNumber !== 'string') ||
+      (challanNumber != null && typeof challanNumber !== 'string')) {
+    return res.status(400).json({
+      status: 'error',
+      message: 'Vehicle and notice numbers must be text.'
+    });
+  }
+
+  const annexures = attachedEvidence && Array.isArray(attachedEvidence.annexures)
+    ? attachedEvidence.annexures.filter(item => typeof item === 'string')
+    : [];
+  const safeEvidence = annexures.length ? { annexures } : null;
+
   try {
-    const result = triageCase(transcript, vehicleNumber, challanNumber, attachedEvidence);
+    const result = triageCase(transcript.trim(), vehicleNumber, challanNumber, safeEvidence);
     return res.json({
       status: 'success',
       source: 'local_legal_engine',

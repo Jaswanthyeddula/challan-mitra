@@ -42,7 +42,7 @@ Open **`http://localhost:3000`** in your browser.
 # Install dependencies
 npm install
 
-# Run automated statutory fact-checking test suite (36/36 tests)
+# Run the rules-engine test suite (40 tests)
 npm test
 
 # Start server on http://localhost:3000
@@ -96,9 +96,9 @@ challan-mitra/
 
 ---
 
-## 🧪 Automated Fact-Checking Test Suite
+## 🧪 Rules Engine Tests
 
-Run the statutory fact-checking test suite:
+Run the rules-engine tests:
 ```bash
 npm test
 ```

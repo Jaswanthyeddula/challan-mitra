@@ -150,6 +150,7 @@ function autoExtractEntitiesFromSpeech(text) {
     if (entityDefense) entityDefense.textContent = 'Amber Dilemma Trap (IRC:93 & Reg 12)';
     renderCaseEvidenceStudio('signal_timer_defect');
   } else {
+    currentCaseType = 'general_contest';
     if (entityViolation) entityViolation.textContent = 'Alleged Infraction (Sec 119 MV Act)';
     if (entityDefense) entityDefense.textContent = 'Statutory Defense / Natural Justice';
   }
@@ -362,6 +363,66 @@ function buildEvidenceAnnexuresForCase(caseType) {
   syncMetadataToPetition();
 }
 
+// Resolve condition-specific petition title, subtitle, and cause reference
+function resolveConditionMeta(data, fallbackType) {
+  const pet = data?.court_petition || {};
+  const evType = data?.legal_analysis?.evidence_verification?.evidence_type;
+  const validity = data?.legal_analysis?.dispute_validity;
+  const type = fallbackType || currentCaseType;
+
+  const isEmergency = 
+    pet.draft_type?.includes('194E') ||
+    evType === 'EMERGENCY_CORRIDOR' ||
+    validity === 'POSSIBLE_STATUTORY_DEFENSE_GROUNDS' ||
+    type === 'ambulance_yield';
+
+  const isCameraOcr = 
+    pet.draft_type?.includes('Rule 50') ||
+    evType === 'VEHICLE_CLASS_MISMATCH' ||
+    validity === 'POSSIBLE_CLERICAL_ERROR' ||
+    type === 'plate_ocr_glitch';
+
+  const isSignalDilemma = 
+    pet.draft_type?.includes('IRC:93') ||
+    evType === 'SIGNAL_TIMING_DEFECT' ||
+    validity === 'POSSIBLE_TECHNICAL_SIGNAL_DEFECT' ||
+    type === 'signal_timer_defect';
+
+  if (isEmergency) {
+    return {
+      draftType: pet.draft_type || 'Virtual Traffic Court Petition: Section 194E Emergency Vehicle Priority Exemption',
+      subtitle: pet.subtitle || 'Statutory defense under Section 194E MV Act & Regulation 27 for crossing stop line to yield to emergency vehicle',
+      docTitle: pet.petition_title || 'SPECIAL DISPUTE PETITION UNDER SECTION 194E MV ACT READ WITH REGULATION 27 (EMERGENCY CORRIDOR YIELD)',
+      caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (STATUTORY EMERGENCY YIELD DEFENSE UNDER SECTION 194E MV ACT READ WITH REGULATION 27)'
+    };
+  }
+
+  if (isCameraOcr) {
+    return {
+      draftType: pet.draft_type || 'Virtual Traffic Court Petition: Rule 50 CMVR Camera Optical Transcription Error',
+      subtitle: pet.subtitle || 'Clerical misidentification dispute under Rule 50 CMVR & Section 63 BSA for mismatched vehicle classification',
+      docTitle: pet.petition_title || 'APPLICATION FOR SUMMARY DISMISSAL DUE TO MECHANICAL OCR MISIDENTIFICATION (RULE 50 CMVR)',
+      caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (DISPUTE AS TO IDENTITY & VEHICLE CLASSIFICATION UNDER RULE 50 CMVR READ WITH SECTION 63 BSA)'
+    };
+  }
+
+  if (isSignalDilemma) {
+    return {
+      draftType: pet.draft_type || 'Virtual Traffic Court Petition: Regulation 12(3)(b) & IRC:93 Amber Light Dilemma Defense',
+      subtitle: pet.subtitle || 'Kinematic dilemma zone defense under Regulation 12(3)(b) & IRC:93-1985 for abrupt amber transition',
+      docTitle: pet.petition_title || 'STATUTORY OBJECTION PETITION UNDER REGULATION 12(3)(b) & IRC:93-1985 (SIGNAL TIMING DEFECT)',
+      caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (TECHNICAL SIGNAL TIMING DEFECT UNDER REGULATION 12(3)(b) READ WITH IRC:93-1985)'
+    };
+  }
+
+  return {
+    draftType: pet.draft_type || 'Virtual Traffic Court Dispute Petition (Summary Traffic Offenses)',
+    subtitle: pet.subtitle || 'Formal dispute statement under Section 119 and Section 208 of the Motor Vehicles Act 1988',
+    docTitle: pet.petition_title || 'DISPUTE PETITION UNDER SECTION 119 READ WITH SECTION 208 MV ACT 1988',
+    caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (STATUTORY CONTEST UNDER SECTION 119 / 208 MV ACT)'
+  };
+}
+
 // Live synchronization between input fields and petition
 function syncMetadataToPetition() {
   const vNum = (document.getElementById('vehicleInput')?.value.trim()) || '[Vehicle Reg. Number]';
@@ -370,10 +431,22 @@ function syncMetadataToPetition() {
   const noticeEl = document.getElementById('resNoticeNo');
   const caseRefEl = document.getElementById('petitionCaseRef');
   const partiesEl = document.getElementById('petitionParties');
+  const draftTypeEl = document.getElementById('petitionDraftType');
+  const subTitleEl = document.getElementById('petitionHeaderSubtitle');
+  const docTitleEl = document.getElementById('petitionDocTitle');
 
   if (noticeEl) noticeEl.textContent = cNum;
-  if (caseRefEl) caseRefEl.textContent = `IN RE: ELECTRONIC CHALLAN NOTICE NO. ${cNum}`;
   if (partiesEl) partiesEl.innerHTML = `<strong>Applicant:</strong> Registered Owner / Driver | <strong>Vehicle:</strong> ${escapeHtml(vNum)}`;
+
+  const meta = resolveConditionMeta(currentCaseData, currentCaseType);
+  if (draftTypeEl) draftTypeEl.textContent = meta.draftType;
+  if (subTitleEl) subTitleEl.textContent = meta.subtitle;
+  if (docTitleEl) docTitleEl.textContent = meta.docTitle;
+
+  if (caseRefEl) {
+    const template = currentCaseData?.court_petition?.case_reference_template || meta.caseRefTemplate;
+    caseRefEl.textContent = template.replace(/\[NOTICE_NUMBER\]/g, cNum);
+  }
 
   if (currentCaseData && currentCaseData.court_petition) {
     renderPetitionGrounds(currentCaseData.court_petition.grounds, vNum, cNum);
@@ -993,8 +1066,18 @@ function renderCaseResults(data) {
   updateSpokenTextDisplay();
 
   // Court Draft Petition
+  const meta = resolveConditionMeta(currentCaseData, currentCaseType);
+  const draftTypeEl = document.getElementById('petitionDraftType');
+  const subTitleEl = document.getElementById('petitionHeaderSubtitle');
+  const docTitleEl = document.getElementById('petitionDocTitle');
+
+  if (draftTypeEl) draftTypeEl.textContent = meta.draftType;
+  if (subTitleEl) subTitleEl.textContent = meta.subtitle;
+  if (docTitleEl) docTitleEl.textContent = meta.docTitle;
+
   document.getElementById('petitionForum').textContent = petition.forum || "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT";
-  document.getElementById('petitionCaseRef').textContent = `IN RE: ELECTRONIC CHALLAN NOTICE NO. ${cNum}`;
+  const caseRefTemplate = petition.case_reference_template || petition.case_reference || meta.caseRefTemplate;
+  document.getElementById('petitionCaseRef').textContent = caseRefTemplate.replace(/\[NOTICE_NUMBER\]/g, cNum);
   document.getElementById('petitionParties').innerHTML = `<strong>Applicant:</strong> Registered Owner / Driver | <strong>Vehicle:</strong> ${escapeHtml(vNum)}`;
 
   // Grounds of Defense & Annexures

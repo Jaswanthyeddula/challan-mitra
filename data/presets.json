@@ -33,7 +33,11 @@
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
-      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER]",
+      "draft_type": "Virtual Traffic Court Petition: Section 194E Emergency Vehicle Priority Exemption",
+      "subtitle": "Statutory defense under Section 194E MV Act & Regulation 27 for crossing stop line to yield to emergency vehicle",
+      "petition_title": "SPECIAL DISPUTE PETITION UNDER SECTION 194E MV ACT READ WITH REGULATION 27 (EMERGENCY CORRIDOR YIELD)",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (STATUTORY EMERGENCY YIELD DEFENSE UNDER SECTION 194E MV ACT READ WITH REGULATION 27)",
+      "case_reference_template": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (STATUTORY EMERGENCY YIELD DEFENSE UNDER SECTION 194E MV ACT READ WITH REGULATION 27)",
       "applicant": "Registered Owner / Driver (Sample Applicant)",
       "vehicle_details": "Motor Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
       "grounds": [
@@ -85,7 +89,11 @@
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
-      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER]",
+      "draft_type": "Virtual Traffic Court Petition: Rule 50 CMVR Camera Optical Transcription Error",
+      "subtitle": "Clerical misidentification dispute under Rule 50 CMVR & Section 63 BSA for mismatched vehicle classification",
+      "petition_title": "APPLICATION FOR SUMMARY DISMISSAL DUE TO MECHANICAL OCR MISIDENTIFICATION (RULE 50 CMVR)",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (DISPUTE AS TO IDENTITY & VEHICLE CLASSIFICATION UNDER RULE 50 CMVR READ WITH SECTION 63 BSA)",
+      "case_reference_template": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (DISPUTE AS TO IDENTITY & VEHICLE CLASSIFICATION UNDER RULE 50 CMVR READ WITH SECTION 63 BSA)",
       "applicant": "Registered Owner (Sample Applicant)",
       "vehicle_details": "Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
       "grounds": [
@@ -136,7 +144,11 @@
     },
     "court_petition": {
       "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
-      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER]",
+      "draft_type": "Virtual Traffic Court Petition: Regulation 12(3)(b) & IRC:93 Amber Light Dilemma Defense",
+      "subtitle": "Kinematic dilemma zone defense under Regulation 12(3)(b) & IRC:93-1985 for abrupt amber transition",
+      "petition_title": "STATUTORY OBJECTION PETITION UNDER REGULATION 12(3)(b) & IRC:93-1985 (SIGNAL TIMING DEFECT)",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (TECHNICAL SIGNAL TIMING DEFECT UNDER REGULATION 12(3)(b) READ WITH IRC:93-1985)",
+      "case_reference_template": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (TECHNICAL SIGNAL TIMING DEFECT UNDER REGULATION 12(3)(b) READ WITH IRC:93-1985)",
       "applicant": "Registered Owner / Driver (Sample Applicant)",
       "vehicle_details": "Motor Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
       "grounds": [

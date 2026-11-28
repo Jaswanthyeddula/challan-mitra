@@ -272,6 +272,44 @@ console.log('Running legal engine tests...\n');
   );
 }
 
+// 9. Condition-specific petition draft titles & cause references
+{
+  const ambRes = triageCase("Ambulance ko side dene ke liye stop line cross kiya", "DL 1C AB 1234", "CH-AMB-01");
+  assert(
+    ambRes.court_petition.draft_type.includes('Section 194E Emergency Vehicle Priority') &&
+    ambRes.court_petition.petition_title.includes('SECTION 194E') &&
+    ambRes.court_petition.case_reference.includes('CH-AMB-01') &&
+    ambRes.court_petition.case_reference.includes('SECTION 194E'),
+    'Test 9.1: Emergency vehicle yield sets condition-specific petition title & cause reference'
+  );
+
+  const ocrRes = triageCase("Camera photo mein car dikh rahi hai mera scooter hai wrong plate", "DL 2S CD 5678", "CH-OCR-02");
+  assert(
+    ocrRes.court_petition.draft_type.includes('Rule 50 CMVR Camera Optical Transcription Error') &&
+    ocrRes.court_petition.petition_title.includes('RULE 50 CMVR') &&
+    ocrRes.court_petition.case_reference.includes('CH-OCR-02') &&
+    ocrRes.court_petition.case_reference.includes('RULE 50 CMVR'),
+    'Test 9.2: Camera OCR mismatch sets condition-specific petition title & cause reference'
+  );
+
+  const amberRes = triageCase("Yellow light timing too short sudden red signal unavoidable", "DL 3C EF 9012", "CH-AMB-03");
+  assert(
+    amberRes.court_petition.draft_type.includes('Regulation 12(3)(b) & IRC:93') &&
+    amberRes.court_petition.petition_title.includes('IRC:93-1985') &&
+    amberRes.court_petition.case_reference.includes('CH-AMB-03') &&
+    amberRes.court_petition.case_reference.includes('IRC:93-1985'),
+    'Test 9.3: Amber signal dilemma sets condition-specific petition title & cause reference'
+  );
+
+  const genRes = triageCase("Maine stop line cross nahi kiya camera galat timing capture kar raha hai", "DL 4C GH 3456", "CH-GEN-04");
+  assert(
+    genRes.court_petition.draft_type.includes('Summary Traffic Offenses') &&
+    genRes.court_petition.petition_title.includes('SECTION 119') &&
+    genRes.court_petition.case_reference.includes('CH-GEN-04'),
+    'Test 9.4: General contest sets appropriate summary dispute petition title & cause reference'
+  );
+}
+
 console.log(`\nResults: ${passedTests}/${totalTests} tests passed.`);
 if (passedTests !== totalTests) {
   process.exit(1);
