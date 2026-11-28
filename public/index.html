@@ -32,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
   
-  <!-- Tesseract.js for In-Browser WASM OCR (Zero Cloud API Keys) -->
+  <!-- Tesseract OCR -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body class="min-h-screen text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
@@ -143,7 +143,7 @@
       </div>
     </section>
 
-    <!-- CARD 1: THE VOICE COCKPIT (Boliye-Style Clean Simplicity) -->
+    <!-- Section 1: Voice Input -->
     <section class="glass-panel p-6 sm:p-7 rounded-2xl space-y-6 relative" id="voiceSection">
       
       <!-- Section Header -->
@@ -183,13 +183,16 @@
       <div class="flex flex-col items-center justify-center py-4 space-y-4">
         
         <div class="mic-btn-shell">
-          <div id="micPulseRing" class="absolute -inset-2 rounded-full bg-amber-500/20 animate-ping hidden pointer-events-none"></div>
-          <button id="micButton" onclick="toggleVoiceRecording()" class="mic-btn-main group" title="Click to start speech recording">
-            <svg id="micIcon" class="w-8 h-8 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"></path>
-            </svg>
-            <span id="micLabel" class="text-[9px] font-black uppercase tracking-wider mt-1 text-slate-950">Tap To Speak</span>
-          </button>
+          <div class="mic-btn-orbit">
+            <div id="micPulseRing" class="mic-pulse-ring hidden" aria-hidden="true"></div>
+            <button id="micButton" onclick="toggleVoiceRecording()" class="mic-btn-main group" title="Start voice input" aria-label="Start voice input" type="button">
+              <svg id="micIcon" class="mic-icon transition-transform group-hover:scale-105" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="2.75" width="6" height="12" rx="3" stroke-width="1.8"></rect>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.75 11.25a6.25 6.25 0 0 0 12.5 0M12 17.5v3.75m-3 0h6"></path>
+              </svg>
+            </button>
+          </div>
+          <span id="micLabel" class="mic-label">Tap to speak</span>
         </div>
 
         <!-- Live Sound Level Meter -->
@@ -221,11 +224,11 @@
         <textarea id="transcriptInput" rows="3" class="w-full bg-slate-900/90 border border-white/[0.08] rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/50 transition-all leading-relaxed" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main peeche se aati ambulance ko rasta de raha tha..."></textarea>
       </div>
 
-      <!-- Extracted Dispute Entities (Wispr Flow NLP Intake Rail) -->
+      <!-- Extracted case details -->
       <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono flex items-center gap-1.5">
-            <span>⚡</span> Extracted Case Metadata (NLP Zero-Typing Intake)
+            <span>⚡</span> Case Metadata
           </span>
           <span id="extractionStatusTag" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 font-semibold">
             Live Synchronized

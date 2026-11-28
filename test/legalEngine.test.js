@@ -1,15 +1,3 @@
-/**
- * Automated Verification & Fact-Checking Test Suite for ChallanMitra Legal Engine
- * 
- * Verifies:
- * - Accuracy of legal citations against Indian statutory gazettes
- * - Absence of unverified citations (Regulation 11, Section 35 BNS, IRC:SP:12)
- * - Correct distinction between Alleged Offense (Section 119) and Statutory Defense
- * - Robust keyword classification (no false triggers on loose words)
- * - Dynamic binding of live vehicle numbers, notice IDs, and driver transcripts
- * - Vernacular support in Hindi and Telugu
- */
-
 const { triageCase, classifyGrievance, STATUTORY_REGISTRY, comparePlates } = require('../lib/legalEngine');
 
 let passedTests = 0;
@@ -18,19 +6,17 @@ let totalTests = 0;
 function assert(condition, testName) {
   totalTests++;
   if (!condition) {
-    console.error(`❌ FAILED: ${testName}`);
+    console.error(`FAIL: ${testName}`);
     process.exitCode = 1;
   } else {
-    console.log(`✅ PASSED: ${testName}`);
+    console.log(`PASS: ${testName}`);
     passedTests++;
   }
 }
 
-console.log('====================================================');
-console.log('⚖️ RUNNING STATUTORY LEGAL ENGINE VALIDATION TESTS');
-console.log('====================================================\n');
+console.log('Running legal engine tests...\n');
 
-// TEST 1: Emergency Vehicle Yield (Section 194E + Reg 27 + BNS 19)
+// 1. Emergency vehicle yield tests
 {
   const result = triageCase(
     "Ambulance ko rasta de raha tha isliye red light jump ho gayi",
@@ -80,7 +66,7 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 2: Camera Plate OCR Mismatch (Rule 50 CMVR + BSA 63)
+// 2. Camera plate OCR mismatch tests
 {
   const result = triageCase(
     "Camera ne wrong plate read ki hai photo mein car hai par mera scooter hai",
@@ -120,7 +106,7 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 3: Amber Light Dilemma Trap (IRC:93-1985)
+// 3. Amber light dilemma trap tests
 {
   const result = triageCase(
     "Yellow light bas 1 second rahi aur achanak red ho gayi timer defect tha",
@@ -144,7 +130,7 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 4: Loose Keyword Routing (Strict classification test)
+// 4. Loose keyword routing tests
 {
   const result = triageCase(
     "Mere paas ek car hai aur main road par ja raha tha rasta thoda kharab tha",
@@ -163,7 +149,7 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 5: Zero Invented Facts
+// 5. Verification of user input preservation
 {
   const result = triageCase(
     "Kuch emergency nahi thi par mera challan galat aaya",
@@ -182,9 +168,8 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 6: Automated Number-Plate Optical OCR Comparison (Evidence Verification)
+// 6. Plate string comparison tests
 {
-  // Scenario 6A: Mismatch detection (3 vs 8 character confusion: AP 29 BD 1234 vs AP 29 BD 1284)
   const mismatchResult = comparePlates("AP 29 BD 1234", "AP 29 BD 1284");
 
   assert(
@@ -208,7 +193,6 @@ console.log('====================================================\n');
     'Test 6.4: Recommendation advises verification of original camera evidence under Rule 50 CMVR'
   );
 
-  // Scenario 6B: Exact match
   const matchResult = comparePlates("TS 09 AB 1234", "TS 09 AB 1234");
   assert(
     matchResult.isMismatch === false,
@@ -216,51 +200,44 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 7: Reviewer Edge Cases & Non-False-Trigger Guarantees
+// 7. Edge cases and false positive checks
 {
-  // 7.1 "On my way to the hospital" must NOT trigger emergency ambulance defense
   const res1 = triageCase("I was on my way to the hospital when I got this challan");
   assert(
     res1.legal_analysis.dispute_validity !== 'POSSIBLE_STATUTORY_DEFENSE_GROUNDS',
     'Test 7.1: "On my way to the hospital" does NOT trigger ambulance yield defense'
   );
 
-  // 7.2 "I saw an ambulance yesterday" must NOT trigger emergency ambulance defense
   const res2 = triageCase("I saw an ambulance yesterday in another lane");
   assert(
     res2.legal_analysis.dispute_validity !== 'POSSIBLE_STATUTORY_DEFENSE_GROUNDS',
     'Test 7.2: Mention of "ambulance" alone without yielding action does NOT trigger defense'
   );
 
-  // 7.3 "Yellow plate" must NOT trigger amber dilemma defense
   const res3 = triageCase("My commercial auto has a yellow plate and got a challan");
   assert(
     res3.legal_analysis.dispute_validity !== 'POSSIBLE_TECHNICAL_SIGNAL_DEFECT',
     'Test 7.3: "Yellow plate" on commercial vehicle does NOT trigger amber signal dilemma'
   );
 
-  // 7.4 Standard red light stop must NOT trigger amber dilemma defense
   const res4 = triageCase("Red light pe stop kiya tha zebra crossing ke pehle");
   assert(
     res4.legal_analysis.dispute_validity !== 'POSSIBLE_TECHNICAL_SIGNAL_DEFECT',
     'Test 7.4: Ordinary red light stop does NOT falsely trigger amber dilemma defense'
   );
 
-  // 7.5 Substring containment: "care", "inside", "highway" must not fire false triggers
   const res5 = triageCase("I take care of my car and was inside the highway service lane");
   assert(
     res5.legal_analysis.dispute_validity === 'POSSIBLE_GENERAL_DISPUTE_GROUNDS',
     'Test 7.5: Substrings in "care", "inside", "highway" do NOT cause false category triggers'
   );
 
-  // 7.6 Plate mismatch without speed mention must NOT invent Section 183 overspeeding
   const res6 = triageCase("Camera photo mein wrong number plate hai photo car ki hai mera scooter hai");
   assert(
     res6.challan_details.offense_section !== 'Section 183(1), Motor Vehicles Act 1988',
     'Test 7.6: Plate mismatch does NOT invent Section 183 overspeeding when speed wasn\'t alleged'
   );
 
-  // 7.7 Plate mismatch with explicit overspeeding mention correctly attributes overspeeding
   const res7 = triageCase("Camera photo mein overspeeding car dikhayi jabki mera scooter garage mein tha");
   assert(
     res7.challan_details.offense_section.includes('Section 183(1)'),
@@ -268,30 +245,26 @@ console.log('====================================================\n');
   );
 }
 
-// TEST 8: Native Devanagari Hindi & Telugu Unicode Classification
+// 8. Script language support tests
 {
-  // 8.1 Pure Devanagari script for Ambulance Yield
   const hindiAmbulance = classifyGrievance("एम्बुलेंस को रास्ता दे रहा था इसलिए रेड लाइट क्रॉस की");
   assert(
     hindiAmbulance.category === 'EMERGENCY_VEHICLE_PRIORITY',
     'Test 8.1: Native Devanagari script correctly triggers EMERGENCY_VEHICLE_PRIORITY'
   );
 
-  // 8.2 Pure Telugu script for Ambulance Yield
   const teluguAmbulance = classifyGrievance("ఆంబులెన్స్‌కు దారి ఇచ్చాను అందువల్ల రెడ్ లైట్ దాటాను");
   assert(
     teluguAmbulance.category === 'EMERGENCY_VEHICLE_PRIORITY',
     'Test 8.2: Native Telugu script correctly triggers EMERGENCY_VEHICLE_PRIORITY'
   );
 
-  // 8.3 Pure Devanagari script for Amber Light Dilemma
   const hindiAmber = classifyGrievance("पीली बत्ती का टाइमर खराब था अचानक ब्रेक नहीं लगा सका");
   assert(
     hindiAmber.category === 'SIGNAL_AMBER_DILEMMA',
     'Test 8.3: Native Devanagari script correctly triggers SIGNAL_AMBER_DILEMMA'
   );
 
-  // 8.4 Pure Telugu script for Amber Light Dilemma
   const teluguAmber = classifyGrievance("పసుపు లైట్ టైమర్ లోపం వల్ల అకస్మాత్తుగా రెడ్ అయిపోయింది");
   assert(
     teluguAmber.category === 'SIGNAL_AMBER_DILEMMA',
@@ -299,13 +272,7 @@ console.log('====================================================\n');
   );
 }
 
-console.log('\n====================================================');
-console.log(`📊 SUMMARY: ${passedTests}/${totalTests} TESTS PASSED`);
-console.log('====================================================');
-
-if (passedTests === totalTests) {
-  console.log('🎉 ALL LEGAL ENGINE VALIDATION TESTS PASSED 100%!');
-} else {
-  console.error('❌ SOME TESTS FAILED. PLEASE REVIEW ENGINE RULES.');
+console.log(`\nResults: ${passedTests}/${totalTests} tests passed.`);
+if (passedTests !== totalTests) {
   process.exit(1);
 }

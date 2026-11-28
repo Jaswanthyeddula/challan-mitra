@@ -2,7 +2,6 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-
 const { triageCase, comparePlates } = require('./lib/legalEngine');
 
 const app = express();
@@ -11,28 +10,29 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Disable caching so browser always gets the latest OCR and UI updates
+// Avoid stale cached assets during testing
 app.use((req, res, next) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
-  res.setHeader('Pragma', 'no-cache');
-  res.setHeader('Expires', '0');
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache',
+    'Expires': '0'
+  });
   next();
 });
 
-app.use(express.static(path.join(__dirname, 'public'), { etag: false, maxAge: 0 }));
+app.use(express.static(path.join(__dirname, 'public')));
 
-// Load offline stored presets
-const presetsPath = path.join(__dirname, 'data', 'presets.json');
+// Load offline preset cases
 let presetsData = {};
 try {
+  const presetsPath = path.join(__dirname, 'data', 'presets.json');
   if (fs.existsSync(presetsPath)) {
     presetsData = JSON.parse(fs.readFileSync(presetsPath, 'utf8'));
   }
 } catch (err) {
-  console.error('Error loading presets.json:', err.message);
+  console.error('Failed to load presets.json:', err.message);
 }
 
-// Health check endpoint (Strictly 100% Zero-Key Mode)
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -45,7 +45,6 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Presets endpoint (Works 100% offline with zero keys)
 app.get('/api/presets', (req, res) => {
   res.json({
     status: 'success',
@@ -54,7 +53,6 @@ app.get('/api/presets', (req, res) => {
   });
 });
 
-// Preset by ID
 app.get('/api/presets/:id', (req, res) => {
   const preset = presetsData[req.params.id];
   if (!preset) {
@@ -67,18 +65,18 @@ app.get('/api/presets/:id', (req, res) => {
   });
 });
 
-// Automated Optical Number-Plate Comparison Endpoint
 app.post('/api/evidence/compare', (req, res) => {
   const { challanPlate, vehiclePlate, actualPlate } = req.body;
-  const targetVehiclePlate = vehiclePlate || actualPlate;
-  if (!challanPlate || !targetVehiclePlate) {
+  const targetPlate = vehiclePlate || actualPlate;
+
+  if (!challanPlate || !targetPlate) {
     return res.status(400).json({
       status: 'error',
-      message: 'Both challanPlate and vehiclePlate (or actualPlate) are required for comparison.'
+      message: 'Both challanPlate and vehiclePlate are required.'
     });
   }
 
-  const comparison = comparePlates(challanPlate, targetVehiclePlate);
+  const comparison = comparePlates(challanPlate, targetPlate);
   res.json({
     status: 'success',
     source: 'local_optical_engine',
@@ -86,44 +84,36 @@ app.post('/api/evidence/compare', (req, res) => {
   });
 });
 
-// Legal Triage Backend Route (Powered by Validated Statutory Legal Engine)
 app.post('/api/triage', (req, res) => {
   const { transcript, vehicleNumber, challanNumber, attachedEvidence } = req.body;
 
-  if (!transcript || transcript.trim().length === 0) {
+  if (!transcript || !transcript.trim()) {
     return res.status(400).json({
       status: 'error',
-      message: 'Spoken transcript or grievance description is required.'
+      message: 'Grievance description or transcript is required.'
     });
   }
 
   try {
-    // Pure local statutory legal evaluation - Zero external API keys, 100% offline
-    const legalResult = triageCase(transcript, vehicleNumber, challanNumber, attachedEvidence);
+    const result = triageCase(transcript, vehicleNumber, challanNumber, attachedEvidence);
     return res.json({
       status: 'success',
       source: 'local_legal_engine',
-      notice: 'Processed via Built-in Statutory Legal Engine (Zero API Keys Mode)',
-      data: legalResult
+      data: result
     });
   } catch (error) {
-    console.error('Legal triage error:', error.message);
+    console.error('Triage error:', error.message);
     return res.status(500).json({
       status: 'error',
-      message: 'Internal legal triage error: ' + error.message
+      message: 'Failed to process case: ' + error.message
     });
   }
 });
 
-// Fallback to index.html
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`====================================================`);
-  console.log(`🛡️ ChallanMitra Server Running on http://localhost:${PORT}`);
-  console.log(`Mode: 100% Zero-Key Statutory Engine (Fully Offline)`);
-  console.log(`Virtual Court Target: vcourts.gov.in`);
-  console.log(`====================================================`);
+  console.log(`ChallanMitra running at http://localhost:${PORT}`);
 });

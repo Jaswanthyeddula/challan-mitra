@@ -10,7 +10,7 @@
 
 **ChallanMitra** is an assistive voice-first legal drafting copilot designed for India's 15+ million commercial drivers (auto drivers, cabbies, delivery riders) and everyday motorists. It allows citizens to contest erroneous, automated traffic camera challans (such as yielding to an emergency ambulance, optical character recognition errors, or defective yellow-light signals) simply by speaking in natural conversational speech (Hinglish, Hindi, or Telugu).
 
-The system decomposes spoken grievances into structured legal fields (Wispr Flow NLP entity extraction) and maps them to applicable provisions of the **Motor Vehicles Act 1988**, the **Motor Vehicles (Driving) Regulations 2017**, and the **Central Motor Vehicles Rules 1989**. It then generates a formal, formatted **Draft Dispute Petition** with strictly verified documentary annexures ready for review and submission on the official **Virtual Traffic Court (`vcourts.gov.in`)**.
+The system decomposes spoken grievances into structured legal fields (entity extraction) and maps them to applicable provisions of the **Motor Vehicles Act 1988**, the **Motor Vehicles (Driving) Regulations 2017**, and the **Central Motor Vehicles Rules 1989**. It then generates a formal, formatted **Draft Dispute Petition** with strictly verified documentary annexures ready for review and submission on the official **Virtual Traffic Court (`vcourts.gov.in`)**.
 
 ---
 
@@ -114,7 +114,7 @@ challan-mitra/
 │   └── legalEngine.js        # Deterministic statutory rules engine and plate comparison
 ├── public/
 │   ├── index.html            # Streamlined 3-card driver cockpit UI (Voice, Evidence, Petition)
-│   ├── app.js                # Wispr Flow voice STT/TTS engine, WASM OCR, and PDF export
+│   ├── app.js                # Client voice STT/TTS engine, OCR, and PDF export
 │   └── styles.css            # High-contrast driver theme & print formatting
 ├── test/
 │   └── legalEngine.test.js   # 36 passing statutory rules-engine tests
@@ -142,4 +142,4 @@ Verifies:
 
 ## 📜 Legal Disclaimer
 
-*ChallanMitra is an AI-powered legal drafting assistant and does not constitute formal legal representation, advocacy, or advice. Generated documents are draft petitions for the Virtual Traffic Court and must be reviewed, verified, and officially submitted by the registered vehicle owner via the official portal ([vcourts.gov.in](https://vcourts.gov.in)).*
+*ChallanMitra is an assistive legal drafting copilot and does not constitute formal legal representation, advocacy, or advice. Generated documents are draft petitions for the Virtual Traffic Court and must be reviewed, verified, and officially submitted by the registered vehicle owner via the official portal ([vcourts.gov.in](https://vcourts.gov.in)).*

@@ -1,7 +1,4 @@
-// ChallanMitra Voice-First Driver Copilot Client Application
-// Version: 4.1 - Case-Tailored Evidence Verification & Clean 3-Card Architecture
-// Virtual Traffic Court (vcourts.gov.in) Petition Assistant
-
+// ChallanMitra client application
 let currentCaseData = null;
 let isRecording = false;
 let speechRecognizer = null;
@@ -77,7 +74,7 @@ function setupDynamicInputListeners() {
   }
 }
 
-// Wispr Flow NLP: Automatic Entity Extraction from Conversational Speech (Boliye-Style)
+// Parse vehicle and challan details from spoken text
 function autoExtractEntitiesFromSpeech(text) {
   if (!text) return;
   const lower = text.toLowerCase();
@@ -499,7 +496,6 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
     if (window.Tesseract) {
       const result = await Tesseract.recognize(dataUrl, 'eng');
       extractedText = (result && result.data && result.data.text) ? result.data.text : '';
-      console.log(`[ChallanMitra OCR] Genuine scan of ${fileName}:`, extractedText);
     }
   } catch (err) {
     console.warn('OCR scan error:', err);
@@ -524,8 +520,8 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
       attr1Val.textContent = foundPlate;
       attr1Val.className = 'font-mono font-bold text-emerald-400';
     }
-    if (attr2Label) attr2Label.textContent = 'Verification:';
-    if (attr2Val) attr2Val.textContent = isSlot1 ? 'Camera Capture Scanned' : 'Registration Record Matched';
+    if (attr2Label) attr2Label.textContent = 'Next step:';
+    if (attr2Val) attr2Val.textContent = isSlot1 ? 'Compare with your vehicle record' : 'Compare with the challan image';
 
     uploadedEvidence[slotKey].detectedPlate = foundPlate;
 
@@ -537,36 +533,36 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
 
   } else if (isRcDoc) {
     if (status) {
-      status.textContent = '✓ RC Document Verified';
-      status.className = 'font-mono text-emerald-400 font-bold text-[10px]';
+      status.textContent = 'Possible RC text found';
+      status.className = 'font-mono text-amber-400 font-bold text-[10px]';
     }
     if (attr1Label) attr1Label.textContent = 'Document Type:';
     if (attr1Val) {
       attr1Val.textContent = 'Vahan RC / Form 23';
       attr1Val.className = 'font-mono font-bold text-emerald-400';
     }
-    if (attr2Label) attr2Label.textContent = 'Record Status:';
-    if (attr2Val) attr2Val.textContent = 'Lawful Registration Corroborated';
+    if (attr2Label) attr2Label.textContent = 'Review:';
+    if (attr2Val) attr2Val.textContent = 'OCR text only; not verified';
 
-    uploadedEvidence[slotKey].detectedPlate = 'RC Record Verified';
+    uploadedEvidence[slotKey].detectedPlate = '';
 
   } else if (isAmbulanceDoc) {
     if (status) {
-      status.textContent = '✓ Emergency Transit Verified';
-      status.className = 'font-mono text-emerald-400 font-bold text-[10px]';
+      status.textContent = 'Possible emergency text found';
+      status.className = 'font-mono text-amber-400 font-bold text-[10px]';
     }
     if (attr1Label) attr1Label.textContent = 'Emergency Evidence:';
     if (attr1Val) {
       attr1Val.textContent = 'Ambulance / Medical Record';
       attr1Val.className = 'font-mono font-bold text-emerald-400';
     }
-    if (attr2Label) attr2Label.textContent = 'Statutory Priority:';
-    if (attr2Val) attr2Val.textContent = 'Yield Mandatory (Sec 194E)';
+    if (attr2Label) attr2Label.textContent = 'Review:';
+    if (attr2Val) attr2Val.textContent = 'Text detected; not verified';
 
-    uploadedEvidence[slotKey].detectedPlate = 'Ambulance Corroborated';
+    uploadedEvidence[slotKey].detectedPlate = '';
 
   } else {
-    // HONEST SCAN RESULT: NO VEHICLE PLATE DETECTED IN WRONG/RANDOM IMAGE
+    // OCR found no registration mark in this image.
     if (status) {
       status.textContent = 'Uploaded (No plate detected in image)';
       status.className = 'font-mono text-rose-400 font-bold text-[10px]';
@@ -588,7 +584,7 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
   evaluateUploadedEvidenceComparison();
 }
 
-// Honest Evaluation of Uploaded Files (Never Fakes Discrepancies)
+// Compare detected plate text from the uploaded images.
 function evaluateUploadedEvidenceComparison() {
   const card = document.getElementById('caseAnalysisCard');
   const cardTitle = document.getElementById('caseAnalysisTitle');
@@ -683,7 +679,7 @@ async function checkBackendHealth() {
     const data = await res.json();
     const modeText = document.getElementById('backendModeText');
     if (modeText) {
-      modeText.textContent = data.hasApiKey ? 'Live AI Active' : 'Zero-Key Active';
+      modeText.textContent = data.mode === 'zero_key_statutory_engine' ? 'Local Rules Engine' : 'Service Ready';
     }
   } catch (err) {
     console.warn('Backend health check:', err);

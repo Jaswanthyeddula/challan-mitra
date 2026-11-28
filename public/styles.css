@@ -71,35 +71,77 @@ body {
 
 /* Modern Voice Microphone Button */
 .mic-btn-shell {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.mic-btn-main {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f59e0b, #d97706);
-  color: #0f172a;
-  box-shadow: 0 8px 25px -4px rgba(245, 158, 11, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.3);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 11px;
+}
+
+.mic-btn-orbit {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+}
+
+.mic-btn-main {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fbbf24, #f59e0b);
+  color: #111827;
+  box-shadow: 0 8px 22px -8px rgba(245, 158, 11, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: grid;
+  place-items: center;
   cursor: pointer;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mic-icon {
+  width: 29px;
+  height: 29px;
 }
 
 .mic-btn-main:hover {
-  transform: scale(1.06);
-  box-shadow: 0 12px 30px -4px rgba(245, 158, 11, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(245, 158, 11, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .mic-btn-main:active {
-  transform: scale(0.96);
+  transform: translateY(0) scale(0.97);
+}
+
+.mic-btn-main:focus-visible {
+  outline: 3px solid rgba(251, 191, 36, 0.55);
+  outline-offset: 4px;
+}
+
+.mic-label {
+  color: #cbd5e1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.mic-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(251, 191, 36, 0.6);
+  border-radius: 50%;
+  animation: mic-ready-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes mic-ready-pulse {
+  0% { transform: scale(0.86); opacity: 0.65; }
+  100% { transform: scale(1.28); opacity: 0; }
 }
 
 /* Active Recording Animation */
@@ -120,6 +162,8 @@ body {
   color: #ffffff !important;
   animation: mic-listening-pulse 1.8s infinite;
 }
+
+.mic-recording + .mic-label { color: #fca5a5; }
 
 /* Sound Wave Bars */
 .sound-wave-bar {

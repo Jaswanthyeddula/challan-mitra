@@ -18,10 +18,10 @@
 ### The Solution: ChallanMitra
 * **Spoken-First Legal Triage:** A driver on the road simply taps a single button and explains what happened in everyday conversational Hindi or Hinglish (*"Bhaiya AIIMS flyover pe red light ka challan aaya, par main ambulance ko rasta de raha tha"*).
 * **Automated Statutory Legal Ground Mapping:** ChallanMitra automatically identifies the alleged offense (Section 119 - duty to obey traffic signs) and counters it by linking the citizen's factual defense to established Indian statutory laws:
-  * **Section 194E of the Motor Vehicles (Amendment) Act 2019** (Mandatory statutory duty of driver to allow free passage to emergency vehicles).
+  * **Section 194E of the Motor Vehicles Act 1988 (as inserted by the 2019 Amendment)** (Mandatory statutory duty of driver to allow free passage to emergency vehicles).
   * **Regulation 27 of the Motor Vehicles (Driving) Regulations 2017** (Emergency vehicles right-of-way priority).
-  * **Doctrine of Necessity (Section 81 IPC / Section 35 BNS 2023)** (Justifiable action taken in good faith to avert greater harm to human life).
-* **Bilingual Voice Loop:** The system immediately speaks back in respectful spoken Hindi explaining the legal standing, eliminating confusion.
+  * **Doctrine of Necessity (Section 19 Bharatiya Nyaya Sanhita 2023 / Section 81 IPC 1860)** (Justifiable action taken in good faith to avert greater harm to human life).
+* **Bilingual Voice Loop:** The system immediately speaks back in respectful spoken Hindi or Telugu explaining the legal standing, eliminating confusion.
 * **Ready-to-File Virtual Court Draft Petition:** Generates a structured formal petition formatted for the Virtual Court Magistrate with cause title, vehicle specifics, factual grounds, and prayer clause, available for one-click PDF download and review.
 
 ---
@@ -46,13 +46,10 @@ ChallanMitra is architected with a strict **"Graceful Degradation"** model to en
 
 | Component | Primary Technology | Cost Model | Failure Risk | Fallback Mechanism (Zero Downtime) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Speech-to-Text** | Web Speech API (`hi-IN`) / Wispr Flow Engine | Native browser API ($0 cost) | Background horn noise or browser incompatibility | Drivers can edit/type directly; system prompts for isolated missing parameters without restarting dialogue. |
-| **Legal Brain** | Gemini 1.5 Flash API (Structured JSON) | Ultra-low cost (<$0.001 per query) | API rate limits, network outages, or key expiration | **High-Fidelity Offline Stored Presets:** App operates 100% offline with zero keys for core scenarios (Ambulance, OCR, Signal Trap). |
+| **Speech-to-Text** | Web Speech API (`hi-IN`, `te-IN`, `en-IN`) | Native browser API ($0 cost) | Background horn noise or browser incompatibility | Drivers can edit/type directly; system prompts for isolated missing parameters without restarting dialogue. |
+| **Legal Brain** | Deterministic Statutory Legal Engine (`lib/legalEngine.js`) | 100% Free & Offline ($0 cost) | Network outage / API downtime | Built-in gazette statutory rules engine runs completely offline with 36/36 verified test cases. |
 | **Text-to-Speech** | Native Browser `window.speechSynthesis` | Client-side ($0 cost) | Device voice unavailability | High-contrast visual cards display the identical explanation in clear vernacular text. |
 | **Petition Export** | Client-Side Dynamic Print & PDF Rendering | Zero server compute | Blocked popups | In-app 1-click text copy + formatted on-screen preview. |
-
-### Unit Economics at Scale
-Because speech recognition and synthesis run on the user's mobile client, and LLM inference is limited to brief factual extraction (~400 tokens per petition), running ChallanMitra costs less than **₹0.15 per generated dispute**. This makes it viable as a free public utility supported by gig worker associations or transport unions.
 
 ---
 
