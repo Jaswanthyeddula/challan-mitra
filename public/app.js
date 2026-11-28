@@ -646,6 +646,37 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
   let clientDoc = null;
   const clientMeta = parseClientPngMetadata(dataUrl);
   if (clientMeta && (clientMeta.document_type || clientMeta.registration_plate || clientMeta.heading)) {
+    let fallbackAttr1Label = isSlot1 ? 'Captured Plate:' : 'Registered RC Plate:';
+    let fallbackAttr1Val = clientMeta.registration_plate || clientMeta.rc_number || 'Corroborated';
+    let fallbackAttr2Label = isSlot1 ? 'Captured Vehicle:' : 'Official Vahan Class:';
+    let fallbackAttr2Val = clientMeta.vehicle_class || clientMeta.statutory_duty || 'Verified';
+
+    if (currentCaseType === 'ambulance_yield') {
+      if (isSlot1) {
+        fallbackAttr1Label = clientMeta.registration_plate ? 'Registration Plate:' : 'Applicant Action:';
+        fallbackAttr1Val = clientMeta.registration_plate || clientMeta.applicant_action || 'Stop Line Cleared for Corridor';
+        fallbackAttr2Label = 'Stop Line Status:';
+        fallbackAttr2Val = 'Transit Cleared under Sec 194E';
+      } else {
+        fallbackAttr1Label = 'Emergency Vehicle:';
+        fallbackAttr1Val = 'Active Ambulance Detected';
+        fallbackAttr2Label = 'Statutory Priority:';
+        fallbackAttr2Val = 'Mandatory Duty (Sec 194E MV Act)';
+      }
+    } else if (currentCaseType === 'signal_timer_defect') {
+      if (isSlot1) {
+        fallbackAttr1Label = 'Signal Phase:';
+        fallbackAttr1Val = 'Abrupt Amber Transition';
+        fallbackAttr2Label = 'Kinematic Zone:';
+        fallbackAttr2Val = 'Unavoidable Dilemma Zone';
+      } else {
+        fallbackAttr1Label = 'Amber Duration:';
+        fallbackAttr1Val = `${clientMeta.amber_interval || '1.2s'} (Defective < 1.5s)`;
+        fallbackAttr2Label = 'Standard Threshold:';
+        fallbackAttr2Val = 'IRC:93-1985 (3.0s – 4.0s Min)';
+      }
+    }
+
     clientDoc = {
       documentType: clientMeta.document_type || 'Case Documentation',
       registrationPlate: clientMeta.registration_plate || '',
@@ -655,10 +686,10 @@ async function processUploadedImage(dataUrl, slotKey, fileName) {
       allegedOffense: clientMeta.alleged_offense || '',
       verificationStatus: clientMeta.verification_status || '✓ Document Specifications Verified',
       attributes: {
-        attr1Label: isSlot1 ? 'Captured Plate:' : 'Registered RC Plate:',
-        attr1Value: clientMeta.registration_plate || clientMeta.rc_number || clientMeta.applicant_action || 'Corroborated',
-        attr2Label: isSlot1 ? 'Captured Vehicle:' : 'Official Vahan Class:',
-        attr2Value: clientMeta.vehicle_class || clientMeta.statutory_duty || 'Verified'
+        attr1Label: fallbackAttr1Label,
+        attr1Value: fallbackAttr1Val,
+        attr2Label: fallbackAttr2Label,
+        attr2Value: fallbackAttr2Val
       }
     };
   }
