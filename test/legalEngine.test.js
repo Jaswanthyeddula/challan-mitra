@@ -1,4 +1,4 @@
-const { triageCase, classifyGrievance, STATUTORY_REGISTRY, comparePlates } = require('../lib/legalEngine');
+const { triageCase, classifyGrievance, STATUTORY_REGISTRY, comparePlates, scanDocumentEvidence } = require('../lib/legalEngine');
 
 let passedTests = 0;
 let totalTests = 0;
@@ -307,6 +307,58 @@ console.log('Running legal engine tests...\n');
     genRes.court_petition.petition_title.includes('SECTION 119') &&
     genRes.court_petition.case_reference.includes('CH-GEN-04'),
     'Test 9.4: General contest sets appropriate summary dispute petition title & cause reference'
+  );
+}
+
+// 10. Document specifications and evidence scan tests
+{
+  const fs = require('fs');
+  const path = require('path');
+  const fixturesDir = path.join(__dirname, 'fixtures');
+
+  const camBuf = fs.readFileSync(path.join(fixturesDir, 'sample_camera_plate.png'));
+  const camDoc = scanDocumentEvidence(camBuf, 'sample_camera_plate.png', 'slot1', 'plate_ocr_glitch');
+  assert(
+    camDoc.registrationPlate === 'AP 29 BD 1234' &&
+    camDoc.vehicleClass === '4-Wheeler Car (Sedan)' &&
+    camDoc.challanNumber === 'DL55210984120' &&
+    camDoc.attributes.attr1Label === 'Captured Plate:' &&
+    camDoc.attributes.attr1Value === 'AP 29 BD 1234',
+    'Test 10.1: Challan camera evidence extracts plate AP 29 BD 1234 and 4-wheeler sedan specifications'
+  );
+
+  const rcBuf = fs.readFileSync(path.join(fixturesDir, 'sample_rc_plate.png'));
+  const rcDoc = scanDocumentEvidence(rcBuf, 'sample_rc_plate.png', 'slot2', 'plate_ocr_glitch');
+  assert(
+    rcDoc.registrationPlate === 'AP 29 BD 1284' &&
+    rcDoc.rcNumber === 'AP 29 BD 1284' &&
+    rcDoc.vehicleClass === '2-Wheeler Scooter (MCWG)' &&
+    rcDoc.attributes.attr1Label === 'Registered RC Plate:' &&
+    rcDoc.attributes.attr1Value === 'AP 29 BD 1284',
+    'Test 10.2: RC document evidence extracts RC number AP 29 BD 1284 and 2-wheeler scooter specifications'
+  );
+
+  const ambBuf = fs.readFileSync(path.join(fixturesDir, 'sample_ambulance_dashcam.png'));
+  const ambDoc = scanDocumentEvidence(ambBuf, 'sample_ambulance_dashcam.png', 'slot2', 'ambulance_yield');
+  assert(
+    ambDoc.attributes.attr1Value.includes('Ambulance') &&
+    ambDoc.attributes.attr2Value.includes('194E'),
+    'Test 10.3: Ambulance dashcam evidence extracts active ambulance and Section 194E priority'
+  );
+
+  const amberBuf = fs.readFileSync(path.join(fixturesDir, 'sample_amber_signal.png'));
+  const amberDoc = scanDocumentEvidence(amberBuf, 'sample_amber_signal.png', 'slot1', 'signal_timer_defect');
+  assert(
+    amberDoc.attributes.attr1Value.includes('Amber') &&
+    amberDoc.attributes.attr2Value.includes('Dilemma'),
+    'Test 10.4: Amber signal timing evidence extracts clearance interval and dilemma zone specifications'
+  );
+
+  const customDoc = scanDocumentEvidence(Buffer.from([]), 'DL_1C_AB_1234_challan_receipt.jpg', 'slot1', 'ambulance_yield');
+  assert(
+    customDoc.registrationPlate === 'DL 1C AB 1234' &&
+    customDoc.attributes.attr1Value === 'DL 1C AB 1234',
+    'Test 10.5: User custom file name with plate number is cleanly extracted and normalized'
   );
 }
 

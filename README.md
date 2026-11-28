@@ -42,7 +42,7 @@ Open **`http://localhost:3000`** in your browser.
 # Install dependencies
 npm install
 
-# Run the rules-engine test suite (40 tests)
+# Run the rules-engine test suite (45 tests)
 npm test
 
 # Start server on http://localhost:3000

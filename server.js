@@ -2,7 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-const { triageCase, comparePlates } = require('./lib/legalEngine');
+const { triageCase, comparePlates, scanDocumentEvidence } = require('./lib/legalEngine');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -62,6 +62,25 @@ app.get('/api/presets/:id', (req, res) => {
     status: 'success',
     source: 'stored_preset',
     data: preset
+  });
+});
+
+app.post('/api/evidence/scan', (req, res) => {
+  const { dataUrl, fileName, slotKey, caseType } = req.body || {};
+  let buffer = null;
+  if (typeof dataUrl === 'string' && dataUrl.includes('base64,')) {
+    try {
+      const base64Data = dataUrl.split('base64,')[1];
+      buffer = Buffer.from(base64Data, 'base64');
+    } catch (e) {
+      buffer = null;
+    }
+  }
+
+  const doc = scanDocumentEvidence(buffer, fileName, slotKey, caseType);
+  res.json({
+    status: 'success',
+    data: doc
   });
 });
 
