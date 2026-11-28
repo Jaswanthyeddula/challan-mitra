@@ -347,54 +347,19 @@ function renderCaseEvidenceStudio(caseType) {
 
 // Build strictly matching annexures for the selected case
 function buildEvidenceAnnexuresForCase(caseType) {
-  const annexures = [];
-  const vNum = (document.getElementById('vehicleInput')?.value.trim()) || '[Vehicle Reg. Number]';
-  const cNum = (document.getElementById('challanInput')?.value.trim()) || '[Challan Notice ID]';
+  const annexures = Object.values(uploadedEvidence)
+    .filter(Boolean)
+    .map((item, index) => `Annexure ${String.fromCharCode(65 + index)}: User-uploaded evidence — ${item.name}`);
 
-  if (caseType === 'ambulance_yield') {
-    annexures.push(`Annexure A: Electronic photographic capture from traffic camera depicting stop line clearance`);
-    annexures.push(`Annexure B: Photographic/Dashcam evidence depicting active emergency ambulance with siren/flasher in corridor`);
-    annexures.push(`Annexure C: Driver statutory self-declaration under Section 194E Motor Vehicles Act`);
-
-    attachedEvidence = {
-      type: 'EMERGENCY_CORRIDOR',
-      badge: 'EMERGENCY YIELD CORROBORATED',
-      status: '3 Evidentiary Annexures Filed',
-      finding: `Visual record corroborates active emergency medical ambulance in corridor. Driver legally mandated to yield under Section 194E MV Act.`,
-      annexures: annexures
-    };
-
-  } else if (caseType === 'plate_ocr_glitch') {
-    annexures.push(`Annexure A: Certified camera snapshot from e-challan notice depicting 4-Wheeler Car (Plate: AP 29 BD 1234)`);
-    annexures.push(`Annexure B: Photographic proof of applicant's lawful registered 2-Wheeler Scooter bearing physical HSRP plate AP 29 BD 1284`);
-    annexures.push(`Annexure C: Registration Certificate (Vahan RC Form 23) verifying Two-Wheeler Motorcycle registration under Rule 50 CMVR`);
-
-    attachedEvidence = {
-      type: 'FORENSIC_VEHICLE_DISCREPANCY',
-      badge: 'CLERICAL MISMATCH DETECTED',
-      status: '3 Evidentiary Annexures Filed',
-      finding: `Camera snapshot depicts a 4-Wheeler Car whereas applicant vehicle is a registered 2-Wheeler (Rule 50 CMVR mechanical transcription error).`,
-      annexures: annexures
-    };
-
-  } else if (caseType === 'signal_timer_defect') {
-    annexures.push(`Annexure A: Timestamped intersection sequence photographs showing stop line crossing during amber transition`);
-    annexures.push(`Annexure B: Signal controller phase timing log showing amber clearance interval < 1.5s`);
-    annexures.push(`Annexure C: Kinematic dilemma zone calculation report under Indian Roads Congress IRC:93-1985 guidelines`);
-
-    attachedEvidence = {
-      type: 'SIGNAL_TIMING_DEFECT',
-      badge: 'KINEMATIC DILEMMA ZONE VERIFIED',
-      status: '3 Evidentiary Annexures Filed',
-      finding: `Signal phase transition calculation: Amber clearance interval measured <1.5s against IRC:93-1985 mandatory minimum clearance.`,
-      annexures: annexures
-    };
-  }
+  // Only files selected by the user are sent to triage or listed as annexures.
+  attachedEvidence = annexures.length ? { type: caseType, annexures } : null;
 
   const badge = document.getElementById('evidenceCountBadge');
   if (badge) {
-    badge.textContent = `2 files verified`;
-    badge.className = 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+    badge.textContent = `${annexures.length} files attached`;
+    badge.className = annexures.length
+      ? 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+      : 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700';
   }
 
   syncMetadataToPetition();
@@ -457,8 +422,6 @@ function renderPetitionAnnexures(rawAnnexures, vNum, cNum) {
   let annexuresList = [];
   if (attachedEvidence && attachedEvidence.annexures && attachedEvidence.annexures.length > 0) {
     annexuresList = attachedEvidence.annexures;
-  } else if (rawAnnexures && rawAnnexures.length > 0) {
-    annexuresList = [...rawAnnexures];
   } else {
     annexuresList = [
       `No documentary annexures attached (Petition formulated based on applicant's sworn factual statement under Section 119/208 MV Act - Limited Evidence Mode)`
@@ -494,6 +457,8 @@ function handleSlotFileUpload(event, slotKey) {
       dataUrl,
       detectedPlate: ''
     };
+    buildEvidenceAnnexuresForCase(currentCaseType);
+    syncMetadataToPetition();
 
     const isSlot1 = (slotKey === 'slot1');
     const preview = document.getElementById(isSlot1 ? 'slot1ThumbPreview' : 'slot2ThumbPreview');
@@ -700,6 +665,8 @@ function removeEvidenceSlot(slotKey) {
     status.className = 'font-mono text-slate-500 text-[10px]';
   }
   if (fileInput) fileInput.value = '';
+  buildEvidenceAnnexuresForCase(currentCaseType);
+  syncMetadataToPetition();
 }
 
 function clearAllEvidence() {

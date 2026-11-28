@@ -41,7 +41,7 @@ Open **`http://localhost:3000`** in your browser.
 # Install dependencies
 npm install
 
-# Run automated statutory fact-checking test suite (24/24 tests)
+# Run automated statutory fact-checking test suite (36/36 tests)
 npm test
 
 # Start server on http://localhost:3000
@@ -92,7 +92,7 @@ ChallanMitra includes a client-side Evidence Studio running 100% locally with ze
 2. **Soft Judicial Advisory**:
    - Formulates measured, legally sound recommendations: *"Potential vehicle identification discrepancy detected. Request verification of the original camera photograph and supporting registration records under Rule 50 CMVR and Section 63 BSA 2023."*
 3. **Real In-Browser WASM OCR**:
-   - Employs Tesseract.js running locally in WebAssembly. Random or non-vehicle images are honestly marked as `No plate recognized` rather than hallucinating false numbers.
+   - Uses Tesseract.js in WebAssembly for OCR when the browser can load its CDN assets. Random or non-vehicle images are marked as `No plate recognized` rather than assigned a guessed plate.
 4. **Strict Dynamic Annexures**:
    - The court petition dynamically generates Annexures A, B, C... **strictly** for documents actually uploaded. If no files are attached, the petition explicitly notes: *"No documentary annexures attached (Formulated based on applicant's sworn factual statement — Limited Evidence Mode)"*.
 
@@ -111,15 +111,13 @@ challan-mitra/
 ├── data/
 │   └── presets.json          # Verified offline benchmark cases (Ambulance, OCR, Amber)
 ├── lib/
-│   ├── legalEngine.js        # Deterministic statutory rules engine & multi-attribute comparison
-│   ├── geminiService.js      # Live Gemini AI client (optional fallback)
-│   └── presetData.js         # Verified benchmark response payloads
+│   └── legalEngine.js        # Deterministic statutory rules engine and plate comparison
 ├── public/
 │   ├── index.html            # Streamlined 3-card driver cockpit UI (Voice, Evidence, Petition)
 │   ├── app.js                # Wispr Flow voice STT/TTS engine, WASM OCR, and PDF export
 │   └── styles.css            # High-contrast driver theme & print formatting
 ├── test/
-│   └── legalEngine.test.js   # 24/24 passing statutory gazette validation tests
+│   └── legalEngine.test.js   # 36 passing statutory rules-engine tests
 └── docs/
     └── PITCH_DECK.md         # Text-based pitch deck notes for Round 2 evaluation
 ```

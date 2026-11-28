@@ -104,8 +104,19 @@ console.log('====================================================\n');
   );
 
   assert(
-    result.court_petition.annexures.length >= 3,
-    'Test 2.4: Official Court Annexures list is populated with Form 23 RC proof'
+    result.court_petition.annexures.length === 1 && result.court_petition.annexures[0].includes('No documentary annexures attached'),
+    'Test 2.4: No unuploaded documents are listed as annexures'
+  );
+
+  const withEvidence = triageCase(
+    'My scooter was parked and the camera misread my plate',
+    'AP 29 BD 1284',
+    'TEST123456',
+    { annexures: ['Annexure A: User-uploaded RC photo'] }
+  );
+  assert(
+    withEvidence.court_petition.annexures.length === 1 && withEvidence.court_petition.annexures[0] === 'Annexure A: User-uploaded RC photo',
+    'Test 2.5: Only supplied documentary evidence is listed as annexures'
   );
 }
 
