@@ -30,7 +30,7 @@ ChallanMitra accepts a typed or spoken grievance, classifies it against a small 
 - Court or government data access, filing, and case tracking.
 - Automated legal research or verification of current law.
 - Guided voice interviews, noise filtering, or recognition confidence handling.
-- Direct Wispr Flow or Gemini integration.
+- Direct Wispr Flow API integration.
 - Authentication of evidence or guarantees about legal outcomes.
 
 ## Validation plan

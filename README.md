@@ -1,4 +1,4 @@
-# 🛡️ ChallanMitra: Voice-First Traffic Dispute Copilot
+# 🛡️ ChallanMitra: Voice-First Traffic Dispute Assistant
 
 > **Built for Scaler × Wispr Flow National Hackathon ("India Runs on Voice")**  
 > *Track:* Civic Services & Public Good  
@@ -114,4 +114,4 @@ These tests exercise software behavior; they do not validate legal interpretatio
 
 ## 📜 Legal Disclaimer
 
-*ChallanMitra is an assistive legal drafting copilot and does not constitute formal legal representation, advocacy, or advice. Generated documents are draft petitions for the Virtual Traffic Court and must be reviewed, verified, and officially submitted by the registered vehicle owner via the official portal ([vcourts.gov.in](https://vcourts.gov.in)).*
+*ChallanMitra is an assistive legal drafting tool and does not constitute formal legal representation, advocacy, or advice. Generated documents are draft petitions for the Virtual Traffic Court and must be reviewed, verified, and officially submitted by the registered vehicle owner via the official portal ([vcourts.gov.in](https://vcourts.gov.in)).*

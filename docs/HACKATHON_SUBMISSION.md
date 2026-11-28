@@ -25,7 +25,7 @@ Presets and evidence illustrations contain sample values. They are for demonstra
 ## Current limitations
 
 - No guided spoken follow-up questions.
-- No direct Wispr Flow or Gemini integration.
+- No direct Wispr Flow API integration.
 - No official challan lookup, court filing, or case status tracking.
 - No verification of uploaded documents, vehicle class, signal timing, or legal eligibility.
 - No supported claim that a petition will be accepted or a fine dismissed.
