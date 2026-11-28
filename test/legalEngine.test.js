@@ -128,8 +128,8 @@ console.log('====================================================\n');
   );
 
   assert(
-    result.legal_analysis.statutory_defense_sections.some(s => s.includes('Regulation 6')),
-    'Test 3.3: Regulation 6 of MV (Driving) Regulations 2017 (safe stopping threshold) is cited'
+    result.legal_analysis.statutory_defense_sections.some(s => s.includes('Regulation 12')),
+    'Test 3.3: Regulation 12(3)(b) of MV (Driving) Regulations 2017 (amber signal exemption) is cited'
   );
 }
 
