@@ -190,7 +190,7 @@ function renderCaseEvidenceStudio(caseType) {
   const s2Img = document.getElementById('slot2ThumbImg');
   const s2Prev = document.getElementById('slot2ThumbPreview');
 
-  // SVG Thumbnail Generator for verified legal cases
+  // Create a clearly labeled illustration for each sample scenario.
   const createSvg = (topTitle, mainText, color) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
       <rect width="100%" height="100%" fill="#0f172a"/>
@@ -205,11 +205,11 @@ function renderCaseEvidenceStudio(caseType) {
   if (caseType === 'ambulance_yield') {
     // CASE 1: AMBULANCE YIELD
     if (badge) badge.textContent = 'Case 1: Emergency Corridor (Section 194E)';
-    if (title) title.innerHTML = '<span>🚑</span> Emergency Priority Corridor Verification';
-    if (subtitle) subtitle.textContent = 'Corroborate presence of active emergency ambulance, siren, or beacon flasher in transit corridor.';
+    if (title) title.innerHTML = '<span>🚑</span> Sample: Emergency Vehicle Yield';
+    if (subtitle) subtitle.textContent = 'Example scenario only. Upload real records to review evidence for your case.';
 
     if (s1Title) s1Title.innerHTML = '<span>📷</span> 1. Traffic Camera Snapshot';
-    if (s1Status) { s1Status.textContent = 'Corridor Synced'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
+    if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s1Attr1Label) s1Attr1Label.textContent = 'Applicant Action:';
     if (s1Attr1Val) s1Attr1Val.textContent = 'Yielding to Emergency Vehicle';
     if (s1Attr2Label) s1Attr2Label.textContent = 'Intersection Status:';
@@ -218,7 +218,7 @@ function renderCaseEvidenceStudio(caseType) {
     if (s1Prev) s1Prev.classList.remove('hidden');
 
     if (s2Title) s2Title.innerHTML = '<span>🚑</span> 2. Emergency Ambulance Proof / Dashcam';
-    if (s2Status) { s2Status.textContent = 'Beacon Active'; s2Status.className = 'font-mono text-emerald-400 font-bold text-[10px]'; }
+    if (s2Status) { s2Status.textContent = 'Sample preview'; s2Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s2Attr1Label) s2Attr1Label.textContent = 'Emergency Vehicle:';
     if (s2Attr1Val) s2Attr1Val.textContent = 'Active Beacon / Siren Detected';
     if (s2Attr2Label) s2Attr2Label.textContent = 'Statutory Duty:';
@@ -228,13 +228,13 @@ function renderCaseEvidenceStudio(caseType) {
 
     if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Emergency Priority Corridor Analysis';
     if (cardBadge) {
-      cardBadge.textContent = 'STATUTORY DUTY TO YIELD (SECTION 194E)';
-      cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+      cardBadge.textContent = 'SAMPLE SCENARIO • NOT VERIFIED';
+      cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
     }
     if (tagsContainer) {
       tagsContainer.innerHTML = `
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-          🚑 Emergency Medical Ambulance Corroborated in Transit Lane
+          🚑 Example: Emergency vehicle in transit lane
         </span>
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">
           ⚖️ Mandatory Duty to Draw Aside under Sec 194E MV Act & Reg 27
@@ -245,18 +245,18 @@ function renderCaseEvidenceStudio(caseType) {
       `;
     }
     if (advisory) {
-      advisory.textContent = 'Visual record corroborates active medical emergency ambulance with sirens in lane adjacent to stop line. Driver acted under statutory mandate to clear passage pursuant to Section 194E of the Motor Vehicles Act 1988.';
+      advisory.textContent = 'This is an illustrative scenario, not a finding about uploaded evidence. Review the relevant records and legal provisions before relying on a draft.';
     }
     if (card) card.classList.remove('hidden');
 
   } else if (caseType === 'plate_ocr_glitch') {
     // CASE 2: CAMERA PLATE & VEHICLE MISMATCH
     if (badge) badge.textContent = 'Case 2: Vehicle & Plate Identification (Rule 50 CMVR)';
-    if (title) title.innerHTML = '<span>📷</span> Forensic Plate & Classification Discrepancy Studio';
-    if (subtitle) subtitle.textContent = 'Compare camera violation snapshot against your registered vehicle or RC proof to detect OCR and classification errors.';
+    if (title) title.innerHTML = '<span>📷</span> Sample: Plate Discrepancy';
+    if (subtitle) subtitle.textContent = 'Example comparison only. Upload your own images to run OCR and compare visible plate text.';
 
     if (s1Title) s1Title.innerHTML = '<span>📷</span> 1. Challan Camera Capture';
-    if (s1Status) { s1Status.textContent = 'Captured Frame'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
+    if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s1Attr1Label) s1Attr1Label.textContent = 'Captured Plate:';
     if (s1Attr1Val) s1Attr1Val.textContent = 'AP 29 BD 1234';
     if (s1Attr2Label) s1Attr2Label.textContent = 'Vehicle Category:';
@@ -265,7 +265,7 @@ function renderCaseEvidenceStudio(caseType) {
     if (s1Prev) s1Prev.classList.remove('hidden');
 
     if (s2Title) s2Title.innerHTML = '<span>🚗</span> 2. Your Registered Vehicle / RC Proof';
-    if (s2Status) { s2Status.textContent = 'Verified HSRP'; s2Status.className = 'font-mono text-blue-400 font-bold text-[10px]'; }
+    if (s2Status) { s2Status.textContent = 'Sample preview'; s2Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s2Attr1Label) s2Attr1Label.textContent = 'Physical HSRP Plate:';
     if (s2Attr1Val) s2Attr1Val.textContent = 'AP 29 BD 1284';
     if (s2Attr2Label) s2Attr2Label.textContent = 'Registered Category:';
@@ -275,13 +275,13 @@ function renderCaseEvidenceStudio(caseType) {
 
     if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Forensic Vehicle Discrepancy Analysis';
     if (cardBadge) {
-      cardBadge.textContent = 'CLERICAL MISMATCH DETECTED';
+      cardBadge.textContent = 'SAMPLE COMPARISON • NOT VERIFIED';
       cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
     }
     if (tagsContainer) {
       tagsContainer.innerHTML = `
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-          ⚠️ Plate Character Discrepancy: AP 29 BD 1234 vs AP 29 BD 1284
+          ⚠️ Example plate comparison: AP 29 BD 1234 vs AP 29 BD 1284
         </span>
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
           🚫 Vehicle Category Mismatch: 4-Wheeler Car vs 2-Wheeler Scooter (Rule 50 CMVR)
@@ -289,18 +289,18 @@ function renderCaseEvidenceStudio(caseType) {
       `;
     }
     if (advisory) {
-      advisory.textContent = 'Potential vehicle identification discrepancy detected. Request verification of the original camera photograph and supporting registration records under Rule 50 CMVR and Section 63 BSA 2023.';
+      advisory.textContent = 'This sample illustrates a plate mismatch. OCR can misread text; compare the original image and registration records yourself.';
     }
     if (card) card.classList.remove('hidden');
 
   } else if (caseType === 'signal_timer_defect') {
     // CASE 3: AMBER SIGNAL DILEMMA ZONE
     if (badge) badge.textContent = 'Case 3: Signal Timing & Dilemma Zone (IRC:93-1985)';
-    if (title) title.innerHTML = '<span>⏱️</span> Traffic Signal Cycle & Kinematic Dilemma Analysis';
-    if (subtitle) subtitle.textContent = 'Verify signal phase timing logs and stopping distance threshold under Indian Roads Congress standards.';
+    if (title) title.innerHTML = '<span>⏱️</span> Sample: Amber Signal Scenario';
+    if (subtitle) subtitle.textContent = 'Example values only. The app does not read signal controller logs or measure signal timing.';
 
     if (s1Title) s1Title.innerHTML = '<span>🚦</span> 1. Intersection Stop Line Sequence';
-    if (s1Status) { s1Status.textContent = 'Phase Capture'; s1Status.className = 'font-mono text-purple-400 font-bold text-[10px]'; }
+    if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s1Attr1Label) s1Attr1Label.textContent = 'Signal Phase:';
     if (s1Attr1Val) s1Attr1Val.textContent = 'Steady Amber Transition';
     if (s1Attr2Label) s1Attr2Label.textContent = 'Kinematic Zone:';
@@ -309,7 +309,7 @@ function renderCaseEvidenceStudio(caseType) {
     if (s1Prev) s1Prev.classList.remove('hidden');
 
     if (s2Title) s2Title.innerHTML = '<span>📹</span> 2. Signal Controller Timing Log';
-    if (s2Status) { s2Status.textContent = 'Measured Defect'; s2Status.className = 'font-mono text-rose-400 font-bold text-[10px]'; }
+    if (s2Status) { s2Status.textContent = 'Sample value'; s2Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s2Attr1Label) s2Attr1Label.textContent = 'Amber Interval:';
     if (s2Attr1Val) s2Attr1Val.textContent = 'Measured < 1.5 seconds (Defective)';
     if (s2Attr2Label) s2Attr2Label.textContent = 'IRC:93 Standard:';
@@ -319,21 +319,21 @@ function renderCaseEvidenceStudio(caseType) {
 
     if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Kinematic Dilemma Zone Analysis';
     if (cardBadge) {
-      cardBadge.textContent = 'SIGNAL DEFECT VERIFIED (IRC:93 NON-COMPLIANCE)';
+      cardBadge.textContent = 'SAMPLE SCENARIO • NOT VERIFIED';
       cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30';
     }
     if (tagsContainer) {
       tagsContainer.innerHTML = `
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-          ⏱️ Amber Transition Duration Measured < 1.5s vs IRC:93 Standard (3.0s–4.0s min)
+          ⏱️ Example amber interval: under 1.5 seconds
         </span>
         <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-          🛑 Unavoidable Collision Hazard under Regulation 12(3)(b)
+          🛑 User-reported stopping hazard (not assessed)
         </span>
       `;
     }
     if (advisory) {
-      advisory.textContent = 'Defective clearance interval verified. Abrupt amber transition (<1.5s) trapped vehicle in an unavoidable kinematic dilemma zone where safe stopping was physically impossible without severe rear-end collision hazard.';
+      advisory.textContent = 'This is an illustrative scenario, not a timing measurement or safety finding. Request official signal records and seek qualified advice before relying on it.';
     }
     if (card) card.classList.remove('hidden');
   }

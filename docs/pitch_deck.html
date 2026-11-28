@@ -24,94 +24,35 @@
 </head>
 <body>
 
-  <!-- Slide 1 -->
-  <h1>🛡️ ChallanMitra</h1>
-  <div class="subtitle">Voice-First Traffic Dispute Copilot | Scaler × Wispr Flow National Hackathon</div>
-  <span class="badge">Track: Civic Services</span>
-  <span class="badge">Target: Virtual Traffic Court (vcourts.gov.in)</span>
+  <h1>ChallanMitra</h1>
+  <div class="subtitle">Voice-assisted traffic challan dispute drafting · Working prototype</div>
+  <span class="badge">Civic services</span>
+  <span class="badge">Prototype brief</span>
 
-  <h2>1. Problem and Solution</h2>
-  
-  <h3>The Problem</h3>
+  <h2>The problem</h2>
+  <p>Drivers who believe a traffic challan is incorrect may find it difficult to explain what happened and prepare a written dispute. ChallanMitra explores a voice-assisted starting point for that task.</p>
+
+  <h2>What the prototype does</h2>
   <ul>
-    <li><strong>Automated Camera Flaws:</strong> Traffic cameras across Indian metros issue thousands of automated fines daily, with high false-positive rates (e.g. crossing stop lines to yield to emergency ambulances, OCR license plate transcription errors, and yellow signal dilemma traps).</li>
-    <li><strong>Crushing Impact on Gig Workers:</strong> A single ₹1,000 to ₹2,000 fine erases 1 to 2 days of net income for auto drivers, cabbies, and delivery riders.</li>
-    <li><strong>Inaccessible Dispute Portals:</strong> Less than 5% of drivers contest on the official Virtual Traffic Court (vcourts.gov.in) because the portal is text-heavy, desktop-centric, in complex English, and requires legal drafting skills. Drivers either surrender their wages or pay touts ₹500+.</li>
+    <li>Accepts a typed grievance or browser speech recognition input, where supported.</li>
+    <li>Uses a deterministic local rules engine to classify a few example grievance types and prepare draft text.</li>
+    <li>Includes sample cases for emergency vehicle yielding, plate text mismatch, and amber signal concerns.</li>
+    <li>Attempts OCR on user-uploaded images when Tesseract.js and its assets are available.</li>
+    <li>Displays a draft petition that can be reviewed, copied, or printed.</li>
   </ul>
 
-  <h3>The Solution: ChallanMitra</h3>
+  <h2>Prototype limits</h2>
   <ul>
-    <li><strong>Voice-First Intake:</strong> Drivers simply speak their grievance in everyday Hindi or Hinglish via their smartphone.</li>
-    <li><strong>Statutory Defense Ground Mapping:</strong> Automatically maps the alleged violation (Section 119 - duty to obey traffic signs) to actual statutory defenses under Section 194E of the Motor Vehicles Act 2019 (Duty of driver to allow free passage to emergency vehicles), Regulation 27 of the Driving Regulations 2017 (Emergency vehicle priority), and the Doctrine of Necessity (Sec 81 IPC / Sec 35 BNS).</li>
-    <li><strong>Bilingual Voice Confirmation:</strong> Explains the legal standing back to the driver in clear, respectful spoken Hindi.</li>
-    <li><strong>Virtual Court Draft Petition:</strong> Produces a formal, structured petition ready for one-click review and submission on vcourts.gov.in.</li>
-  </ul>
-
-  <div class="page-break"></div>
-
-  <!-- Slide 2 -->
-  <h2>2. Who It Is For: Users & Numbers</h2>
-
-  <h3>Target Demographics in India</h3>
-  <ul>
-    <li><strong>Gig Delivery Riders (5+ Million):</strong> Delivery executives on Zomato, Swiggy, Blinkit, and Zepto who ride 8–12 hours daily in heavy urban traffic.</li>
-    <li><strong>Auto-Rickshaw & Cab Drivers (10+ Million):</strong> Commercial transit drivers on Ola, Uber, and city unions who frequently face automated red-light and stop-line fines.</li>
-    <li><strong>Everyday Motorists (40+ Million):</strong> Commuters in Tier-1/2 cities struggling with camera billing mistakes.</li>
+    <li>It does not access official challan records, submit filings, or track court cases.</li>
+    <li>It does not verify legal sources, uploaded documents, vehicle class, or signal timing.</li>
+    <li>Sample scenarios and values are illustrations, not real evidence or legal findings.</li>
+    <li>Speech recognition and OCR depend on browser support and network access.</li>
+    <li>The current tests check software behavior; they do not validate legal interpretations or court outcomes.</li>
   </ul>
 
   <div class="card">
-    <strong>Market Opportunity:</strong> 200M+ total registered vehicles in India; 15M+ commercial urban drivers who rely on daily vehicle mobility. Target: Reversing over ₹10 Crores in falsely attributed traffic penalties.
+    <strong>Next validation:</strong> Test the workflow with drivers, check legal text with qualified counsel and current official sources, and measure whether users understand and can complete the draft process.
   </div>
-
-  <h2>3. Dependencies, Costs & Fallbacks</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Component</th>
-        <th>Primary Tech</th>
-        <th>Cost</th>
-        <th>Failure Risk</th>
-        <th>Fallback Mechanism</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><strong>Speech Recognition</strong></td>
-        <td>Web Speech API (hi-IN) / Wispr Flow</td>
-        <td>₹0</td>
-        <td>Noise / Mic blocks</td>
-        <td>Drivers can type directly; system prompts for missing inputs without restart.</td>
-      </tr>
-      <tr>
-        <td><strong>Legal AI Brain</strong></td>
-        <td>Gemini 1.5 Flash (Structured JSON)</td>
-        <td>&lt;₹0.10/query</td>
-        <td>API limit or key expiry</td>
-        <td><strong>High-Fidelity Offline Presets:</strong> Operates 100% offline with zero keys.</td>
-      </tr>
-      <tr>
-        <td><strong>Voice Synthesis</strong></td>
-        <td>Browser SpeechSynthesis</td>
-        <td>₹0</td>
-        <td>Voice unavailable</td>
-        <td>Displays identical vernacular text in high-contrast visual card.</td>
-      </tr>
-      <tr>
-        <td><strong>Petition Export</strong></td>
-        <td>Client-side PDF Render</td>
-        <td>₹0</td>
-        <td>Popup blocked</td>
-        <td>In-app one-click copy + on-screen formatted text preview.</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2>4. Launch Plan: Distribution & Growth</h2>
-  <ul>
-    <li><strong>Phase 1 (Weeks 1–4):</strong> Distribute QR codes and demonstration stickers across CNG fueling stations and EV battery-swapping hubs where auto and cab drivers rest. Partner with local driver WhatsApp groups.</li>
-    <li><strong>Phase 2 (Months 2–4):</strong> Onboard commercial intra-city logistics fleets (Porter, BluSmart) to batch-draft dispute petitions for their driver fleets.</li>
-    <li><strong>Phase 3 (Months 5–12):</strong> Partner with State Legal Services Authorities during quarterly <strong>National Lok Adalat</strong> settlement drives for mass dismissal of erroneous automated camera tickets.</li>
-  </ul>
 
   <div class="footer">
     ChallanMitra • Generated for Scaler × Wispr Flow Hackathon • Print to PDF via Browser

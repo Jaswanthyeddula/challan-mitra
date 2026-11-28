@@ -8,15 +8,15 @@
 
 ## 📌 Executive Summary
 
-**ChallanMitra** is an assistive voice-first legal drafting copilot designed for India's 15+ million commercial drivers (auto drivers, cabbies, delivery riders) and everyday motorists. It allows citizens to contest erroneous, automated traffic camera challans (such as yielding to an emergency ambulance, optical character recognition errors, or defective yellow-light signals) simply by speaking in natural conversational speech (Hinglish, Hindi, or Telugu).
+**ChallanMitra** is a prototype for drivers who want help explaining and reviewing a disputed traffic challan. It accepts a spoken or typed grievance, maps selected phrases to a small set of local case categories, and prepares a draft petition for review. It is not connected to a court and does not decide whether a challan is wrong.
 
-The system decomposes spoken grievances into structured legal fields (entity extraction) and maps them to applicable provisions of the **Motor Vehicles Act 1988**, the **Motor Vehicles (Driving) Regulations 2017**, and the **Central Motor Vehicles Rules 1989**. It then generates a formal, formatted **Draft Dispute Petition** with strictly verified documentary annexures ready for review and submission on the official **Virtual Traffic Court (`vcourts.gov.in`)**.
+The prototype uses browser speech recognition where available and a deterministic rules engine for its supported examples. Generated legal text and citations are drafts; users should check them against current official sources and seek qualified advice where needed. Uploading a file does not establish that its contents are authentic or legally sufficient.
 
 ---
 
 ## ⚡ Zero-Key Quickstart with Docker (Port 3000:3000)
 
-Per hackathon requirements, the app runs and presents the complete interface with **zero secret keys and zero `.env` setup required**:
+The app runs without API keys:
 
 ```bash
 # 1. Clone repository
@@ -30,8 +30,9 @@ docker compose up --build
 Open **`http://localhost:3000`** in your browser.
 
 * The application immediately displays the driver cockpit.
-* The **3 Quick Presets** run completely offline using the deterministic statutory legal engine.
-* Click any preset (e.g., *"Ambulance Yield"*) to see the statutory legal analysis, hear the spoken vernacular voice explanation, preview the formal court draft, and export the petition PDF.
+* The three presets load illustrative examples.
+* Browser speech recognition and OCR depend on browser support and network access to their external assets.
+* The local rules engine generates a draft response; it does not submit or track a court case.
 
 ---
 
@@ -48,32 +49,11 @@ npm test
 npm start
 ```
 
----
+## Example Rule Mappings
 
-## 🔑 Live AI Mode (Optional)
+The local rules engine contains example mappings for the following scenarios. This table describes prototype logic, not legal verification or advice:
 
-If you wish to test custom voice inputs using live Gemini AI instead of the offline statutory engine:
-
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Add your Gemini API Key:
-   ```env
-   PORT=3000
-   GEMINI_API_KEY=AIzaSy...your_actual_key_here
-   ```
-3. Restart the server (`npm start` or `docker compose up`).
-
-*Note: If no API key is provided, the application automatically runs in **Zero-Key Statutory Engine Mode**, allowing full evaluation via speech recognition and offline presets without failing or crashing.*
-
----
-
-## ⚖️ Statutory Legal Mapping & Verification
-
-ChallanMitra accurately distinguishes between the alleged infraction and statutory defense grounds based on official Indian legal gazettes:
-
-| Offline Preset | Alleged Notice Citation | Verified Statutory Defense Ground |
+| Sample scenario | Example alleged notice | Rules engine output (check before use) |
 | :--- | :--- | :--- |
 | **1. Emergency Vehicle Yield** | **Section 119, Motor Vehicles Act, 1988** *(Disobedience of mandatory traffic signs / red light)* | **Section 194E, Motor Vehicles Act, 1988 (as inserted by the Motor Vehicles (Amendment) Act, 2019)** *(Mandatory duty of driver to draw to the side and allow free passage to emergency vehicles under penal sanction of ₹10,000 fine / 6 months imprisonment)* read with **Regulation 27(5)(a), Motor Vehicles (Driving) Regulations, 2017** & **Doctrine of Necessity (Section 19, Bharatiya Nyaya Sanhita, 2023 / Section 81, Indian Penal Code, 1860)**. |
 | **2. Camera Plate OCR Glitch** | **Automated Camera Notice** *(e.g. under Section 119 / 183 / 184, Motor Vehicles Act, 1988)* | **Rule 50, Central Motor Vehicles Rules (CMVR), 1989** *(Form and manner of display of High Security Registration Plates)* read with **Section 63, Bharatiya Sakshya Adhiniyam, 2023** *(formerly Section 65B, Indian Evidence Act, 1872 — authentication of electronic camera records)* and **Section 2(21) vs Section 2(27), Motor Vehicles Act, 1988** *(Light Motor Vehicle car vs Two-Wheeler motorcycle classification distinction)*. |
@@ -81,20 +61,13 @@ ChallanMitra accurately distinguishes between the alleged infraction and statuto
 
 ---
 
-## 📷 Forensic Evidence Studio & In-Browser OCR
+## 📷 Evidence Upload and OCR
 
-ChallanMitra includes a client-side Evidence Studio running 100% locally with zero external API calls:
+The browser interface supports image uploads and OCR when the browser can load Tesseract.js and its assets:
 
-1. **Side-by-Side Optical Verification**:
-   - Compares the camera violation snapshot against the driver's registered vehicle or RC proof.
-   - Detects character-level optical confusions (e.g. `3` vs `8`, `O` vs `0`, `D` vs `0`).
-   - Identifies vehicle classification mismatches (e.g. 4-Wheeler Car vs 2-Wheeler Scooter under Rule 50 CMVR).
-2. **Soft Judicial Advisory**:
-   - Formulates measured, legally sound recommendations: *"Potential vehicle identification discrepancy detected. Request verification of the original camera photograph and supporting registration records under Rule 50 CMVR and Section 63 BSA 2023."*
-3. **Real In-Browser WASM OCR**:
-   - Uses Tesseract.js in WebAssembly for OCR when the browser can load its CDN assets. Random or non-vehicle images are marked as `No plate recognized` rather than assigned a guessed plate.
-4. **Strict Dynamic Annexures**:
-   - The court petition dynamically generates Annexures A, B, C... **strictly** for documents actually uploaded. If no files are attached, the petition explicitly notes: *"No documentary annexures attached (Formulated based on applicant's sworn factual statement — Limited Evidence Mode)"*.
+1. OCR attempts to read text from uploaded images; users should verify the result against the original.
+2. The plate comparison helper highlights character differences. It does not identify vehicle class from an image.
+3. Only uploaded filenames are listed as annexures. The app does not authenticate documents or determine whether they support a claim.
 
 ---
 
@@ -102,14 +75,13 @@ ChallanMitra includes a client-side Evidence Studio running 100% locally with ze
 
 ```
 challan-mitra/
-├── .env.example              # Sample environment variables template
 ├── .gitignore                # Git exclusion rules
 ├── Dockerfile                # Production Node 20 Alpine container image
 ├── docker-compose.yml        # Zero-key container setup on port 3000:3000
 ├── package.json              # Express, dependencies, and test runner scripts
 ├── server.js                 # Express server with /api/triage and /api/presets
 ├── data/
-│   └── presets.json          # Verified offline benchmark cases (Ambulance, OCR, Amber)
+│   └── presets.json          # Demonstration scenarios
 ├── lib/
 │   └── legalEngine.js        # Deterministic statutory rules engine and plate comparison
 ├── public/
@@ -117,7 +89,7 @@ challan-mitra/
 │   ├── app.js                # Client voice STT/TTS engine, OCR, and PDF export
 │   └── styles.css            # High-contrast driver theme & print formatting
 ├── test/
-│   └── legalEngine.test.js   # 36 passing statutory rules-engine tests
+│   └── legalEngine.test.js   # Rules engine behavior tests
 └── docs/
     └── PITCH_DECK.md         # Text-based pitch deck notes for Round 2 evaluation
 ```
@@ -131,12 +103,12 @@ Run the statutory fact-checking test suite:
 npm test
 ```
 
-Verifies:
-* Accuracy of legal citations against Indian gazettes (MV Act 1988, CMVR 1989, Driving Regulations 2017).
-* Total absence of hallucinated citations (Regulation 11, Regulation 6 for lights, Section 35 BNS, IRC:SP:12).
-* Proper distinction between alleged offenses and affirmative statutory defenses.
-* Dynamic interpolation of live vehicle registration numbers and notice IDs.
-* Correct character-level optical discrepancy and classification matching.
+Checks:
+* Category selection for example grievance text and supported scripts.
+* Output formatting and interpolation of vehicle and notice numbers.
+* Plate string comparison and common character-confusion reporting.
+
+These tests exercise software behavior; they do not validate legal interpretations, citations, or likely court outcomes.
 
 ---
 
