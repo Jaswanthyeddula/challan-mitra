@@ -202,7 +202,7 @@
 
     </section>
 
-    <!-- CARD 2: STREAMLINED 2-PHOTO EVIDENCE STUDIO (Side-by-Side Verification) -->
+    <!-- CARD 2: ADAPTIVE EVIDENCE VERIFICATION STUDIO (Specifically for 3 Cases) -->
     <section class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 shadow-xl space-y-4">
       
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
@@ -211,13 +211,15 @@
             <span class="text-xs font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
               Card 2 • Evidence Verification
             </span>
-            <span class="text-[10px] text-slate-400 font-mono">(Optional • Limited Evidence Mode supported)</span>
+            <span id="evidenceCaseBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold">
+              Case 1: Emergency Corridor
+            </span>
           </div>
-          <h2 class="text-xl font-bold tracking-tight text-white mt-1 flex items-center gap-2">
-            <span>📷</span> Side-by-Side Forensic Evidence Studio
+          <h2 id="evidenceTitle" class="text-xl font-bold tracking-tight text-white mt-1 flex items-center gap-2">
+            <span>📁</span> Emergency Priority Corridor Verification
           </h2>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Compare camera violation snapshot against your registered vehicle or RC proof to corroborate OCR misreads.
+          <p id="evidenceSubtitle" class="text-xs text-slate-400 mt-0.5">
+            Corroborate presence of active emergency ambulance, siren, or beacon flasher in transit corridor.
           </p>
         </div>
         <div class="flex items-center gap-2">
@@ -230,102 +232,102 @@
         </div>
       </div>
 
-      <!-- Side-by-Side 2-Slot Grid -->
+      <!-- Side-by-Side 2-Slot Grid (Adapts to Case 1, 2, or 3) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
-        <!-- Slot 1: Challan Camera Photo -->
+        <!-- Slot 1: Primary Camera Record / Violation Frame -->
         <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-3">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-amber-300 flex items-center gap-1.5">
-              <span>📷</span> 1. Challan Camera Photo
+            <span id="slot1Title" class="font-bold text-amber-300 flex items-center gap-1.5">
+              <span>📷</span> 1. Traffic Camera Snapshot
             </span>
-            <span id="challanPlateStatus" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
+            <span id="slot1Status" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
           </div>
           
           <!-- Image preview / upload dropzone -->
           <div class="relative">
-            <div id="challanThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
-              <img id="challanThumbImg" src="" alt="Challan Snapshot" class="max-h-full max-w-full object-contain" />
-              <button type="button" onclick="removeEvidenceFile('challanPhoto')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+            <div id="slot1ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
+              <img id="slot1ThumbImg" src="" alt="Primary Snapshot" class="max-h-full max-w-full object-contain" />
+              <button type="button" onclick="removeEvidenceSlot('slot1')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
             </div>
             
             <label class="cursor-pointer block text-center py-3 px-4 rounded-lg border border-dashed border-slate-700 hover:border-amber-500/50 bg-slate-900/60 hover:bg-slate-900 transition">
-              <input type="file" id="fileChallan" accept="image/*" class="hidden" onchange="handleEvidenceFileUpload(event, 'challanPhoto')">
-              <span class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
-                <span>📁 Upload Challan Photo</span>
+              <input type="file" id="fileSlot1" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, 'slot1')">
+              <span id="slot1UploadBtn" class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
+                <span>📁 Upload Camera Snapshot</span>
               </span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">Captures vehicle plate & body category</span>
+              <span id="slot1UploadDesc" class="block text-[10px] text-slate-500 mt-0.5">Captures stop line crossing</span>
             </label>
           </div>
 
           <!-- Attributes Extracted -->
           <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-850">
             <div>
-              <span class="text-slate-400 font-sans block text-[10px]">Extracted Plate:</span>
-              <span id="challanPlateText" class="font-mono font-bold text-amber-300">—</span>
+              <span id="slot1Attr1Label" class="text-slate-400 font-sans block text-[10px]">Action Observed:</span>
+              <span id="slot1Attr1Value" class="font-mono font-bold text-amber-300">—</span>
             </div>
             <div>
-              <span class="text-slate-400 font-sans block text-[10px]">Vehicle Category:</span>
-              <span id="challanTypeBadge" class="font-mono font-bold text-slate-200">—</span>
+              <span id="slot1Attr2Label" class="text-slate-400 font-sans block text-[10px]">Visual Status:</span>
+              <span id="slot1Attr2Value" class="font-mono font-bold text-slate-200">—</span>
             </div>
           </div>
         </div>
 
-        <!-- Slot 2: Actual Registered Vehicle / RC Proof -->
+        <!-- Slot 2: Corroborating Evidence (Ambulance / Vehicle / Signal Log) -->
         <div class="p-4 rounded-xl bg-slate-950 border border-blue-500/30 space-y-3">
           <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-blue-300 flex items-center gap-1.5">
-              <span>🚗</span> 2. Your Registered Vehicle / RC
+            <span id="slot2Title" class="font-bold text-blue-300 flex items-center gap-1.5">
+              <span>🚑</span> 2. Corroborating Evidence
             </span>
-            <span id="vehiclePlateStatus" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
+            <span id="slot2Status" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
           </div>
 
           <!-- Image preview / upload dropzone -->
           <div class="relative">
-            <div id="vehicleThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
-              <img id="vehicleThumbImg" src="" alt="Actual Vehicle Proof" class="max-h-full max-w-full object-contain" />
-              <button type="button" onclick="removeEvidenceFile('vehiclePhoto')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+            <div id="slot2ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
+              <img id="slot2ThumbImg" src="" alt="Corroborating Proof" class="max-h-full max-w-full object-contain" />
+              <button type="button" onclick="removeEvidenceSlot('slot2')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
             </div>
 
             <label class="cursor-pointer block text-center py-3 px-4 rounded-lg border border-dashed border-slate-700 hover:border-blue-500/50 bg-slate-900/60 hover:bg-slate-900 transition">
-              <input type="file" id="fileVehicle" accept="image/*,application/pdf" class="hidden" onchange="handleEvidenceFileUpload(event, 'vehiclePhoto')">
-              <span class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
-                <span>📁 Upload Vehicle or RC Photo</span>
+              <input type="file" id="fileSlot2" accept="image/*,video/*,application/pdf" class="hidden" onchange="handleSlotFileUpload(event, 'slot2')">
+              <span id="slot2UploadBtn" class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
+                <span>📁 Upload Supporting Proof</span>
               </span>
-              <span class="block text-[10px] text-slate-500 mt-0.5">HSRP number plate or registration document</span>
+              <span id="slot2UploadDesc" class="block text-[10px] text-slate-500 mt-0.5">Dashcam, vehicle photo, or signal log</span>
             </label>
           </div>
 
           <!-- Attributes Extracted -->
           <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-850">
             <div>
-              <span class="text-slate-400 font-sans block text-[10px]">Physical HSRP Plate:</span>
-              <span id="vehiclePlateText" class="font-mono font-bold text-blue-300">—</span>
+              <span id="slot2Attr1Label" class="text-slate-400 font-sans block text-[10px]">Corroboration:</span>
+              <span id="slot2Attr1Value" class="font-mono font-bold text-blue-300">—</span>
             </div>
             <div>
-              <span class="text-slate-400 font-sans block text-[10px]">Registered Category:</span>
-              <span id="vehicleTypeBadge" class="font-mono font-bold text-slate-200">—</span>
+              <span id="slot2Attr2Label" class="text-slate-400 font-sans block text-[10px]">Statutory Status:</span>
+              <span id="slot2Attr2Value" class="font-mono font-bold text-slate-200">—</span>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Live Discrepancy Finding Card (Only Shown When Evidence Loaded) -->
-      <div id="discrepancyFindingCard" class="hidden p-3.5 rounded-xl bg-slate-950 border border-amber-500/40 space-y-2">
+      <!-- Case-Specific Forensic Analysis Card (Strictly Matching Case 1, 2, or 3) -->
+      <div id="caseAnalysisCard" class="hidden p-3.5 rounded-xl bg-slate-950 border border-amber-500/40 space-y-2">
         <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-amber-300 flex items-center gap-1.5">
-            <span>⚖️</span> Forensic Discrepancy Analysis
+          <span id="caseAnalysisTitle" class="font-bold text-amber-300 flex items-center gap-1.5">
+            <span>⚖️</span> Case Evidence Analysis
           </span>
-          <span id="discrepancyStatusTag" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-            DISCREPANCY DETECTED
+          <span id="caseAnalysisStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+            EVIDENCE VERIFIED
           </span>
         </div>
-        <div id="discrepancyTagsContainer" class="flex flex-wrap gap-1.5">
-          <!-- Dynamic discrepancy tags -->
+        <div id="caseAnalysisTags" class="flex flex-wrap gap-1.5">
+          <!-- Dynamic tags tailored to the selected case -->
         </div>
-        <p id="judicialAdvisoryText" class="text-xs text-slate-300 font-medium leading-relaxed pt-1 border-t border-slate-850">
-          Potential vehicle identification discrepancy detected. Request verification of the original camera photograph and supporting registration records.
+        <p id="caseAnalysisAdvisory" class="text-xs text-slate-300 font-medium leading-relaxed pt-1 border-t border-slate-850">
+          —
         </p>
       </div>
 
