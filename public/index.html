@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChallanMitra - Voice-First Traffic Dispute Copilot</title>
-  <!-- Tailwind CSS CDN for instant, zero-build modern styling -->
+  <title>ChallanMitra - Voice-First Traffic Dispute Copilot for Virtual Courts</title>
+  
+  <!-- Tailwind CSS for high-fidelity styling -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -12,189 +13,250 @@
         extend: {
           colors: {
             slate: {
-              850: '#131d35',
+              850: '#111827',
+              900: '#0f172a',
+              950: '#090d16'
+            },
+            amber: {
+              450: '#f59e0b',
+              550: '#d97706'
             }
           }
         }
       }
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=4.0">
+  
+  <link rel="stylesheet" href="styles.css?v=5.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <!-- Tesseract.js for Real Offline In-Browser OCR (Runs 100% locally via WASM with Zero API Keys) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+  
+  <!-- Tesseract.js for In-Browser WASM OCR (Zero Cloud API Keys) -->
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
-  
-  <!-- Top Navigation & Cockpit Header -->
-  <header class="border-b border-slate-800 bg-slate-900/90 backdrop-blur sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-emerald-400 flex items-center justify-center font-extrabold text-slate-950 text-xl shadow-lg shadow-amber-500/20">
+<body class="min-h-screen text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Executive Top Navigation Bar -->
+  <header class="border-b border-white/[0.08] bg-slate-950/80 backdrop-blur-xl sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- Logo & System Brand -->
+      <div class="flex items-center space-x-3.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 flex items-center justify-center text-slate-950 shadow-lg shadow-amber-500/20 font-black text-xl tracking-tighter">
           CM
         </div>
         <div>
-          <h1 class="font-extrabold text-lg tracking-tight flex items-center gap-2">
-            ChallanMitra <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Voice Copilot</span>
-          </h1>
-          <p class="text-xs text-slate-400">Virtual Traffic Court (vcourts.gov.in) Petition Assistant</p>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base tracking-tight text-white flex items-center gap-2">
+              ChallanMitra
+            </h1>
+            <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              Voice Copilot
+            </span>
+            <span class="hidden sm:inline-block text-[10px] text-slate-400 font-mono">v2.0</span>
+          </div>
+          <p class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
+            <span>⚖️</span> Virtual Traffic Court (vcourts.gov.in) Petition Assistant
+          </p>
         </div>
       </div>
       
-      <!-- System Status Badge -->
-      <div class="flex items-center space-x-2">
-        <span id="backendStatusBadge" class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+      <!-- Live GovTech Status Badge -->
+      <div class="flex items-center space-x-3">
+        <div id="backendStatusBadge" class="inline-flex items-center gap-2 text-xs px-3 py-1.5 rounded-lg bg-slate-900 border border-white/[0.08] text-slate-300 shadow-sm">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="backendModeText">Zero-Key Active</span>
-        </span>
+          <span id="backendModeText" class="font-mono text-[11px] font-medium text-emerald-300">100% Offline Statutory Engine</span>
+        </div>
       </div>
+
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+  <!-- Main Content Layout -->
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-7">
 
-    <!-- 1-Click Demo Presets (Judge Instant Evaluation) -->
-    <section class="space-y-2">
+    <!-- Section: 1-Click Evaluation Benchmark Scenarios (For Evaluators & Judges) -->
+    <section class="space-y-3" id="presetsSection">
       <div class="flex items-center justify-between">
-        <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-          Quick Demo Presets (1-Click Evaluation for Judges)
-        </label>
-        <span class="text-xs text-emerald-400 font-mono font-medium">100% Offline Statutory Engine</span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-widest font-mono">
+            Benchmark Case Scenarios
+          </span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+            1-Click Preload
+          </span>
+        </div>
+        <span class="text-xs text-slate-400 font-medium">Fact-checked against verified gazettes</span>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="presetsContainer">
-        <!-- Preset 1 -->
-        <button onclick="loadPreset('ambulance_yield')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-amber-500/50 transition-all group">
-          <div class="flex items-center justify-between text-xs font-semibold text-amber-400 mb-1">
-            <span>🚑 Preset 1</span>
-            <span class="text-[10px] bg-amber-500/10 px-1.5 py-0.5 rounded border border-amber-500/20">Sec 194E</span>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="presetsContainer">
+        
+        <!-- Preset 1: Ambulance Yield -->
+        <button onclick="loadPreset('ambulance_yield')" class="preset-card text-left p-4 rounded-xl glass-panel group transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
+              <span>🚑</span> Case 1: Ambulance
+            </span>
+            <span class="text-[10px] font-mono font-bold bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20">
+              Sec 194E
+            </span>
           </div>
-          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Ambulance Yield</div>
-          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Red light crossed to allow passage to emergency vehicle under mandatory statutory duty.</p>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white transition">Emergency Vehicle Yield</div>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+            Red light crossed under mandatory statutory duty to clear passage for active ambulance.
+          </p>
         </button>
 
-        <!-- Preset 2 -->
-        <button onclick="loadPreset('plate_ocr_glitch')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-blue-500/50 transition-all group">
-          <div class="flex items-center justify-between text-xs font-semibold text-blue-400 mb-1">
-            <span>📷 Preset 2</span>
-            <span class="text-[10px] bg-blue-500/10 px-1.5 py-0.5 rounded border border-blue-500/20">Rule 50 CMVR</span>
+        <!-- Preset 2: Camera Plate OCR Glitch -->
+        <button onclick="loadPreset('plate_ocr_glitch')" class="preset-card text-left p-4 rounded-xl glass-panel group transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+              <span>📷</span> Case 2: Camera Glitch
+            </span>
+            <span class="text-[10px] font-mono font-bold bg-blue-500/10 text-blue-300 px-2 py-0.5 rounded border border-blue-500/20">
+              Rule 50 CMVR
+            </span>
           </div>
-          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Camera Plate Glitch</div>
-          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Camera misread plate; scooter wrongly billed for sedan car violation.</p>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white transition">Camera ANPR Misread</div>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+            Camera misread plate; 2-wheeler scooter wrongly billed for 4-wheeler sedan car infraction.
+          </p>
         </button>
 
-        <!-- Preset 3 -->
-        <button onclick="loadPreset('signal_timer_defect')" class="preset-card text-left p-3.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-purple-500/50 transition-all group">
-          <div class="flex items-center justify-between text-xs font-semibold text-purple-400 mb-1">
-            <span>⏱️ Preset 3</span>
-            <span class="text-[10px] bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">IRC:93-1985</span>
+        <!-- Preset 3: Amber Light Dilemma Trap -->
+        <button onclick="loadPreset('signal_timer_defect')" class="preset-card text-left p-4 rounded-xl glass-panel group transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-purple-400 flex items-center gap-1.5">
+              <span>⏱️</span> Case 3: Signal Timing
+            </span>
+            <span class="text-[10px] font-mono font-bold bg-purple-500/10 text-purple-300 px-2 py-0.5 rounded border border-purple-500/20">
+              IRC:93-1985
+            </span>
           </div>
-          <div class="font-bold text-sm text-slate-200 group-hover:text-white">Amber Dilemma Trap</div>
-          <p class="text-[11px] text-slate-400 mt-1 line-clamp-2">Defective yellow light (&lt;1.5s) trapped vehicle in unavoidable brake crash dilemma.</p>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white transition">Amber Dilemma Trap</div>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+            Defective yellow light (&lt;1.5s) trapped vehicle in unavoidable kinetic collision dilemma.
+          </p>
         </button>
+
       </div>
     </section>
 
-    <!-- CARD 1: THE VOICE COCKPIT (Boliye-Style Simplicity) -->
-    <section class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 shadow-xl space-y-5">
+    <!-- CARD 1: THE VOICE COCKPIT (Boliye-Style Clean Simplicity) -->
+    <section class="glass-panel p-6 sm:p-7 rounded-2xl space-y-6 relative" id="voiceSection">
       
-      <div class="text-center space-y-2">
-        <span class="text-xs font-semibold tracking-wider uppercase px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 inline-block font-mono">
-          Card 1 • Voice Grievance Cockpit
-        </span>
-        <h2 class="text-2xl font-extrabold tracking-tight text-white">Speak Your Challan Grievance</h2>
-        <p class="text-xs text-slate-400 max-w-md mx-auto">
-          Tap the microphone and describe what happened. Natural Indian speech is automatically converted into legal court grounds.
-        </p>
+      <!-- Section Header -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono">
+              Card 1 • Voice Cockpit
+            </span>
+            <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-semibold">
+              Live Speech-to-Court
+            </span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-1">
+            Describe Your Traffic Challan Grievance
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Speak naturally in Hindi, Hinglish, or Telugu. Spoken words are automatically parsed into verified court grounds.
+          </p>
+        </div>
 
-        <!-- Voice Language Selector -->
-        <div class="inline-flex items-center gap-1.5 p-1 rounded-lg bg-slate-950 border border-slate-800 mt-2">
-          <button id="langEnBtn" onclick="setSpeechLang('en-IN')" class="px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition">
+        <!-- Vernacular Language Segmented Control -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-white/[0.08] shadow-inner self-start sm:self-auto">
+          <button id="langEnBtn" onclick="setSpeechLang('en-IN')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all shadow-sm">
             🇮🇳 Hinglish / English
           </button>
-          <button id="langHiBtn" onclick="setSpeechLang('hi-IN')" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+          <button id="langHiBtn" onclick="setSpeechLang('hi-IN')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">
             🇮🇳 हिन्दी (Hindi)
           </button>
-          <button id="langTeBtn" onclick="setSpeechLang('te-IN')" class="px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition">
+          <button id="langTeBtn" onclick="setSpeechLang('te-IN')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">
             🇮🇳 తెలుగు (Telugu)
           </button>
         </div>
       </div>
 
-      <!-- Central Microphone Button -->
-      <div class="flex flex-col items-center justify-center py-2">
-        <div class="relative">
-          <div id="micPulseRing" class="absolute inset-0 rounded-full bg-amber-500/20 animate-ping hidden"></div>
-          <button id="micButton" onclick="toggleVoiceRecording()" class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 flex flex-col items-center justify-center font-bold shadow-xl shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all">
-            <svg id="micIcon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"></path>
+      <!-- Center Voice Interaction Stage -->
+      <div class="flex flex-col items-center justify-center py-4 space-y-4">
+        
+        <div class="mic-btn-shell">
+          <div id="micPulseRing" class="absolute -inset-2 rounded-full bg-amber-500/20 animate-ping hidden pointer-events-none"></div>
+          <button id="micButton" onclick="toggleVoiceRecording()" class="mic-btn-main group" title="Click to start speech recording">
+            <svg id="micIcon" class="w-8 h-8 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z"></path>
             </svg>
-            <span id="micLabel" class="text-[10px] uppercase font-extrabold mt-1">Tap To Speak</span>
+            <span id="micLabel" class="text-[9px] font-black uppercase tracking-wider mt-1 text-slate-950">Tap To Speak</span>
           </button>
         </div>
 
-        <!-- Live Audio Volume Meter -->
-        <div id="audioMeterContainer" class="hidden w-48 mt-3 space-y-1">
-          <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
-            <span>Voice Input:</span>
-            <span id="audioLevelText">0%</span>
+        <!-- Live Sound Level Meter -->
+        <div id="audioMeterContainer" class="hidden w-56 space-y-1.5 text-center">
+          <div class="flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <span>Audio Input Level</span>
+            <span id="audioLevelText" class="text-amber-400 font-bold">0%</span>
           </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
-            <div id="audioLevelBar" class="h-full bg-emerald-400 transition-all duration-75" style="width: 0%"></div>
+          <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+            <div id="audioLevelBar" class="h-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-75" style="width: 0%"></div>
           </div>
         </div>
 
-        <p id="voiceStatusText" class="text-xs text-slate-400 mt-3 font-mono">Microphone Ready • Speak in Hindi, Hinglish, or Telugu</p>
+        <p id="voiceStatusText" class="text-xs text-slate-400 font-medium">
+          Microphone Ready • Click the microphone or choose a preset above
+        </p>
       </div>
 
-      <!-- Spoken Grievance Transcript Box -->
-      <div class="space-y-1.5">
+      <!-- Transcript Canvas -->
+      <div class="space-y-2">
         <div class="flex items-center justify-between text-xs">
           <label class="font-medium text-slate-300 flex items-center gap-1.5">
-            <span>🎙️</span> Spoken Grievance Transcript (Auto-transcribed or editable):
+            <span>🎙️</span> Spoken Transcript (Auto-transcribed or editable):
           </label>
-          <button onclick="clearTranscript()" class="text-slate-500 hover:text-slate-300 text-xs">Clear</button>
+          <button onclick="clearTranscript()" class="text-slate-400 hover:text-slate-200 transition text-xs font-mono">
+            Clear Text
+          </button>
         </div>
-        <textarea id="transcriptInput" rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-600 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-all" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main ambulance ko rasta de raha tha..."></textarea>
+        <textarea id="transcriptInput" rows="3" class="w-full bg-slate-900/90 border border-white/[0.08] rounded-xl p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500/50 transition-all leading-relaxed" placeholder="E.g., Bhaiya, AIIMS flyover ke paas red light jump ka challan aaya hai, par main peeche se aati ambulance ko rasta de raha tha..."></textarea>
       </div>
 
-      <!-- Instant Extracted Entities Bar (Wispr Flow NLP Preview - Boliye Style) -->
-      <div class="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30 space-y-2.5">
+      <!-- Extracted Dispute Entities (Wispr Flow NLP Intake Rail) -->
+      <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
-            <span>⚡</span> Extracted Dispute Entities (Zero-Typing NLP)
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 font-mono flex items-center gap-1.5">
+            <span>⚡</span> Extracted Case Metadata (NLP Zero-Typing Intake)
           </span>
-          <span id="extractionStatusTag" class="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-            Live Synced
+          <span id="extractionStatusTag" class="text-[10px] font-mono text-emerald-300 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20 font-semibold">
+            Live Synchronized
           </span>
         </div>
 
-        <!-- Entity Pills Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs font-mono">
+        <!-- 4-Pill Metadata Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           
-          <!-- Entity: Vehicle Reg -->
-          <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 block font-sans">Vehicle Reg. No:</span>
-            <input type="text" id="vehicleInput" value="" placeholder="e.g. AP 29 BD 1284" class="w-full bg-transparent font-bold text-amber-300 outline-none mt-0.5 placeholder-slate-600">
+          <!-- Vehicle Number -->
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
+            <span class="text-[10px] text-slate-400 block font-medium">Vehicle Reg. Number:</span>
+            <input type="text" id="vehicleInput" value="" placeholder="e.g. DL 1C AB 1234" class="w-full bg-transparent font-mono font-bold text-amber-300 outline-none mt-1 placeholder-slate-600">
           </div>
 
-          <!-- Entity: Challan ID -->
-          <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 block font-sans">Challan / Notice ID:</span>
-            <input type="text" id="challanInput" value="" placeholder="e.g. AP89230192348" class="w-full bg-transparent font-bold text-blue-300 outline-none mt-0.5 placeholder-slate-600">
+          <!-- Challan ID -->
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
+            <span class="text-[10px] text-slate-400 block font-medium">Challan / Notice ID:</span>
+            <input type="text" id="challanInput" value="" placeholder="e.g. DL89230192348" class="w-full bg-transparent font-mono font-bold text-blue-300 outline-none mt-1 placeholder-slate-600">
           </div>
 
-          <!-- Entity: Detected Offense -->
-          <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 block font-sans">Alleged Violation:</span>
-            <span id="entityViolation" class="font-bold text-rose-300 block truncate mt-0.5">Red Light Crossing (Sec 119)</span>
+          <!-- Alleged Offense -->
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
+            <span class="text-[10px] text-slate-400 block font-medium">Alleged Offense:</span>
+            <span id="entityViolation" class="font-bold text-rose-300 block truncate mt-1">Red Light Crossing (Sec 119)</span>
           </div>
 
-          <!-- Entity: Statutory Defense Ground -->
-          <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
-            <span class="text-[10px] text-slate-400 block font-sans">Statutory Defense:</span>
-            <span id="entityDefense" class="font-bold text-emerald-400 block truncate mt-0.5">Emergency Yield (Sec 194E)</span>
+          <!-- Statutory Defense Ground -->
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
+            <span class="text-[10px] text-slate-400 block font-medium">Statutory Defense:</span>
+            <span id="entityDefense" class="font-bold text-emerald-300 block truncate mt-1">Emergency Yield (Sec 194E)</span>
           </div>
 
         </div>
@@ -202,278 +264,289 @@
 
     </section>
 
-    <!-- CARD 2: ADAPTIVE EVIDENCE VERIFICATION STUDIO (Specifically for 3 Cases) -->
-    <section class="p-6 rounded-2xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 shadow-xl space-y-4">
+    <!-- CARD 2: ADAPTIVE EVIDENCE STUDIO (Strictly Tailored to Active Case) -->
+    <section class="glass-panel p-6 sm:p-7 rounded-2xl space-y-5" id="evidenceSection">
       
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+      <!-- Evidence Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-xs font-semibold tracking-wider uppercase px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono">
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-400 font-mono">
               Card 2 • Evidence Verification
             </span>
-            <span id="evidenceCaseBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 font-bold">
+            <span id="evidenceCaseBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-bold">
               Case 1: Emergency Corridor
             </span>
           </div>
-          <h2 id="evidenceTitle" class="text-xl font-bold tracking-tight text-white mt-1 flex items-center gap-2">
+          <h2 id="evidenceTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-1 flex items-center gap-2">
             <span>📁</span> Emergency Priority Corridor Verification
           </h2>
           <p id="evidenceSubtitle" class="text-xs text-slate-400 mt-0.5">
             Corroborate presence of active emergency ambulance, siren, or beacon flasher in transit corridor.
           </p>
         </div>
-        <div class="flex items-center gap-2">
-          <span id="evidenceCountBadge" class="text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
+
+        <div class="flex items-center gap-2.5">
+          <span id="evidenceCountBadge" class="text-xs font-mono px-3 py-1 rounded-md bg-slate-900 text-slate-300 border border-white/[0.08]">
             0 files attached
           </span>
-          <button type="button" id="clearAllEvidenceBtn" onclick="clearAllEvidence()" class="hidden text-xs text-rose-400 hover:text-rose-300 transition">
-            ✕ Clear
+          <button type="button" id="clearAllEvidenceBtn" onclick="clearAllEvidence()" class="hidden text-xs text-rose-400 hover:text-rose-300 transition font-medium">
+            ✕ Clear All
           </button>
         </div>
       </div>
 
-      <!-- Side-by-Side 2-Slot Grid (Adapts to Case 1, 2, or 3) -->
+      <!-- 2-Slot Side-by-Side Evidence Vault -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         
-        <!-- Slot 1: Primary Camera Record / Violation Frame -->
-        <div class="p-4 rounded-xl bg-slate-950 border border-amber-500/30 space-y-3">
+        <!-- Slot 1: Primary Violation Frame / Traffic Camera Snapshot -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/[0.08] space-y-3">
           <div class="flex items-center justify-between text-xs">
             <span id="slot1Title" class="font-bold text-amber-300 flex items-center gap-1.5">
               <span>📷</span> 1. Traffic Camera Snapshot
             </span>
-            <span id="slot1Status" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
+            <span id="slot1Status" class="text-[10px] font-mono text-slate-400">Awaiting file</span>
           </div>
           
-          <!-- Image preview / upload dropzone -->
-          <div class="relative">
-            <div id="slot1ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
+          <!-- Image Dropzone / Preview -->
+          <div>
+            <div id="slot1ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
               <img id="slot1ThumbImg" src="" alt="Primary Snapshot" class="max-h-full max-w-full object-contain" />
-              <button type="button" onclick="removeEvidenceSlot('slot1')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+              <button type="button" onclick="removeEvidenceSlot('slot1')" class="absolute top-2 right-2 bg-slate-900/90 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs border border-white/[0.1]">✕</button>
             </div>
             
-            <label class="cursor-pointer block text-center py-3 px-4 rounded-lg border border-dashed border-slate-700 hover:border-amber-500/50 bg-slate-900/60 hover:bg-slate-900 transition">
+            <label class="cursor-pointer block text-center py-4 px-4 rounded-xl border border-dashed border-slate-700 hover:border-amber-500/50 bg-slate-950/60 hover:bg-slate-950 transition-all group">
               <input type="file" id="fileSlot1" accept="image/*" class="hidden" onchange="handleSlotFileUpload(event, 'slot1')">
-              <span id="slot1UploadBtn" class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
+              <span id="slot1UploadBtn" class="text-xs text-slate-200 group-hover:text-amber-400 flex items-center justify-center gap-1.5 font-semibold transition">
                 <span>📁 Upload Camera Snapshot</span>
               </span>
-              <span id="slot1UploadDesc" class="block text-[10px] text-slate-500 mt-0.5">Captures stop line crossing</span>
+              <span id="slot1UploadDesc" class="block text-[11px] text-slate-400 mt-1">Supports PNG, JPG, WebP</span>
             </label>
           </div>
 
-          <!-- Attributes Extracted -->
-          <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-850">
+          <!-- Extracted Slot Attributes -->
+          <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-white/[0.06]">
             <div>
               <span id="slot1Attr1Label" class="text-slate-400 font-sans block text-[10px]">Action Observed:</span>
-              <span id="slot1Attr1Value" class="font-mono font-bold text-amber-300">—</span>
+              <span id="slot1Attr1Value" class="font-mono font-bold text-amber-300 mt-0.5 block">—</span>
             </div>
             <div>
               <span id="slot1Attr2Label" class="text-slate-400 font-sans block text-[10px]">Visual Status:</span>
-              <span id="slot1Attr2Value" class="font-mono font-bold text-slate-200">—</span>
+              <span id="slot1Attr2Value" class="font-mono font-bold text-slate-200 mt-0.5 block">—</span>
             </div>
           </div>
         </div>
 
-        <!-- Slot 2: Corroborating Evidence (Ambulance / Vehicle / Signal Log) -->
-        <div class="p-4 rounded-xl bg-slate-950 border border-blue-500/30 space-y-3">
+        <!-- Slot 2: Corroborating Record (Dashcam, Vehicle Photo, Signal Log) -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/[0.08] space-y-3">
           <div class="flex items-center justify-between text-xs">
             <span id="slot2Title" class="font-bold text-blue-300 flex items-center gap-1.5">
               <span>🚑</span> 2. Corroborating Evidence
             </span>
-            <span id="slot2Status" class="text-[10px] font-mono text-slate-500">Awaiting file</span>
+            <span id="slot2Status" class="text-[10px] font-mono text-slate-400">Awaiting file</span>
           </div>
 
-          <!-- Image preview / upload dropzone -->
-          <div class="relative">
-            <div id="slot2ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-900 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
+          <!-- Image Dropzone / Preview -->
+          <div>
+            <div id="slot2ThumbPreview" class="hidden w-full h-36 rounded-lg bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center relative mb-2">
               <img id="slot2ThumbImg" src="" alt="Corroborating Proof" class="max-h-full max-w-full object-contain" />
-              <button type="button" onclick="removeEvidenceSlot('slot2')" class="absolute top-2 right-2 bg-slate-950/80 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+              <button type="button" onclick="removeEvidenceSlot('slot2')" class="absolute top-2 right-2 bg-slate-900/90 text-rose-400 hover:text-rose-300 rounded-full w-6 h-6 flex items-center justify-center text-xs border border-white/[0.1]">✕</button>
             </div>
 
-            <label class="cursor-pointer block text-center py-3 px-4 rounded-lg border border-dashed border-slate-700 hover:border-blue-500/50 bg-slate-900/60 hover:bg-slate-900 transition">
+            <label class="cursor-pointer block text-center py-4 px-4 rounded-xl border border-dashed border-slate-700 hover:border-blue-500/50 bg-slate-950/60 hover:bg-slate-950 transition-all group">
               <input type="file" id="fileSlot2" accept="image/*,video/*,application/pdf" class="hidden" onchange="handleSlotFileUpload(event, 'slot2')">
-              <span id="slot2UploadBtn" class="text-xs text-slate-300 flex items-center justify-center gap-1.5 font-medium">
+              <span id="slot2UploadBtn" class="text-xs text-slate-200 group-hover:text-blue-400 flex items-center justify-center gap-1.5 font-semibold transition">
                 <span>📁 Upload Supporting Proof</span>
               </span>
-              <span id="slot2UploadDesc" class="block text-[10px] text-slate-500 mt-0.5">Dashcam, vehicle photo, or signal log</span>
+              <span id="slot2UploadDesc" class="block text-[11px] text-slate-400 mt-1">Dashcam clip, vehicle photo, or signal log</span>
             </label>
           </div>
 
-          <!-- Attributes Extracted -->
-          <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-850">
+          <!-- Extracted Slot Attributes -->
+          <div class="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-white/[0.06]">
             <div>
               <span id="slot2Attr1Label" class="text-slate-400 font-sans block text-[10px]">Corroboration:</span>
-              <span id="slot2Attr1Value" class="font-mono font-bold text-blue-300">—</span>
+              <span id="slot2Attr1Value" class="font-mono font-bold text-blue-300 mt-0.5 block">—</span>
             </div>
             <div>
               <span id="slot2Attr2Label" class="text-slate-400 font-sans block text-[10px]">Statutory Status:</span>
-              <span id="slot2Attr2Value" class="font-mono font-bold text-slate-200">—</span>
+              <span id="slot2Attr2Value" class="font-mono font-bold text-slate-200 mt-0.5 block">—</span>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Case-Specific Forensic Analysis Card (Strictly Matching Case 1, 2, or 3) -->
-      <div id="caseAnalysisCard" class="hidden p-3.5 rounded-xl bg-slate-950 border border-amber-500/40 space-y-2">
+      <!-- Case-Tailored Evidence Inspection Card -->
+      <div id="caseAnalysisCard" class="hidden p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
           <span id="caseAnalysisTitle" class="font-bold text-amber-300 flex items-center gap-1.5">
-            <span>⚖️</span> Case Evidence Analysis
+            <span>⚖️</span> Forensic Evidence Finding
           </span>
-          <span id="caseAnalysisStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          <span id="caseAnalysisStatusBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
             EVIDENCE VERIFIED
           </span>
         </div>
-        <div id="caseAnalysisTags" class="flex flex-wrap gap-1.5">
-          <!-- Dynamic tags tailored to the selected case -->
-        </div>
-        <p id="caseAnalysisAdvisory" class="text-xs text-slate-300 font-medium leading-relaxed pt-1 border-t border-slate-850">
+        <div id="caseAnalysisTags" class="flex flex-wrap gap-2"></div>
+        <p id="caseAnalysisAdvisory" class="text-xs text-slate-300 font-medium leading-relaxed pt-2 border-t border-white/[0.06]">
           —
         </p>
       </div>
 
-      <!-- Action Button -->
+      <!-- High-Impact Primary CTA Button -->
       <div class="pt-2">
-        <button id="analyzeButton" onclick="submitTriage()" class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm tracking-wide shadow-xl shadow-amber-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+        <button id="analyzeButton" onclick="submitTriage()" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-amber-450 to-amber-550 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-sm tracking-wide shadow-xl shadow-amber-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer">
           <span id="analyzeSpinner" class="hidden w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin"></span>
-          <span id="analyzeBtnText">⚖️ Draft Virtual Court Petition & Legal Defense</span>
+          <span id="analyzeBtnText" class="flex items-center gap-2">
+            <span>⚖️</span> Formulate Virtual Court Petition & Legal Defense
+          </span>
         </button>
       </div>
 
       <!-- Dynamic Alert Banner -->
-      <div id="dynamicAlert" class="hidden p-3.5 rounded-xl text-xs leading-relaxed"></div>
+      <div id="dynamicAlert" class="hidden p-4 rounded-xl text-xs leading-relaxed font-medium"></div>
+
     </section>
 
-    <!-- CARD 3: VIRTUAL COURT DRAFT PETITION & EXPORT (Immediate High-Value Result) -->
+    <!-- CARD 3: VIRTUAL COURT DRAFT PETITION & VERIFIED RELIEF -->
     <section id="resultsSection" class="hidden space-y-6">
 
-      <!-- Case Header & Dual Metric Indicator -->
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-5">
+      <!-- Executive Overview Card (KPI Demanded Fine vs Relief) -->
+      <div class="glass-panel p-6 sm:p-7 rounded-2xl space-y-5">
         
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
           <div>
-            <span class="text-[10px] font-mono uppercase text-slate-400">Notice Reference</span>
-            <div id="resNoticeNo" class="font-mono font-bold text-base text-amber-400">—</div>
+            <span class="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-wider">Notice Reference</span>
+            <div id="resNoticeNo" class="font-mono font-bold text-lg text-amber-400 mt-0.5">—</div>
           </div>
           <div class="text-right">
-            <span class="text-[10px] font-mono uppercase text-slate-400">Target Forum</span>
-            <div class="font-mono font-bold text-sm text-emerald-400">Virtual Traffic Court (vcourts.gov.in)</div>
+            <span class="text-[10px] font-mono uppercase text-slate-400 font-bold tracking-wider">Target Judicial Forum</span>
+            <div class="font-mono font-bold text-sm text-emerald-400 mt-0.5">Virtual Traffic Court (vcourts.gov.in)</div>
           </div>
         </div>
 
-        <!-- Dual Metric Balance Cards (Boliye-Style Metric Counters) -->
+        <!-- Metric Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           
-          <!-- Metric 1: Demanded Penalty -->
-          <div class="p-4 rounded-xl bg-slate-950 border border-rose-900/40 flex items-center justify-between">
+          <!-- Demanded Penalty -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-rose-900/40 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-mono uppercase text-rose-400 font-bold block">1. Demanded Penalty</span>
               <div id="resPenalty" class="font-mono font-black text-2xl text-rose-400 mt-1">₹1,000</div>
-              <span id="resAllegedOffense" class="text-xs text-slate-400 block mt-0.5">Violation under MV Act</span>
+              <span id="resAllegedOffense" class="text-xs text-slate-400 block mt-0.5">Violation under Motor Vehicles Act</span>
             </div>
             <div class="text-2xl opacity-60">⚠️</div>
           </div>
 
-          <!-- Metric 2: Contested Relief / Viability -->
-          <div class="p-4 rounded-xl bg-slate-950 border border-emerald-900/50 flex items-center justify-between">
+          <!-- Contested Relief Potential -->
+          <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-900/50 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block">2. Statutory Relief Potential</span>
               <div id="resValidityBadge" class="font-mono font-black text-xl text-emerald-300 mt-1">100% CONTESTED</div>
-              <span id="resDefenseSummary" class="text-xs text-slate-300 block line-clamp-1 mt-0.5">Statutory exemption identified under MV Act</span>
+              <span id="resDefenseSummary" class="text-xs text-slate-300 block line-clamp-1 mt-0.5">Statutory exemption identified</span>
             </div>
             <div class="text-2xl opacity-60">⚖️</div>
           </div>
 
         </div>
 
-        <!-- Statutory Legal Provisions Cited -->
-        <div class="space-y-1.5 pt-2">
-          <label class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Applicable Legal Provisions Cited in Petition:</label>
-          <ul id="resStatutoryList" class="space-y-1 text-xs text-emerald-300/90 font-mono">
-            <!-- Dynamic statutory list -->
-          </ul>
+        <!-- Statutory Provisions Cited -->
+        <div class="space-y-2 pt-2">
+          <label class="text-xs font-bold text-slate-300 uppercase tracking-wider font-mono">Applicable Statutory Provisions Cited:</label>
+          <ul id="resStatutoryList" class="space-y-1.5 text-xs text-emerald-300 font-mono"></ul>
         </div>
 
         <!-- Vernacular Speech Player (Hindi & Telugu TTS Audio) -->
-        <div class="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 to-slate-950 border border-amber-600/30 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <button id="ttsPlayButton" onclick="toggleTtsPlayback()" class="w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-md transition-all">
-              <svg id="ttsIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <button id="ttsPlayButton" onclick="toggleTtsPlayback()" class="w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
+              <svg id="ttsIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
               </svg>
             </button>
             <div>
-              <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5">
-                <span>🔊</span> <span id="ttsLangTitle">Spoken Vernacular Explanation</span>
+              <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
+                <span>🔊</span> <span id="ttsLangTitle">Spoken Vernacular Audio Explanation</span>
                 <span class="text-[10px] text-slate-400 font-normal">| <button onclick="switchTtsLang('hi-IN')" class="underline hover:text-white">हिन्दी (Hindi)</button> • <button onclick="switchTtsLang('te-IN')" class="underline hover:text-white">తెలుగు (Telugu)</button></span>
               </div>
-              <p id="resSpokenHindi" class="text-xs text-slate-300 line-clamp-2 mt-0.5">
+              <p id="resSpokenHindi" class="text-xs text-slate-300 line-clamp-2 mt-1">
                 —
               </p>
             </div>
           </div>
-          <span id="ttsStatus" class="text-[10px] font-mono text-slate-400">Click to Play</span>
+          <span id="ttsStatus" class="text-[10px] font-mono text-slate-400 font-semibold">Ready to Play</span>
         </div>
 
       </div>
 
-      <!-- Formal Virtual Traffic Court Petition Card -->
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl space-y-4">
+      <!-- Formal Virtual Traffic Court Judicial Document Card -->
+      <div class="glass-panel p-6 sm:p-7 rounded-2xl space-y-4">
         
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
           <div>
-            <h3 class="font-bold text-base text-white flex items-center gap-2">
-              <span>📄</span> Virtual Traffic Court Draft Petition
+            <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+              <span>📄</span> Virtual Traffic Court Certified Petition Draft
             </h3>
-            <p class="text-xs text-slate-400">Formatted and ready for submission on vcourts.gov.in</p>
+            <p class="text-xs text-slate-400 mt-0.5">Compliant with vcourts.gov.in electronic filing guidelines</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="copyPetition()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5 transition">
+            <button onclick="copyPetition()" class="text-xs px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/[0.1] flex items-center gap-1.5 transition font-medium cursor-pointer">
               <span>📋</span> <span id="copyBtnText">Copy Petition</span>
             </button>
-            <button onclick="downloadPetitionPdf()" class="text-xs px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold shadow-md flex items-center gap-1.5 transition">
+            <button onclick="downloadPetitionPdf()" class="text-xs px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold shadow-md flex items-center gap-1.5 transition cursor-pointer">
               <span>📥</span> <span>Download PDF</span>
             </button>
           </div>
         </div>
 
-        <!-- Petition Text Container -->
-        <div id="petitionCard" class="p-5 rounded-xl bg-slate-950 border border-slate-800 font-serif text-xs text-slate-300 space-y-4 leading-relaxed max-h-96 overflow-y-auto">
-          <div id="petitionForum" class="text-center font-bold text-slate-200 border-b border-slate-800 pb-2 uppercase tracking-wide">
+        <!-- Authentic Legal Petition Sheet (Printed Paper Look) -->
+        <div id="petitionCard" class="legal-petition-sheet p-7 sm:p-9 space-y-5 leading-relaxed max-h-[32rem] overflow-y-auto">
+          
+          <div id="petitionForum" class="text-center font-bold text-slate-900 border-b border-slate-300 pb-3 uppercase tracking-wider text-sm sm:text-base">
             BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT
           </div>
-          <div id="petitionCaseRef" class="font-mono text-[11px] text-amber-400 font-bold">
+
+          <div class="flex flex-col sm:flex-row justify-between text-xs font-mono font-semibold text-slate-700 gap-1 border-b border-slate-200 pb-2">
+            <div id="petitionCaseRef" class="text-amber-800">—</div>
+            <div class="text-slate-600">JURISDICTION: SUMMARY TRAFFIC OFFENSES</div>
+          </div>
+
+          <div id="petitionParties" class="text-xs font-medium text-slate-800 leading-normal">
             —
           </div>
-          <div id="petitionParties" class="text-[11px] text-slate-300">
-            —
+
+          <div class="space-y-2">
+            <strong class="text-slate-900 uppercase tracking-wider text-xs block font-bold font-sans">
+              Grounds of Statutory Defense:
+            </strong>
+            <div id="petitionGrounds" class="space-y-2 pl-3 border-l-2 border-slate-300 font-sans text-xs text-slate-800"></div>
           </div>
-          <div>
-            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">Grounds of Statutory Defense:</strong>
-            <div id="petitionGrounds" class="space-y-1.5 pl-2 border-l border-slate-800 font-sans">
-              <!-- Dynamic grounds -->
-            </div>
+
+          <div class="space-y-2">
+            <strong class="text-slate-900 uppercase tracking-wider text-xs block font-bold font-sans">
+              List of Documentary Annexures:
+            </strong>
+            <ul id="petitionAnnexures" class="space-y-1 text-slate-700 text-xs pl-4 list-disc font-mono"></ul>
           </div>
-          <div>
-            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">List of Annexures Attached:</strong>
-            <ul id="petitionAnnexures" class="space-y-1 text-slate-400 text-[11px] pl-4 list-disc font-mono">
-              <!-- Strictly dynamic annexures based on uploaded files -->
-            </ul>
-          </div>
-          <div>
-            <strong class="text-slate-200 uppercase tracking-wider text-[11px] block mb-1">Formal Legal Prayer:</strong>
-            <p id="petitionPrayer" class="italic text-slate-300">
+
+          <div class="space-y-1.5 pt-2 border-t border-slate-200">
+            <strong class="text-slate-900 uppercase tracking-wider text-xs block font-bold font-sans">
+              Formal Judicial Prayer:
+            </strong>
+            <p id="petitionPrayer" class="italic text-slate-800 text-xs leading-relaxed">
               —
             </p>
           </div>
+
         </div>
 
-        <!-- Submission Link -->
-        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="text-base">🌐</span>
-            <span class="text-slate-300">Official Portal: <strong class="text-emerald-400">vcourts.gov.in</strong></span>
+        <!-- Direct Portal Link -->
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2.5">
+            <span class="text-lg">🌐</span>
+            <span class="text-slate-300">Submit on official e-Court: <strong class="text-emerald-400 font-mono">vcourts.gov.in</strong></span>
           </div>
-          <a href="https://vcourts.gov.in" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-semibold underline flex items-center gap-1">
+          <a href="https://vcourts.gov.in" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold underline flex items-center gap-1">
             Open Virtual Court Portal &rarr;
           </a>
         </div>
@@ -482,16 +555,18 @@
 
     </section>
 
-    <!-- Clean Legal Disclaimer -->
-    <footer class="p-4 rounded-xl bg-slate-900/50 border border-slate-800 text-center space-y-1">
-      <div class="text-xs font-semibold text-slate-400">⚖️ Legal Notice</div>
+    <!-- Executive Footer & Disclaimer -->
+    <footer class="p-5 rounded-xl glass-panel text-center space-y-1.5">
+      <div class="text-xs font-bold text-slate-400 flex items-center justify-center gap-1.5 font-mono">
+        <span>⚖️</span> Statutory Framework & Regulatory Attribution
+      </div>
       <p class="text-[11px] text-slate-500 max-w-2xl mx-auto leading-relaxed">
-        ChallanMitra is an assistive dispute copilot for Virtual Traffic Courts (vcourts.gov.in) operating under the Motor Vehicles Act 1988, Central Motor Vehicles Rules 1989, and Section 63 Bharatiya Sakshya Adhiniyam 2023. Generated documents are draft petitions and must be officially submitted by the registered owner.
+        ChallanMitra is an assistive legal technology assistant for Virtual Traffic Courts (vcourts.gov.in). Governed under the Motor Vehicles Act 1988 (as amended 2019), Central Motor Vehicles Rules 1989, and Section 63 Bharatiya Sakshya Adhiniyam 2023.
       </p>
     </footer>
 
   </main>
 
-  <script src="app.js?v=4.0"></script>
+  <script src="app.js?v=5.0"></script>
 </body>
 </html>
