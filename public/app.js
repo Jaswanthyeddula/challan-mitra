@@ -102,23 +102,59 @@ function autoExtractEntitiesFromSpeech(text) {
   const entityViolation = document.getElementById('entityViolation');
   const entityDefense = document.getElementById('entityDefense');
 
-  if (lower.includes('ambulance') || lower.includes('patient') || lower.includes('hospital') || lower.includes('siren')) {
+  // Condition 1: Emergency Vehicle Yield (Requires emergency vehicle + yielding action)
+  const hasEmergencyVehicle = 
+    /\b(ambulance|ambulence|siren|beacon(\s+flasher)?|emergency\s+vehicle|fire\s+brigade)\b/i.test(lower) ||
+    /(एम्बुलेंस|एंबुलेंस|सायरन|ఆంబులెన్స్|అంబులెన్స్|సైరన్)/.test(text);
+
+  const hasYieldingAction = 
+    /\b(give\s+way|giving\s+way|gave\s+way|yield|yielded|yielding|let\s+(it\s+)?pass|passage|clear(ed)?\s+(the\s+)?(lane|way|corridor)|rasta\s+(diya|de|dene|chhod)|side\s+(diya|di|dene|di thi)|dari\s+(ichanu|ichamu|ivvadam))\b/i.test(lower) ||
+    /(रास्ता दिया|रास्ता दे|रास्ता देने|रास्ता छोड़ा|साइड दी|साइड दिया|దారి ఇచ్చాను|దారి ఇచ్చేందుకు)/.test(text);
+
+  // Condition 2: Amber Light Dilemma (Requires yellow signal + timing/stopping dilemma)
+  const hasYellowSignal = 
+    (/\b(amber|yellow|peeli|pasupu)\s+(light|signal|phase)\b/i.test(lower) ||
+     (/\b(amber|yellow|peeli|pasupu)\b/i.test(lower) && /\b(signal|traffic\s+light|batti|intersection|junction)\b/i.test(lower) && !/\b(yellow\s+(number\s+)?plate|yellow\s+board)\b/i.test(lower))) ||
+    /(पीली बत्ती|पीली लाइट|पीला सिग्नल|పసుపు లైట్|పసుపు సిగ్నల్)/.test(text);
+
+  const hasTimingOrDilemmaDefect = 
+    /\b(timer|timing|dilemma|clearance|sudden(ly)?|abrupt(ly)?|few\s+seconds?|1\s*sec(ond)?|2\s*sec(onds)?|< ?1\.5|short\s+duration|turant|achanak|hard\s+braking|rear(\s*end)?\s+collision|skid|unavoidable)\b/i.test(lower) ||
+    /(टाइमर|अचानक लाल|तुरंत लाल|कम समय|పీలీ లైట్|టైమర్|అకస్మాత్తుగా రెడ్|సడన్ బ్రేక్)/.test(text);
+
+  // Condition 3: Camera Plate / Vehicle OCR Mismatch
+  const hasCameraSource = 
+    /\b(camera|anpr|photo|snapshot|image|speed\s+cam|cctv)\b/i.test(lower) ||
+    /(कैमरा|फोटो|तस्वीर|కెమెరా|ఫోటో)/.test(text);
+
+  const hasPlateMisread = 
+    /\b(wrong\s+plate|plate\s+(glitch|error|mismatch|misread)|misread(\s+plate)?|wrong\s+number|galat\s+number|number\s+(galat|mismatch)|plate\s+read)\b/i.test(lower) ||
+    /(गलत नंबर|गलत प्लेट|తప్పు నంబర్|నంబర్ తప్పు)/.test(text);
+
+  const hasClassDiscrepancy = 
+    (/\b(car|sedan|four-wheeler|4-wheeler|lmv)\b/i.test(lower) && /\b(scooter|bike|motorcycle|two-wheeler|2-wheeler|do-pahiya)\b/i.test(lower)) ||
+    /\b(vehicle\s+mismatch|wrong\s+vehicle|different\s+vehicle|not\s+my\s+vehicle|meri\s+gaadi\s+nahi|mera\s+vahan\s+nahi|naa\s+vaahanam\s+kaadu)\b/i.test(lower) ||
+    /(फोटो में कार|मेरा स्कूटर|ఫోటోలో కారు|నాది స్కూటర్|నా వాహనం కాదు)/.test(text);
+
+  if (hasEmergencyVehicle && hasYieldingAction) {
     currentCaseType = 'ambulance_yield';
     if (entityViolation) entityViolation.textContent = 'Red Light Crossing (Sec 119 MV Act)';
     if (entityDefense) entityDefense.textContent = 'Emergency Yield (Sec 194E MV Act)';
     renderCaseEvidenceStudio('ambulance_yield');
 
-  } else if (lower.includes('camera') || lower.includes('plate') || lower.includes('mismatch') || lower.includes('scooter') || lower.includes('car') || lower.includes('glitch')) {
+  } else if (hasCameraSource && (hasPlateMisread || hasClassDiscrepancy)) {
     currentCaseType = 'plate_ocr_glitch';
     if (entityViolation) entityViolation.textContent = 'Automated Camera Infraction (Sec 119/183)';
     if (entityDefense) entityDefense.textContent = 'Camera ANPR Misread (Rule 50 CMVR)';
     renderCaseEvidenceStudio('plate_ocr_glitch');
 
-  } else if (lower.includes('yellow') || lower.includes('amber') || lower.includes('peeli') || lower.includes('timer') || lower.includes('signal') || lower.includes('second')) {
+  } else if (hasYellowSignal && hasTimingOrDilemmaDefect) {
     currentCaseType = 'signal_timer_defect';
     if (entityViolation) entityViolation.textContent = 'Stop Line Crossing (Sec 119 MV Act)';
     if (entityDefense) entityDefense.textContent = 'Amber Dilemma Trap (IRC:93 & Reg 12)';
     renderCaseEvidenceStudio('signal_timer_defect');
+  } else {
+    if (entityViolation) entityViolation.textContent = 'Alleged Infraction (Sec 119 MV Act)';
+    if (entityDefense) entityDefense.textContent = 'Statutory Defense / Natural Justice';
   }
 
   syncMetadataToPetition();
