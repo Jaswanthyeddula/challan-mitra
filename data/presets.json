@@ -15,15 +15,18 @@
       "date_time": "Sample Incident Date"
     },
     "legal_analysis": {
-      "dispute_validity": "POSSIBLE_STATUTORY_DEFENSE_GROUNDS",
+      "dispute_validity": "POSSIBLE_DEFENCE_IDENTIFIED",
       "statutory_defense_sections": [
         "Section 194E, Motor Vehicles Act 1988 (as inserted by the Motor Vehicles (Amendment) Act, 2019) - Mandatory statutory duty of driver to allow free passage to emergency vehicles",
         "Regulation 27, Motor Vehicles (Driving) Regulations 2017 - Duty of driver on approach of emergency vehicle to draw to side and stop to let it pass",
         "Doctrine of Necessity (Section 81 Indian Penal Code, 1860 / Section 19 Bharatiya Nyaya Sanhita, 2023 - Act done to avert imminent harm to life)"
       ],
       "defense_summary": "The applicant crossed the stop line under statutory compulsion pursuant to Section 194E of the Motor Vehicles Act to facilitate unobstructed transit of an active emergency ambulance carrying patients.",
+      "spoken_english": "Your challan was issued while yielding passage to an emergency ambulance. Under Section 194E and Regulation 27, giving way is a mandatory statutory duty. A draft petition has been prepared for Virtual Court review.",
       "spoken_hindi": "Aapka challan ambulance ko rasta dene ke dauran kata hai. Motor Vahan Adhiniyam ki Dhara 194E aur Regulation 27 ke tehat emergency vahan ko rasta dena kanooni roop se anivarya hai. Humne Virtual Court ke liye draft petition taiyar kar di hai.",
       "spoken_telugu": "మీ కేసుకు సంబంధించి ఎమర్జెన్సీ అంబులెన్స్‌కు దారి ఇచ్చినందువల్ల చలాన్ జారీ చేయబడింది. మోటారు వాహనాల చట్టం సెక్షన్ 194E మరియు రెగ్యులేషన్ 27 ప్రకారం అత్యవసర వాహనానికి దారి ఇవ్వడం చట్టబద్ధంగా తప్పనిసరి. వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
+      "spoken_kannada": "ತುರ್ತು ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ದಾರಿ ಬಿಡುವ ಸಂದರ್ಭದಲ್ಲಿ ಈ ಚಲನ್ ಜಾರಿಯಾಗಿದೆ. ಮೋಟಾರು ವಾಹನ ಕಾಯ್ದೆಯ ಸೆಕ್ಷನ್ 194E ಮತ್ತು ನಿಯಮಾವಳಿ 27 ರ ಅಡಿಯಲ್ಲಿ ತುರ್ತು ವಾಹನಕ್ಕೆ ದಾರಿ ನೀಡುವುದು ಕಡ್ಡಾಯ ಕರ್ತವ್ಯವಾಗಿದೆ. ವರ್ಚುವಲ್ ಕೋರ್ಟ್‌ಗಾಗಿ ಡ್ರಾಫ್ಟ್ ಅರ್ಜಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.",
+      "spoken_tamil": "அவசர ஆம்புலன்ஸுக்கு வழிவிட்ட போது இந்த சலான் வழங்கப்பட்டுள்ளது. மோட்டார் வாகனச் சட்டம் பிரிவு 194E மற்றும் விதி 27 இன் படி அவசர ஊர்திக்கு வழிவிடுவது கட்டாய சட்டக் கடமையாகும். மெய்நிகர் நீதிமன்றத்திற்கான வரைவு மனு தயார் செய்யப்பட்டுள்ளது.",
       "recommended_action": "Download the draft dispute petition and submit with proof on the official portal (vcourts.gov.in)."
     },
     "evidence_verification": {
@@ -32,7 +35,7 @@
       "analysis": "Visual capture corroborates active emergency beacon/siren in corridor immediately adjacent to applicant vehicle. Failure to yield would have violated Section 194E (punishable with ₹10,000 fine)."
     },
     "court_petition": {
-      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "forum": "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT",
       "draft_type": "Virtual Traffic Court Petition: Section 194E Emergency Vehicle Priority Exemption",
       "subtitle": "Statutory defense under Section 194E MV Act & Regulation 27 for crossing stop line to yield to emergency vehicle",
       "petition_title": "SPECIAL DISPUTE PETITION UNDER SECTION 194E MV ACT READ WITH REGULATION 27 (EMERGENCY CORRIDOR YIELD)",
@@ -49,66 +52,70 @@
         "6. That applicant requests verification of intersection camera footage to substantiate the presence of the emergency ambulance."
       ],
       "annexures": [
-        "Annexure A: Certified electronic capture from traffic intersection camera",
+        "Annexure A: Electronic capture from traffic intersection camera",
         "Annexure B: Photographic evidence depicting active medical emergency ambulance in lane",
-        "Annexure C: Self-declaration affidavit under Section 194E Motor Vehicles Act"
+        "Annexure C: Self-declaration statement under Section 194E Motor Vehicles Act"
       ],
-      "prayer": "WHEREFORE, it is most respectfully prayed that this Hon'ble Virtual Court may be pleased to examine the emergency circumstances and dismiss Notice No. [NOTICE_NUMBER] in the interest of justice."
+      "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may be pleased to accept the statutory defense under Section 194E MV Act and dismiss Notice No. [NOTICE_NUMBER]."
     }
   },
   "plate_ocr_glitch": {
     "id": "plate_ocr_glitch",
-    "title": "Camera Plate OCR Glitch (Sample Preset)",
+    "title": "Camera ANPR Glitch (Sample Preset)",
     "icon": "camera",
-    "tag": "Clerical Misidentification",
-    "user_transcript": "Sir, mera scooter garage mein khada tha aur mujhe Outer Ring Road par overspeeding ka camera challan aa gaya. Photo mein car dikh rahi hai jabki mera do-pahiya vahan hai.",
+    "tag": "Rule 50 CMVR Defense",
+    "user_transcript": "Sir, camera photo mein car dikh rahi hai jabki mera do-pahiya scooter hai. Number plate padhne mein optical camera glitch hua hai. Main yeh fine kyun bharu?",
     "challan_details": {
       "notice_number": "DL55210984120",
-      "vehicle_number": "DL 8S CJ 5678",
-      "location": "Sample Corridor, New Delhi",
-      "alleged_offense": "Dangerous Driving / Excessive Speeding",
-      "offense_section": "Section 183(1), Motor Vehicles Act 1988",
-      "penalty_amount": 2000,
+      "vehicle_number": "AP 29 BD 1284",
+      "location": "Sample Highway Toll Plaza / Intersection",
+      "alleged_offense": "Automated Camera Infraction (Mismatch)",
+      "offense_section": "Section 119, Motor Vehicles Act 1988",
+      "penalty_amount": 1000,
       "date_time": "Sample Incident Date"
     },
     "legal_analysis": {
       "dispute_validity": "POSSIBLE_CLERICAL_ERROR",
       "statutory_defense_sections": [
-        "Rule 50, Central Motor Vehicles Rules (CMVR) 1989 (Standard registration display markings)",
-        "Section 183 MV Act read with evidentiary requirements under Section 65B of Indian Evidence Act, 1872 / Section 63 BSA, 2023"
+        "Rule 50, Central Motor Vehicles Rules (CMVR) 1989 - Standard specifications for High Security Registration Plates",
+        "Section 63, Bharatiya Sakshya Adhiniyam, 2023 / Section 65B, Indian Evidence Act, 1872 - Admissibility of electronic records and camera captures",
+        "Section 2(21) vs Section 2(27), Motor Vehicles Act 1988 - Statutory classification of light motor vehicle vs two-wheeler"
       ],
-      "defense_summary": "The automatic number plate recognition (ANPR) camera suffered an optical character recognition mismatch. The photographic capture clearly depicts a four-wheeler sedan, whereas the notice was erroneously generated against the applicant's registered two-wheeler scooter.",
-      "spoken_hindi": "Camera ne number plate padhne mein galti ki hai. Photo mein car dikh rahi hai jabki aapka vahan do-pahiya scooter hai. Humne clerical error ke aadhar par Virtual Court ke liye draft petition taiyar kar di hai.",
-      "spoken_telugu": "కెమెరా ఆటోమేటిక్ నంబర్ ప్లేట్ చదవడంలో లోపం జరిగింది. ఫోటోలో కారు కనిపిస్తుంది కానీ మీ వాహనం ద్విచక్ర వాహనం. ఈ క్లరికల్ ఎర్రర్ ఆధారంగా చలాన్ రద్దు చేయడానికి వర్చువల్ కోర్టు డ్రాఫ్ట్ పిటిషన్ సిద్ధంగా ఉంది.",
-      "recommended_action": "Attach vehicle Registration Certificate (RC) showing Two-Wheeler classification and contest on vcourts.gov.in."
+      "defense_summary": "Optical character recognition (OCR) mismatch: The camera captured a four-wheeler automobile with plate AP 29 BD 1234, but mistakenly billed the applicant's two-wheeler motorcycle bearing plate AP 29 BD 1284 (character confusion between 3 and 8).",
+      "spoken_english": "The automated camera misread the plate. The snapshot shows a four-wheeler sedan, whereas your vehicle is a registered two-wheeler. A draft petition has been prepared for Virtual Court review.",
+      "spoken_hindi": "Camera ne number plate galat padha hai. Photo mein car dikh rahi hai jabki aapka vahan do-pahiya scooter hai. Rule 50 CMVR aur clerical error ke aadhar par draft petition taiyar hai.",
+      "spoken_telugu": "కెమెరా నంబర్ ప్లేట్ చదవడంలో లోపం జరిగింది. ఫోటోలో కారు కనిపిస్తుంది కానీ మీది స్కూటర్. రూల్ 50 CMVR క్లరికల్ ఎర్రర్ ఆధారంగా చలాన్ రద్దు చేయడానికి డ్రాఫ్ట్ పిటిషన్ సిద్ధంగా ఉంది.",
+      "spoken_kannada": "ಕ್ಯಾಮೆರಾ ನಂಬರ್ ಪ್ಲೇಟ್ ಓದುವಲ್ಲಿ ದೋಷವಾಗಿದೆ. ಫೋಟೋದಲ್ಲಿ ಕಾರು ಕಾಣಿಸುತ್ತಿದೆ ಆದರೆ ನಿಮ್ಮ ವಾಹನ ದ್ವಿಚಕ್ರ ವಾಹನವಾಗಿದೆ. ಈ ತಾಂತ್ರಿಕ ದೋಷದ ಆಧಾರದಲ್ಲಿ ವರ್ಚುವಲ್ ಕೋರ್ಟ್‌ಗೆ ಡ್ರಾಫ್ಟ್ ಅರ್ಜಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.",
+      "spoken_tamil": "கேமரா எண் பலகையை தவறாகப் படித்துள்ளதாகத் தெரிகிறது. புகைப்படத்தில் கார் உள்ளது ஆனால் உங்கள் வாகனம் இருசக்கர வாகனமாகும். இந்த பிழையின் அடிப்படையில் மெய்நிகர் நீதிமன்ற வரைவு மனு தயார் செய்யப்பட்டுள்ளது.",
+      "recommended_action": "Submit draft petition requesting verification of original camera snapshot against Vahan database records."
     },
     "evidence_verification": {
       "evidence_type": "VEHICLE_CLASS_MISMATCH",
-      "verification_status": "DEMONSTRABLE_CLERICAL_MISMATCH",
-      "analysis": "Visual evidence mismatch detected: Challan capture depicts LMV 4-Wheeler Passenger Sedan, whereas official Vahan database registration classifies applicant vehicle as 2-Wheeler (M-Cycle/Scooter). Clear Rule 50 CMVR OCR error."
+      "verification_status": "CLERICAL_MISMATCH_DETECTED",
+      "analysis": "Visual discrepancy confirmed: Camera snapshot shows 4-Wheeler Car (Sedan) while Vahan database verifies 2-Wheeler Motorcycle (MCWG)."
     },
     "court_petition": {
-      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "forum": "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT",
       "draft_type": "Virtual Traffic Court Petition: Rule 50 CMVR Camera Optical Transcription Error",
       "subtitle": "Clerical misidentification dispute under Rule 50 CMVR & Section 63 BSA for mismatched vehicle classification",
       "petition_title": "APPLICATION FOR SUMMARY DISMISSAL DUE TO MECHANICAL OCR MISIDENTIFICATION (RULE 50 CMVR)",
       "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (DISPUTE AS TO IDENTITY & VEHICLE CLASSIFICATION UNDER RULE 50 CMVR READ WITH SECTION 63 BSA)",
       "case_reference_template": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (DISPUTE AS TO IDENTITY & VEHICLE CLASSIFICATION UNDER RULE 50 CMVR READ WITH SECTION 63 BSA)",
-      "applicant": "Registered Owner (Sample Applicant)",
-      "vehicle_details": "Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
+      "applicant": "Registered Owner / Driver (Sample Applicant)",
+      "vehicle_details": "Motor Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
       "grounds": [
-        "1. That the impugned notice alleges violation of Section 183(1) of the Motor Vehicles Act 1988 against vehicle No. [VEHICLE_NUMBER].",
-        "2. That the applicant is the lawful registered owner of a Two-Wheeler (Motorcycle/Scooter), as substantiated by the official Vahan Registration Certificate annexed hereto.",
-        "3. That a visual inspection of the camera snapshot embedded in the challan reveals that the captured vehicle is a four-wheeler passenger automobile (Car), not a two-wheeler.",
-        "4. That the ANPR camera system committed an optical transcription error (misreading character registration mark under Rule 50 CMVR).",
-        "5. That holding the applicant liable for an infraction committed by an entirely distinct vehicle classification is an abuse of automated electronic enforcement."
+        "1. That impugned notice was generated mechanically via automated camera against vehicle [VEHICLE_NUMBER].",
+        "2. That the photograph embedded in the notice clearly depicts a four-wheeler automobile passenger car.",
+        "3. That the applicant is the lawful registered owner of a Two-Wheeler motorcycle under Section 2(27) MV Act.",
+        "4. That the automated OCR system misread digit '3' as '8' on the registration plate under Rule 50 CMVR.",
+        "5. That penalizing the applicant for an infraction committed by an entirely distinct vehicle classification is erroneous."
       ],
       "annexures": [
         "Annexure A: Photographic capture from e-challan notice showing four-wheeler passenger car",
         "Annexure B: Copy of Certificate of Registration (Vahan RC) verifying Two-Wheeler motorcycle registration",
         "Annexure C: Comparison matrix demonstrating OCR misread character under Rule 50 CMVR"
       ],
-      "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may summarily quash and cancel Challan Notice No. [NOTICE_NUMBER] on the ground of demonstrable clerical misidentification."
+      "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may summarily cancel Challan Notice No. [NOTICE_NUMBER] on the ground of demonstrable clerical misidentification."
     }
   },
   "signal_timer_defect": {
@@ -127,14 +134,17 @@
       "date_time": "Sample Incident Date"
     },
     "legal_analysis": {
-      "dispute_validity": "POSSIBLE_TECHNICAL_SIGNAL_DEFECT",
+      "dispute_validity": "POSSIBLE_DEFENCE_IDENTIFIED",
       "statutory_defense_sections": [
         "Indian Roads Congress Guidelines (IRC:93-1985: Guidelines on Design & Installation of Road Traffic Signals - Amber clearance intervals)",
         "Regulation 12(3)(b), Motor Vehicles (Driving) Regulations 2017 - Statutory exemption from stopping on amber when vehicle is so close to stop line that stopping abruptly causes collision hazard"
       ],
       "defense_summary": "The signal controller exhibited an abrupt amber-to-red transition in violation of IRC:93-1985 standards, creating an unavoidable dilemma zone where stopping would have provoked a severe rear-end collision with following traffic.",
+      "spoken_english": "The yellow light clearance interval was shorter than standard IRC guidelines, creating an unavoidable stopping dilemma. A draft dispute petition has been prepared for Virtual Court review.",
       "spoken_hindi": "Traffic signal ki peeli light ka samay niyamit IRC standard se kam tha. Achanak break lagane par peeche se aane wale vahan se takkar ka khatra tha. Is technical vajah par draft petition taiyar hai.",
       "spoken_telugu": "ట్రాఫిక్ సిగ్నల్ పసుపు లైట్ సమయం IRC నిబంధనల ప్రకారం కాకుండా చాలా తక్కువగా ఉంది. అకస్మాత్తుగా బ్రేక్ వేస్తే ప్రమాదం జరిగే అవకాశం ఉంది. ఈ సాంకేతిక కారణంతో వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.",
+      "spoken_kannada": "ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್‌ನ ಹಳದಿ ದೀಪದ ಅವಧಿ ನಿಗದಿತ ಮಾನದಂಡಕ್ಕಿಂತ ಕಡಿಮೆಯಿದ್ದು ತಕ್ಷಣ ನಿಲ್ಲಿಸಲು ಅಸಾಧ್ಯವಾಗಿತ್ತು. ಈ ತಾಂತ್ರಿಕ ಕಾರಣದ ಮೇಲೆ ವರ್ಚುವಲ್ ಕೋರ್ಟ್‌ಗಾಗಿ ಡ್ರಾಫ್ಟ್ ಅರ್ಜಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.",
+      "spoken_tamil": "சிக்னலின் மஞ்சள் விளக்கு நேரம் நிர்ணயிக்கப்பட்ட நேரத்தை விட குறைவாக இருந்தது, இதனால் உடனடியாக நிறுத்த முடியவில்லை. இந்த தொழில்நுட்பக் காரணத்தின் அடிப்படையில் வரைவு மனு தயார் செய்யப்பட்டுள்ளது.",
       "recommended_action": "Submit draft petition requesting inspection of signal controller phase logs for the intersection."
     },
     "evidence_verification": {
@@ -143,7 +153,7 @@
       "analysis": "Signal phase transition calculation: Amber clearance interval measured <1.5s against IRC:93-1985 mandatory minimum clearance, creating an unavoidable kinematic dilemma zone."
     },
     "court_petition": {
-      "forum": "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI",
+      "forum": "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT",
       "draft_type": "Virtual Traffic Court Petition: Regulation 12(3)(b) & IRC:93 Amber Light Dilemma Defense",
       "subtitle": "Kinematic dilemma zone defense under Regulation 12(3)(b) & IRC:93-1985 for abrupt amber transition",
       "petition_title": "STATUTORY OBJECTION PETITION UNDER REGULATION 12(3)(b) & IRC:93-1985 (SIGNAL TIMING DEFECT)",
@@ -164,6 +174,65 @@
         "Annexure C: Application requesting production of municipal signal controller cycle logs"
       ],
       "prayer": "WHEREFORE, it is prayed that this Hon'ble Court be pleased to direct verification of the municipal traffic signal timing logs and dismiss Notice No. [NOTICE_NUMBER]."
+    }
+  },
+  "obscured_road_sign": {
+    "id": "obscured_road_sign",
+    "title": "Obscured Road Sign (Sample Preset)",
+    "icon": "sign",
+    "tag": "Section 116 & IRC:67",
+    "user_transcript": "Sir, jis jagah ka challan bheja hai, wahan sign board ped ki daaliyon ke peeche poori tarah chupa hua tha. Sadak se sign board bilkul dikhai nahi de raha tha. Mere paas spot ki photo hai.",
+    "challan_details": {
+      "notice_number": "DL44910293810",
+      "vehicle_number": "DL 1C AB 1234",
+      "location": "Sample Municipal Corridor, New Delhi",
+      "alleged_offense": "Violation of Mandatory Traffic Sign (Section 119)",
+      "offense_section": "Section 116 / 119, Motor Vehicles Act 1988",
+      "penalty_amount": 1000,
+      "date_time": "Sample Incident Date"
+    },
+    "legal_analysis": {
+      "dispute_validity": "POSSIBLE_DEFENCE_IDENTIFIED",
+      "statutory_defense_sections": [
+        "Section 116, Motor Vehicles Act 1988 - Statutory duty to erect and maintain traffic signs according to specifications",
+        "Section 119, Motor Vehicles Act 1988 - Duty to obey traffic signs predicated upon lawful and visible placement",
+        "IRC:67-2012 Code of Practice for Road Signs - Clause 14: Sight distance, clearance, and unobstructed visibility standards"
+      ],
+      "defense_summary": "The regulatory sign was completely obscured by overgrown tree foliage and lack of municipal maintenance, depriving the driver of visible statutory notice required to enforce Section 119 MV Act.",
+      "spoken_english": "The traffic sign board was obscured by foliage or physical barriers and was not clearly visible. Under Section 116 and IRC:67, signage must be unobstructed. A draft petition has been prepared.",
+      "spoken_hindi": "Aapka kehna hai ki traffic sign board pedon ya kisi rukavat ke peeche chhupa hua tha aur dikhai nahi de raha tha. Dhara 116 aur IRC:67 ke tehat sign board ka saaf dikhna anivarya hai. Iske aadhar par draft petition taiyar hai.",
+      "spoken_telugu": "ట్రాఫిక్ సైన్ బోర్డు చెట్లు లేదా ఇతర అడ్డంకుల వల్ల కనిపించకుండా దాగి ఉందని పేర్కొంటున్నారు. సెక్షన్ 116 మరియు IRC:67 నిబంధనల ప్రకారం సైన్ బోర్డు స్పష్టంగా కనిపించడం తప్పనిసరి. ఈ కారణంతో డ్రాఫ్ಟ್ పిటిషన్ సిద్ధం చేయబడింది.",
+      "spoken_kannada": "ಟ್ರಾಫಿಕ್ ಸೈನ್ ಬೋರ್ಡ್ ಮರಗಳು ಅಥವಾ ಅಡೆತಡೆಗಳಿಂದ ಮರೆಯಾಗಿದ್ದು ಸರಿಯಾಗಿ ಕಾಣಿಸುತ್ತಿರಲಿಲ್ಲ. ಸೆಕ್ಷನ್ 116 ಮತ್ತು IRC:67 ನಿಯಮಗಳ ಪ್ರಕಾರ ಸೈನ್ ಬೋರ್ಡ್ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣಿಸುವುದು ಕಡ್ಡಾಯವಾಗಿದೆ. ಇದರ ಆಧಾರದಲ್ಲಿ ಡ್ರಾಫ್ಟ್ ಅರ್ಜಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.",
+      "spoken_tamil": "போக்குவரத்து அறிவிப்பு பலகை மரங்கள் அல்லது தடைகளால் மறைக்கப்பட்டு தெரியவில்லை. பிரிவு 116 மற்றும் IRC:67 விதிகளின்படி அறிவிப்பு பலகை தெளிவாகத் தெரிவது கட்டாயமாகும். இதன் அடிப்படையில் வரைவு மனு தயார் செய்யப்பட்டுள்ளது.",
+      "recommended_action": "Submit draft petition with photographs showing obscured signage and request cancellation under Section 116 MV Act."
+    },
+    "evidence_verification": {
+      "evidence_type": "SIGN_VISIBILITY_DEFECT",
+      "verification_status": "VISIBILITY_OBSTRUCTION_CORROBORATED",
+      "analysis": "Photographic evidence corroborates that the mandatory regulatory signage was obstructed by tree foliage, violating IRC:67-2012 line-of-sight standards."
+    },
+    "court_petition": {
+      "forum": "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT",
+      "draft_type": "Virtual Traffic Court Petition: Section 116 MV Act Obscured Road Sign Defense",
+      "subtitle": "Statutory defense under Section 116 MV Act & IRC:67-2012 for obscured or non-visible traffic signage",
+      "petition_title": "OBJECTION PETITION UNDER SECTION 116 MV ACT READ WITH IRC:67-2012 (OBSCURED SIGNAGE)",
+      "case_reference": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (OBSCURED SIGNAGE DEFENSE UNDER SECTION 116 MV ACT)",
+      "case_reference_template": "IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (OBSCURED SIGNAGE DEFENSE UNDER SECTION 116 MV ACT)",
+      "applicant": "Registered Owner / Driver (Sample Applicant)",
+      "vehicle_details": "Motor Vehicle bearing Reg. No. [VEHICLE_NUMBER]",
+      "grounds": [
+        "1. That the notice alleges non-compliance with a traffic sign under Section 119 MV Act against vehicle [VEHICLE_NUMBER].",
+        "2. That under Section 116 of the Motor Vehicles Act 1988, traffic signs must be erected and maintained in conformity with specifications prescribed by the Government.",
+        "3. That Indian Roads Congress standard IRC:67-2012 mandates clear, unobstructed visibility and minimum sight distance for all regulatory sign boards.",
+        "4. That the relevant signage was obscured by overgrown tree branches or physical obstructions, making timely compliance impossible.",
+        "5. That penal liability under Section 119 cannot be sustained in the absence of fair, visible, and lawful notice of the regulation."
+      ],
+      "annexures": [
+        "Annexure A: Photographic capture from driver perspective depicting obscured signage",
+        "Annexure B: Geo-tagged location coordinates establishing lack of advance warning sign",
+        "Annexure C: Requisition for municipal road inspection report under Section 116 MV Act"
+      ],
+      "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may examine the road signage visibility under Section 116 MV Act & IRC:67-2012 and cancel Notice No. [NOTICE_NUMBER]."
     }
   }
 }

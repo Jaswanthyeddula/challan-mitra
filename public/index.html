@@ -90,7 +90,7 @@
         <span class="text-xs text-slate-400 font-medium">Sample cases for demonstration</span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3" id="presetsContainer">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="presetsContainer">
         
         <!-- Preset 1: Ambulance Yield -->
         <button onclick="loadPreset('ambulance_yield')" class="preset-card text-left p-4 rounded-xl glass-panel group transition-all">
@@ -140,6 +140,22 @@
           </p>
         </button>
 
+        <!-- Preset 4: Obscured / Missing Road Sign -->
+        <button onclick="loadPreset('obscured_road_sign')" class="preset-card text-left p-4 rounded-xl glass-panel group transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+              <span>🛑</span> Case 4: Obscured Sign
+            </span>
+            <span class="text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20">
+              Sec 116 / IRC:67
+            </span>
+          </div>
+          <div class="font-bold text-sm text-slate-200 group-hover:text-white transition">Obscured Road Sign</div>
+          <p class="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+            Mandatory traffic signage hidden behind overgrown foliage or barriers without lawful notice.
+          </p>
+        </button>
+
       </div>
     </section>
 
@@ -161,21 +177,22 @@
             Describe Your Traffic Challan Grievance
           </h2>
           <p class="text-xs text-slate-400 mt-0.5">
-            Describe what happened in Hindi, Hinglish, or Telugu. Review the transcript and draft before relying on it.
+            Describe what happened in English, Hindi, Telugu, Kannada, or Tamil. Review the transcript and draft before relying on it.
           </p>
         </div>
 
-        <!-- Vernacular Language Segmented Control -->
-        <div class="inline-flex items-center p-1 rounded-xl bg-slate-900 border border-white/[0.08] shadow-inner self-start sm:self-auto">
-          <button id="langEnBtn" onclick="setSpeechLang('en-IN')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all shadow-sm">
-            🇮🇳 Hinglish / English
-          </button>
-          <button id="langHiBtn" onclick="setSpeechLang('hi-IN')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">
-            🇮🇳 हिन्दी (Hindi)
-          </button>
-          <button id="langTeBtn" onclick="setSpeechLang('te-IN')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white transition-all">
-            🇮🇳 తెలుగు (Telugu)
-          </button>
+        <!-- Vernacular Language Dropdown -->
+        <div class="flex items-center gap-2 self-start sm:self-auto p-1.5 rounded-xl bg-slate-900 border border-white/[0.08] shadow-inner">
+          <label for="languageSelect" class="text-xs font-mono text-slate-400 font-semibold flex items-center gap-1 pl-1.5">
+            <span>🌐</span> Language:
+          </label>
+          <select id="languageSelect" onchange="handleLanguageChange(this.value)" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-950 text-amber-300 border border-white/[0.1] focus:border-amber-400 focus:outline-none cursor-pointer">
+            <option value="en-IN" selected>English (India) / Hinglish</option>
+            <option value="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+            <option value="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+            <option value="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+            <option value="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+          </select>
         </div>
       </div>
 
@@ -253,13 +270,13 @@
           <!-- Alleged Offense -->
           <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
             <span class="text-[10px] text-slate-400 block font-medium">Alleged Offense:</span>
-            <span id="entityViolation" class="font-bold text-rose-300 block truncate mt-1">Red Light Crossing (Sec 119)</span>
+            <span id="entityViolation" class="font-bold text-slate-400 block truncate mt-1">—</span>
           </div>
 
           <!-- Statutory Defense Ground -->
           <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
             <span class="text-[10px] text-slate-400 block font-medium">Statutory Defense:</span>
-            <span id="entityDefense" class="font-bold text-emerald-300 block truncate mt-1">Emergency Yield (Sec 194E)</span>
+            <span id="entityDefense" class="font-bold text-slate-400 block truncate mt-1">—</span>
           </div>
 
         </div>
@@ -277,15 +294,15 @@
             <span class="text-xs font-bold uppercase tracking-wider text-blue-400 font-mono">
               Card 2 • Evidence Verification
             </span>
-            <span id="evidenceCaseBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-300 border border-blue-500/20 font-bold">
-              Case 1: Emergency Corridor
+            <span id="evidenceCaseBadge" class="text-[10px] font-mono px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold">
+              Evidence Studio
             </span>
           </div>
           <h2 id="evidenceTitle" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-1 flex items-center gap-2">
-            <span>📁</span> Emergency Priority Corridor Verification
+            <span>📁</span> Supporting Evidence & Specifications
           </h2>
           <p id="evidenceSubtitle" class="text-xs text-slate-400 mt-0.5">
-            Corroborate presence of active emergency ambulance, siren, or beacon flasher in transit corridor.
+            Select a benchmark case above, speak your grievance, or upload supporting files to inspect specifications.
           </p>
         </div>
 
@@ -392,8 +409,8 @@
           <span id="caseAnalysisTitle" class="font-bold text-amber-300 flex items-center gap-1.5">
             <span>⚖️</span> Forensic Evidence Finding
           </span>
-          <span id="caseAnalysisStatusBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
-            EVIDENCE VERIFIED
+          <span id="caseAnalysisStatusBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">
+            NO EVIDENCE ATTACHED
           </span>
         </div>
         <div id="caseAnalysisTags" class="flex flex-wrap gap-2"></div>
@@ -441,8 +458,8 @@
           <div class="p-4 rounded-xl bg-slate-900/90 border border-rose-900/40 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-mono uppercase text-rose-400 font-bold block">1. Demanded Penalty</span>
-              <div id="resPenalty" class="font-mono font-black text-2xl text-rose-400 mt-1">₹1,000</div>
-              <span id="resAllegedOffense" class="text-xs text-slate-400 block mt-0.5">Violation under Motor Vehicles Act</span>
+              <div id="resPenalty" class="font-mono font-black text-2xl text-slate-400 mt-1">—</div>
+              <span id="resAllegedOffense" class="text-xs text-slate-400 block mt-0.5">Awaiting grievance triage</span>
             </div>
             <div class="text-2xl opacity-60">⚠️</div>
           </div>
@@ -451,8 +468,8 @@
           <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-900/50 flex items-center justify-between">
             <div>
               <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block">2. Statutory Relief Potential</span>
-              <div id="resValidityBadge" class="font-mono font-black text-xl text-emerald-300 mt-1">DRAFT ONLY</div>
-              <span id="resDefenseSummary" class="text-xs text-slate-300 block line-clamp-1 mt-0.5">Statutory exemption identified</span>
+              <div id="resValidityBadge" class="font-mono font-black text-xl text-slate-400 mt-1">—</div>
+              <span id="resDefenseSummary" class="text-xs text-slate-300 block line-clamp-1 mt-0.5">Select a case preset or describe grievance</span>
             </div>
             <div class="text-2xl opacity-60">⚖️</div>
           </div>
@@ -465,7 +482,7 @@
           <ul id="resStatutoryList" class="space-y-1.5 text-xs text-emerald-300 font-mono"></ul>
         </div>
 
-        <!-- Vernacular Speech Player (Hindi & Telugu TTS Audio) -->
+        <!-- Vernacular Speech Player (English, Hindi, Telugu, Kannada, Tamil) -->
         <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] flex items-center justify-between gap-4">
           <div class="flex items-center gap-3.5">
             <button id="ttsPlayButton" onclick="toggleTtsPlayback()" class="w-11 h-11 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center font-bold shadow-lg shadow-amber-500/20 transition-all cursor-pointer">
@@ -475,8 +492,14 @@
             </button>
             <div>
               <div class="text-xs font-bold text-amber-300 flex items-center gap-2">
-                <span>🔊</span> <span id="ttsLangTitle">Spoken Vernacular Audio Explanation</span>
-                <span class="text-[10px] text-slate-400 font-normal">| <button onclick="switchTtsLang('hi-IN')" class="underline hover:text-white">हिन्दी (Hindi)</button> • <button onclick="switchTtsLang('te-IN')" class="underline hover:text-white">తెలుగు (Telugu)</button></span>
+                <span>🔊</span> <span id="ttsLangTitle">Spoken Audio Explanation</span>
+                <span class="text-[10px] text-slate-400 font-normal">| 
+                  <button onclick="switchTtsLang('en-IN')" class="underline hover:text-white">EN</button> • 
+                  <button onclick="switchTtsLang('hi-IN')" class="underline hover:text-white">हिन्दी</button> • 
+                  <button onclick="switchTtsLang('te-IN')" class="underline hover:text-white">తెలుగు</button> • 
+                  <button onclick="switchTtsLang('kn-IN')" class="underline hover:text-white">ಕನ್ನಡ</button> • 
+                  <button onclick="switchTtsLang('ta-IN')" class="underline hover:text-white">தமிழ்</button>
+                </span>
               </div>
               <p id="resSpokenHindi" class="text-xs text-slate-300 line-clamp-2 mt-1">
                 —
@@ -494,9 +517,9 @@
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
           <div>
             <h3 class="font-extrabold text-base text-white flex items-center gap-2">
-              <span>📄</span> <span id="petitionDraftType">Virtual Traffic Court Certified Petition Draft</span>
+              <span>📄</span> <span id="petitionDraftType">Draft Petition</span>
             </h3>
-            <p id="petitionHeaderSubtitle" class="text-xs text-slate-400 mt-0.5">Compliant with vcourts.gov.in electronic filing guidelines</p>
+            <p id="petitionHeaderSubtitle" class="text-xs text-slate-400 mt-0.5">Prepared for driver review prior to submission on vcourts.gov.in</p>
           </div>
           <div class="flex items-center gap-2">
             <button onclick="copyPetition()" class="text-xs px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-white/[0.1] flex items-center gap-1.5 transition font-medium cursor-pointer">
@@ -508,15 +531,21 @@
           </div>
         </div>
 
+        <!-- Editable Target Judicial Forum -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-900/90 border border-white/[0.08]">
+          <label for="forumInput" class="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider whitespace-nowrap">Target Forum:</label>
+          <input id="forumInput" type="text" value="BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT" placeholder="e.g. BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI" class="flex-1 bg-slate-950 border border-white/[0.1] rounded-lg px-2.5 py-1 text-xs text-slate-200 font-mono focus:border-amber-400 focus:outline-none">
+        </div>
+
         <!-- Authentic Legal Petition Sheet (Printed Paper Look) -->
         <div id="petitionCard" class="legal-petition-sheet p-7 sm:p-9 space-y-5 leading-relaxed max-h-[32rem] overflow-y-auto">
           
           <div id="petitionForum" class="text-center font-bold text-slate-900 border-b border-slate-300 pb-3 uppercase tracking-wider text-sm sm:text-base">
-            BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT
+            BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT
           </div>
 
           <div id="petitionDocTitle" class="text-center font-bold text-xs sm:text-sm text-slate-900 tracking-wide uppercase py-1.5 px-3 bg-slate-100 rounded border border-slate-200">
-            DISPUTE PETITION UNDER SECTION 119 READ WITH SECTION 208 MV ACT 1988
+            DRAFT DISPUTE PETITION
           </div>
 
           <div class="flex flex-col sm:flex-row justify-between text-xs font-mono font-semibold text-slate-700 gap-1 border-b border-slate-200 pb-2">

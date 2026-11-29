@@ -362,6 +362,43 @@ console.log('Running legal engine tests...\n');
   );
 }
 
+// 11. Obscured Road Sign (Case 4), Section 208 absence, and 5-language synthesis tests
+{
+  const signResult = triageCase(
+    "Sign board ped ke peeche chhupa hua tha aur bilkul nahi dikh raha tha",
+    "KA 03 MG 4321",
+    "KA9988776655"
+  );
+
+  assert(
+    signResult.legal_analysis.defense_code === 'OBSCURED_SIGN_DEFENSE',
+    'Test 11.1: Obscured signage grievance correctly maps to OBSCURED_SIGN_DEFENSE'
+  );
+
+  assert(
+    signResult.legal_analysis.statutory_defense_sections.some(s => s.includes('Section 116')) &&
+    signResult.legal_analysis.statutory_defense_sections.some(s => s.includes('IRC:67')),
+    'Test 11.2: Section 116 MV Act & IRC:67-2012 are cited for obscured signage'
+  );
+
+  assert(
+    signResult.legal_analysis.spoken_kannada && signResult.legal_analysis.spoken_tamil &&
+    signResult.legal_analysis.spoken_english && signResult.legal_analysis.spoken_hindi,
+    'Test 11.3: Spoken explanations generated for English, Hindi, Kannada, and Tamil'
+  );
+
+  const genResult = triageCase(
+    "Mera koi dosh nahi hai, maine koi niyam nahi toda",
+    "MH 02 CL 9999",
+    "MH1234567890"
+  );
+
+  assert(
+    !JSON.stringify(genResult).includes('Section 208'),
+    'Test 11.4: Section 208 (summary guilty plea remittance) is strictly absent from petition'
+  );
+}
+
 console.log(`\nResults: ${passedTests}/${totalTests} tests passed.`);
 if (passedTests !== totalTests) {
   process.exit(1);

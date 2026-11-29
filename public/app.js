@@ -39,14 +39,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const vehicle = document.getElementById('vehicleInput');
   const challan = document.getElementById('challanInput');
   const resultsSection = document.getElementById('resultsSection');
+  const entityViolation = document.getElementById('entityViolation');
+  const entityDefense = document.getElementById('entityDefense');
 
   if (transcript) transcript.value = '';
   if (vehicle) vehicle.value = '';
   if (challan) challan.value = '';
+  if (entityViolation) entityViolation.textContent = '—';
+  if (entityDefense) entityDefense.textContent = '—';
   if (resultsSection) resultsSection.classList.add('hidden');
 
-  // Initialize Card 2 with Case 1 (Ambulance) by default
-  renderCaseEvidenceStudio('ambulance_yield');
+  // Start in clean, neutral evidence studio state
+  renderNeutralEvidenceStudio();
 });
 
 // Setup dynamic real-time input listeners
@@ -54,6 +58,7 @@ function setupDynamicInputListeners() {
   const vehicleInput = document.getElementById('vehicleInput');
   const challanInput = document.getElementById('challanInput');
   const transcriptInput = document.getElementById('transcriptInput');
+  const forumInput = document.getElementById('forumInput');
 
   if (transcriptInput) {
     transcriptInput.addEventListener('input', () => {
@@ -70,6 +75,13 @@ function setupDynamicInputListeners() {
   if (challanInput) {
     challanInput.addEventListener('input', () => {
       syncMetadataToPetition();
+    });
+  }
+
+  if (forumInput) {
+    forumInput.addEventListener('input', () => {
+      const pf = document.getElementById('petitionForum');
+      if (pf) pf.textContent = forumInput.value.trim() || "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT";
     });
   }
 }
@@ -132,6 +144,15 @@ function autoExtractEntitiesFromSpeech(text) {
     /\b(vehicle\s+mismatch|wrong\s+vehicle|different\s+vehicle|not\s+my\s+vehicle|meri\s+gaadi\s+nahi|mera\s+vahan\s+nahi|naa\s+vaahanam\s+kaadu)\b/i.test(lower) ||
     /(फोटो में कार|मेरा स्कूटर|ఫోటోలో కారు|నాది స్కూటర్|నా వాహనం కాదు)/.test(text);
 
+  // Condition 4: Obscured or Missing Road Sign
+  const hasSignMention = 
+    /\b(sign|signboard|sign\s*board|board|marking|speed\s*limit\s*sign|no\s*parking\s*sign|traffic\s*sign)\b/i.test(lower) ||
+    /(साइन|साइनबोर्ड|बोर्ड|సైన్|సైన్‌బోర్డు|ಸೈನ್|ಬೋರ್ಡ್|அறிவிப்பு பலகை)/.test(text);
+
+  const hasObscuredIssue = 
+    /\b(obscured|hidden|behind\s+(a\s+)?tree|foliage|tree|branches?|blocked|not\s+visible|invisible|chupa|chhupa|dikhai\s+nahi|kanipinchaledu|agapadaledu)\b/i.test(lower) ||
+    /(पेड़ के पीछे|छुपा हुआ|दिखाई नहीं दिया|చెట్ల వెనుక|దాగి ఉంది|కనిపించలేదు|ಮರಗಳ ಹಿಂದೆ|ಮರೆಯಾಗಿದೆ|மரத்தின் பின்|தெரியவில்லை)/.test(text);
+
   if (hasEmergencyVehicle && hasYieldingAction) {
     currentCaseType = 'ambulance_yield';
     if (entityViolation) entityViolation.textContent = 'Red Light Crossing (Sec 119 MV Act)';
@@ -149,6 +170,13 @@ function autoExtractEntitiesFromSpeech(text) {
     if (entityViolation) entityViolation.textContent = 'Stop Line Crossing (Sec 119 MV Act)';
     if (entityDefense) entityDefense.textContent = 'Amber Dilemma Trap (IRC:93 & Reg 12)';
     renderCaseEvidenceStudio('signal_timer_defect');
+
+  } else if (hasSignMention && hasObscuredIssue) {
+    currentCaseType = 'obscured_road_sign';
+    if (entityViolation) entityViolation.textContent = 'Alleged Sign Disobedience (Sec 119)';
+    if (entityDefense) entityDefense.textContent = 'Obscured Signage (Sec 116 & IRC:67)';
+    renderCaseEvidenceStudio('obscured_road_sign');
+
   } else {
     currentCaseType = 'general_contest';
     if (entityViolation) entityViolation.textContent = 'Alleged Infraction (Sec 119 MV Act)';
@@ -158,7 +186,71 @@ function autoExtractEntitiesFromSpeech(text) {
   syncMetadataToPetition();
 }
 
-// Render Card 2 dynamically tailored to the specific case (1, 2, or 3)
+// Render Card 2 in clean neutral default state
+function renderNeutralEvidenceStudio() {
+  currentCaseType = null;
+
+  const badge = document.getElementById('evidenceCaseBadge');
+  const title = document.getElementById('evidenceTitle');
+  const subtitle = document.getElementById('evidenceSubtitle');
+
+  if (badge) {
+    badge.textContent = 'Evidence Studio';
+    badge.className = 'text-[10px] font-mono px-2.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold';
+  }
+  if (title) title.innerHTML = '<span>📁</span> Supporting Evidence & Specifications';
+  if (subtitle) subtitle.textContent = 'Select a benchmark case above, speak your grievance, or upload supporting files to inspect specifications.';
+
+  const s1Title = document.getElementById('slot1Title');
+  const s1Status = document.getElementById('slot1Status');
+  const s1Attr1Label = document.getElementById('slot1Attr1Label');
+  const s1Attr1Val = document.getElementById('slot1Attr1Value');
+  const s1Attr2Label = document.getElementById('slot1Attr2Label');
+  const s1Attr2Val = document.getElementById('slot1Attr2Value');
+
+  if (s1Title) s1Title.innerHTML = '<span>📄</span> 1. Primary Record / Camera Capture';
+  if (s1Status) { s1Status.textContent = 'Awaiting file'; s1Status.className = 'font-mono text-slate-400 font-bold text-[10px]'; }
+  if (s1Attr1Label) s1Attr1Label.textContent = 'Status:';
+  if (s1Attr1Val) s1Attr1Val.textContent = 'No file attached';
+  if (s1Attr2Label) s1Attr2Label.textContent = 'Specification:';
+  if (s1Attr2Val) s1Attr2Val.textContent = '—';
+
+  const s2Title = document.getElementById('slot2Title');
+  const s2Status = document.getElementById('slot2Status');
+  const s2Attr1Label = document.getElementById('slot2Attr1Label');
+  const s2Attr1Val = document.getElementById('slot2Attr1Value');
+  const s2Attr2Label = document.getElementById('slot2Attr2Label');
+  const s2Attr2Val = document.getElementById('slot2Attr2Value');
+
+  if (s2Title) s2Title.innerHTML = '<span>📄</span> 2. Corroborating Record / Certificate';
+  if (s2Status) { s2Status.textContent = 'Awaiting file'; s2Status.className = 'font-mono text-slate-400 font-bold text-[10px]'; }
+  if (s2Attr1Label) s2Attr1Label.textContent = 'Status:';
+  if (s2Attr1Val) s2Attr1Val.textContent = 'No file attached';
+  if (s2Attr2Label) s2Attr2Label.textContent = 'Specification:';
+  if (s2Attr2Val) s2Attr2Val.textContent = '—';
+
+  const s1Prev = document.getElementById('slot1ThumbPreview');
+  const s2Prev = document.getElementById('slot2ThumbPreview');
+  if (s1Prev) s1Prev.classList.add('hidden');
+  if (s2Prev) s2Prev.classList.add('hidden');
+
+  const card = document.getElementById('caseAnalysisCard');
+  if (card) card.classList.add('hidden');
+
+  const countBadge = document.getElementById('evidenceCountBadge');
+  if (countBadge) {
+    countBadge.textContent = '0 files attached';
+    countBadge.className = 'text-[11px] font-mono px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700';
+  }
+
+  const verifiedBadge = document.getElementById('evidenceVerifiedBadge');
+  if (verifiedBadge) {
+    verifiedBadge.textContent = 'NO EVIDENCE ATTACHED';
+    verifiedBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700';
+  }
+}
+
+// Render Card 2 dynamically tailored to the specific case (1, 2, 3, or 4)
 function renderCaseEvidenceStudio(caseType) {
   currentCaseType = caseType;
 
@@ -337,6 +429,53 @@ function renderCaseEvidenceStudio(caseType) {
       advisory.textContent = 'This is an illustrative scenario, not a timing measurement or safety finding. Request official signal records and seek qualified advice before relying on it.';
     }
     if (card) card.classList.remove('hidden');
+
+  } else if (caseType === 'obscured_road_sign') {
+    // CASE 4: OBSCURED ROAD SIGN
+    if (badge) badge.textContent = 'Case 4: Obscured / Missing Sign (Section 116 & IRC:67)';
+    if (title) title.innerHTML = '<span>🛑</span> Sample: Obscured Road Sign';
+    if (subtitle) subtitle.textContent = 'Photographic inspection for signage visibility and statutory notice under Section 116 MV Act & IRC:67.';
+
+    if (s1Title) s1Title.innerHTML = '<span>📸</span> 1. Road Sign Line-of-Sight Photo';
+    if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-emerald-400 font-bold text-[10px]'; }
+    if (s1Attr1Label) s1Attr1Label.textContent = 'Sign Visibility:';
+    if (s1Attr1Val) s1Attr1Val.textContent = 'Obscured / Blocked by Foliage';
+    if (s1Attr2Label) s1Attr2Label.textContent = 'Statutory Notice:';
+    if (s1Attr2Val) s1Attr2Val.textContent = 'Non-Compliant (IRC:67-2012)';
+    if (s1Img) s1Img.src = createSvg('ROAD SIGN PERSPECTIVE', 'OBSCURED BY OVERGROWN TREE BRANCHES', '#10b981');
+    if (s1Prev) s1Prev.classList.remove('hidden');
+
+    if (s2Title) s2Title.innerHTML = '<span>📍</span> 2. Geo-Tagged Location Proof';
+    if (s2Status) { s2Status.textContent = 'Sample value'; s2Status.className = 'font-mono text-emerald-400 font-bold text-[10px]'; }
+    if (s2Attr1Label) s2Attr1Label.textContent = 'Location Status:';
+    if (s2Attr1Val) s2Attr1Val.textContent = 'Geo-Tagged Spot Evidence';
+    if (s2Attr2Label) s2Attr2Label.textContent = 'Statutory Standard:';
+    if (s2Attr2Val) s2Attr2Val.textContent = 'Section 116 MV Act & IRC:67';
+    if (s2Img) s2Img.src = createSvg('LOCATION SPOT EVIDENCE', 'GEO-TAGGED CORRIDOR PHOTOGRAPH', '#06b6d4');
+    if (s2Prev) s2Prev.classList.remove('hidden');
+
+    if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Signage Visibility Technical Finding';
+    if (cardBadge) {
+      cardBadge.textContent = 'SIGNAGE VISIBILITY DEFECT';
+      cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+    }
+    if (tagsContainer) {
+      tagsContainer.innerHTML = `
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+          🛑 Obscured Sign: Obstructed line of sight behind tree foliage
+        </span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+          📜 IRC:67-2012 Non-Compliance: Minimum sight distance obstructed
+        </span>
+        <span class="px-2.5 py-1 rounded-md text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          ⚖️ Statutory Defense: Section 116 & 119 MV Act (Lack of lawful notice)
+        </span>
+      `;
+    }
+    if (advisory) {
+      advisory.textContent = 'Evidence demonstrates that the mandatory traffic sign board was obscured by overgrown tree foliage or barriers, depriving the driver of visible statutory notice required to enforce Section 119 MV Act.';
+    }
+    if (card) card.classList.remove('hidden');
   }
 
   // Build matching annexures for petition
@@ -388,6 +527,11 @@ function resolveConditionMeta(data, fallbackType) {
     validity === 'POSSIBLE_TECHNICAL_SIGNAL_DEFECT' ||
     type === 'signal_timer_defect';
 
+  const isObscuredSign = 
+    pet.draft_type?.includes('116') ||
+    evType === 'SIGN_VISIBILITY_DEFECT' ||
+    type === 'obscured_road_sign';
+
   if (isEmergency) {
     return {
       draftType: pet.draft_type || 'Virtual Traffic Court Petition: Section 194E Emergency Vehicle Priority Exemption',
@@ -415,11 +559,20 @@ function resolveConditionMeta(data, fallbackType) {
     };
   }
 
+  if (isObscuredSign) {
+    return {
+      draftType: pet.draft_type || 'Virtual Traffic Court Petition: Section 116 MV Act Obscured Road Sign Defense',
+      subtitle: pet.subtitle || 'Statutory defense under Section 116 MV Act & IRC:67-2012 for obscured or non-visible traffic signage',
+      docTitle: pet.petition_title || 'OBJECTION PETITION UNDER SECTION 116 MV ACT READ WITH IRC:67-2012 (OBSCURED SIGNAGE)',
+      caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (OBSCURED SIGNAGE DEFENSE UNDER SECTION 116 MV ACT)'
+    };
+  }
+
   return {
-    draftType: pet.draft_type || 'Virtual Traffic Court Dispute Petition (Summary Traffic Offenses)',
-    subtitle: pet.subtitle || 'Formal dispute statement under Section 119 and Section 208 of the Motor Vehicles Act 1988',
-    docTitle: pet.petition_title || 'DISPUTE PETITION UNDER SECTION 119 READ WITH SECTION 208 MV ACT 1988',
-    caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (STATUTORY CONTEST UNDER SECTION 119 / 208 MV ACT)'
+    draftType: pet.draft_type || 'Virtual Traffic Court Dispute Statement (Summary Traffic Offenses)',
+    subtitle: pet.subtitle || 'Formal dispute statement in respect of traffic notice under Section 119 MV Act 1988',
+    docTitle: pet.petition_title || 'DISPUTE STATEMENT IN RESPECT OF CHALLAN NOTICE UNDER SECTION 119 MV ACT 1988',
+    caseRefTemplate: pet.case_reference_template || 'IN RE: ELECTRONIC CHALLAN NOTICE NO. [NOTICE_NUMBER] (CONTEST UNDER SECTION 119 MV ACT)'
   };
 }
 
@@ -1008,6 +1161,9 @@ async function loadPreset(presetId) {
       } else if (presetId === 'signal_timer_defect') {
         currentCaseType = 'signal_timer_defect';
         renderCaseEvidenceStudio('signal_timer_defect');
+      } else if (presetId === 'obscured_road_sign') {
+        currentCaseType = 'obscured_road_sign';
+        renderCaseEvidenceStudio('obscured_road_sign');
       }
 
       // Update Extracted Entity Badges
@@ -1023,26 +1179,57 @@ async function loadPreset(presetId) {
   }
 }
 
-// 3. Speech Recognition Engine (English, Hindi, Telugu)
+// 3. Speech Recognition Engine (English, Hindi, Telugu, Kannada, Tamil)
 function setSpeechLang(lang) {
+  handleLanguageChange(lang);
+}
+
+function handleLanguageChange(lang) {
   currentSpeechLang = lang;
-  activeTtsLang = (lang === 'te-IN') ? 'te-IN' : 'hi-IN';
+  activeTtsLang = lang;
+  if (speechRecognizer) {
+    speechRecognizer.lang = lang;
+  }
 
-  const enBtn = document.getElementById('langEnBtn');
-  const hiBtn = document.getElementById('langHiBtn');
-  const teBtn = document.getElementById('langTeBtn');
-
-  const activeClass = 'px-3 py-1 rounded-md text-xs font-bold bg-amber-500 text-slate-950 transition';
-  const inactiveClass = 'px-3 py-1 rounded-md text-xs font-semibold bg-slate-800 text-slate-300 hover:text-white transition';
-
-  if (enBtn) enBtn.className = (lang === 'en-IN') ? activeClass : inactiveClass;
-  if (hiBtn) hiBtn.className = (lang === 'hi-IN') ? activeClass : inactiveClass;
-  if (teBtn) teBtn.className = (lang === 'te-IN') ? activeClass : inactiveClass;
+  const langSelect = document.getElementById('languageSelect');
+  if (langSelect && langSelect.value !== lang) {
+    langSelect.value = lang;
+  }
 
   const statusText = document.getElementById('voiceStatusText');
   if (statusText && !isRecording) {
-    const langLabel = (lang === 'en-IN') ? 'Hinglish / English' : (lang === 'hi-IN' ? 'हिन्दी (Hindi)' : 'తెలుగు (Telugu)');
-    statusText.textContent = `Language: ${langLabel} • Tap mic to speak`;
+    statusText.textContent = `Language: ${getLangTitle(lang)} • Tap mic to speak`;
+  }
+
+  updateSpokenTextDisplay();
+}
+
+function getSpokenTextForLang(analysis, lang) {
+  if (!analysis) return '';
+  switch (lang) {
+    case 'en-IN':
+      return analysis.spoken_english || analysis.defense_summary || 'Your draft petition is ready for review.';
+    case 'hi-IN':
+      return analysis.spoken_hindi || 'Aapka case Virtual Court ke liye analyze ho chuka hai.';
+    case 'te-IN':
+      return analysis.spoken_telugu || 'వర్చువల్ కోర్టు కోసం డ్రాఫ్ట్ పిటిషన్ సిద్ధం చేయబడింది.';
+    case 'kn-IN':
+      return analysis.spoken_kannada || 'ವರ್ಚುವಲ್ ಕೋರ್ಟ್‌ಗಾಗಿ ಡ್ರಾಫ್ಟ್ ಅರ್ಜಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.';
+    case 'ta-IN':
+      return analysis.spoken_tamil || 'மெய்நிகர் நீதிமன்றத்திற்கான வரைவு மனு தயார் செய்யப்பட்டுள்ளது.';
+    default:
+      return analysis.spoken_hindi || analysis.defense_summary || '';
+  }
+}
+
+function getLangTitle(lang) {
+  switch (lang) {
+    case 'en-IN': return 'English / Hinglish';
+    case 'hi-IN': return 'हिन्दी (Hindi)';
+    case 'te-IN': return 'తెలుగు (Telugu)';
+    case 'kn-IN': return 'ಕನ್ನಡ (Kannada)';
+    case 'ta-IN': return 'தமிழ் (Tamil)';
+    default: return 'Vernacular Audio';
   }
 }
 
@@ -1259,12 +1446,16 @@ function renderCaseResults(data) {
   document.getElementById('resNoticeNo').textContent = cNum;
   document.getElementById('resPenalty').textContent = `₹${(challan.penalty_amount || 1000).toLocaleString('en-IN')}`;
   document.getElementById('resAllegedOffense').textContent = challan.alleged_offense || 'Violation under MV Act';
-  document.getElementById('resDefenseSummary').textContent = analysis.defense_summary || 'Statutory defense identified under applicable Motor Vehicles rules.';
+  document.getElementById('resDefenseSummary').textContent = analysis.defense_summary || 'Possible defence identified under applicable Motor Vehicles rules.';
 
   // Defense Validity Badge
   const badge = document.getElementById('resValidityBadge');
   if (badge) {
-    badge.textContent = analysis.dispute_validity ? analysis.dispute_validity.replace(/_/g, ' ') : 'SUBSTANTIAL DEFENSE';
+    if (analysis.dispute_validity === 'POSSIBLE_STATUTORY_DEFENSE_GROUNDS') {
+      badge.textContent = 'POSSIBLE DEFENCE IDENTIFIED';
+    } else {
+      badge.textContent = analysis.dispute_validity ? analysis.dispute_validity.replace(/_/g, ' ') : 'POSSIBLE DEFENCE';
+    }
   }
 
   // Statutory Sections Cited
@@ -1299,7 +1490,10 @@ function renderCaseResults(data) {
   if (subTitleEl) subTitleEl.textContent = meta.subtitle;
   if (docTitleEl) docTitleEl.textContent = meta.docTitle;
 
-  document.getElementById('petitionForum').textContent = petition.forum || "BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT";
+  const forumIn = document.getElementById('forumInput');
+  const forumVal = (forumIn && forumIn.value.trim()) ? forumIn.value.trim() : (petition.forum || "BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT");
+  document.getElementById('petitionForum').textContent = forumVal;
+
   const caseRefTemplate = petition.case_reference_template || petition.case_reference || meta.caseRefTemplate;
   document.getElementById('petitionCaseRef').textContent = caseRefTemplate.replace(/\[NOTICE_NUMBER\]/g, cNum);
   document.getElementById('petitionParties').innerHTML = `<strong>Applicant:</strong> Registered Owner / Driver | <strong>Vehicle:</strong> ${escapeHtml(vNum)}`;
@@ -1312,39 +1506,37 @@ function renderCaseResults(data) {
     .replace(/\[NOTICE_NUMBER\]/g, cNum);
 }
 
-// 6. Vernacular Audio Synthesis (Hindi and Telugu TTS)
+// 6. Vernacular Audio Synthesis (English, Hindi, Telugu, Kannada, Tamil)
 function updateSpokenTextDisplay() {
   const el = document.getElementById('resSpokenHindi');
   const titleEl = document.getElementById('ttsLangTitle');
   if (!el || !currentCaseData || !currentCaseData.legal_analysis) return;
 
   const analysis = currentCaseData.legal_analysis;
-  if (activeTtsLang === 'te-IN' && analysis.spoken_telugu) {
-    el.textContent = `"${analysis.spoken_telugu}"`;
-    if (titleEl) titleEl.textContent = 'Spoken Telugu Explanation (తెలుగు)';
-  } else {
-    el.textContent = `"${analysis.spoken_hindi || 'Aapka case Virtual Court ke liye analyze ho chuka hai.'}"`;
-    if (titleEl) titleEl.textContent = 'Spoken Hindi Explanation (हिन्दी)';
+  const text = getSpokenTextForLang(analysis, activeTtsLang);
+  el.textContent = text ? `"${text}"` : '—';
+  if (titleEl) titleEl.textContent = getLangTitle(activeTtsLang);
+
+  const langSelect = document.getElementById('languageSelect');
+  if (langSelect && langSelect.value !== activeTtsLang) {
+    langSelect.value = activeTtsLang;
   }
 }
 
 function switchTtsLang(lang) {
   activeTtsLang = lang;
+  currentSpeechLang = lang;
+  if (speechRecognizer) speechRecognizer.lang = lang;
   updateSpokenTextDisplay();
   if (currentCaseData && currentCaseData.legal_analysis) {
-    const text = (lang === 'te-IN' && currentCaseData.legal_analysis.spoken_telugu)
-      ? currentCaseData.legal_analysis.spoken_telugu
-      : currentCaseData.legal_analysis.spoken_hindi;
+    const text = getSpokenTextForLang(currentCaseData.legal_analysis, lang);
     if (text) speakText(text, lang);
   }
 }
 
 function playActiveVernacularSpeech(data) {
   if (!data || !data.legal_analysis) return;
-  const analysis = data.legal_analysis;
-  const text = (activeTtsLang === 'te-IN' && analysis.spoken_telugu)
-    ? analysis.spoken_telugu
-    : (analysis.spoken_hindi || 'Aapka case Virtual Court ke liye tayar hai.');
+  const text = getSpokenTextForLang(data.legal_analysis, activeTtsLang);
   if (text) speakText(text, activeTtsLang);
 }
 

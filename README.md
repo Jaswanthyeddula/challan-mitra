@@ -30,7 +30,7 @@ docker compose up --build
 Open **`http://localhost:3000`** in your browser.
 
 * The application immediately displays the driver cockpit.
-* The three presets load illustrative examples.
+* The four presets load illustrative benchmark examples.
 * Browser speech recognition and OCR depend on browser support and network access to their external assets.
 * The local rules engine generates a draft response; it does not submit or track a court case.
 
@@ -58,6 +58,7 @@ The local rules engine contains example mappings for the following scenarios. Th
 | **1. Emergency Vehicle Yield** | **Section 119, Motor Vehicles Act, 1988** *(Disobedience of mandatory traffic signs / red light)* | **Section 194E, Motor Vehicles Act, 1988 (as inserted by the Motor Vehicles (Amendment) Act, 2019)** *(Mandatory duty of driver to draw to the side and allow free passage to emergency vehicles under penal sanction of ₹10,000 fine / 6 months imprisonment)* read with **Regulation 27(5)(a), Motor Vehicles (Driving) Regulations, 2017** & **Doctrine of Necessity (Section 19, Bharatiya Nyaya Sanhita, 2023 / Section 81, Indian Penal Code, 1860)**. |
 | **2. Camera Plate OCR Glitch** | **Automated Camera Notice** *(e.g. under Section 119 / 183 / 184, Motor Vehicles Act, 1988)* | **Rule 50, Central Motor Vehicles Rules (CMVR), 1989** *(Form and manner of display of High Security Registration Plates)* read with **Section 63, Bharatiya Sakshya Adhiniyam, 2023** *(formerly Section 65B, Indian Evidence Act, 1872 — authentication of electronic camera records)* and **Section 2(21) vs Section 2(27), Motor Vehicles Act, 1988** *(Light Motor Vehicle car vs Two-Wheeler motorcycle classification distinction)*. |
 | **3. Amber Light Dilemma Zone** | **Section 119, Motor Vehicles Act, 1988** *(Failure to stop before stop line)* | **Regulation 12(3)(b), Motor Vehicles (Driving) Regulations, 2017** *(Statutory safety exemption: a vehicle facing a steady amber light is exempted from stopping abruptly if it is so close to the stop line that stopping would create a hazard or rear-end collision)* read with **IRC:93-1985 Guidelines, Section 5.3 & Table 1 (Indian Roads Congress)** *(Mandatory 3.0s to 4.0s minimum amber clearance interval; an interval < 1.5s creates an unavoidable kinematic dilemma zone)*. |
+| **4. Obscured Road Sign** | **Section 119, Motor Vehicles Act, 1988** *(Alleged non-compliance with traffic signage)* | **Section 116, Motor Vehicles Act, 1988** *(Statutory duty to erect and maintain traffic signs according to specifications)* read with **IRC:67-2012 Code of Practice for Road Signs (Clause 14: Visibility and maintenance standards)**. Under established principles of fair notice, an obscured or invisible sign board cannot sustain penal liability. |
 
 ---
 
