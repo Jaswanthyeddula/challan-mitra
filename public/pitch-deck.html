@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChallanMitra — Pitch Deck</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .slide {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto 2.5rem auto;
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      padding: 3rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+      page-break-after: always;
+      break-after: page;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        padding: 2.5rem !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 100vh !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      .slide * {
+        color: #0f172a !important;
+      }
+      .text-amber-400, .text-amber-300, .text-blue-400, .text-emerald-400, .text-purple-400 {
+        color: #0f172a !important;
+        font-weight: 700 !important;
+      }
+      .bg-slate-900, .bg-slate-950, .bg-slate-800 {
+        background-color: #f8fafc !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .badge-print {
+        border: 1px solid #94a3b8 !important;
+        background-color: #f1f5f9 !important;
+      }
+    }
+  </style>
+</head>
+<body class="py-8 px-4">
+
+  <!-- Top Action Bar (No Print) -->
+  <div class="max-w-[1100px] mx-auto mb-6 flex items-center justify-between no-print">
+    <div class="flex items-center gap-3">
+      <span class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-amber-500 flex items-center justify-center text-slate-950 font-black text-sm">CM</span>
+        ChallanMitra Pitch Deck
+      </span>
+      <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-amber-500/10 text-amber-300 border border-amber-500/20">
+        Submission Deck (PDF Ready)
+      </span>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/" class="text-xs text-slate-400 hover:text-white transition px-3 py-1.5 rounded-md border border-slate-700">
+        ← Back to App
+      </a>
+      <button onclick="window.print()" class="text-xs font-bold px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition cursor-pointer flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+        <span>🖨️</span> Save as PDF / Print Deck
+      </button>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: Title & Executive Summary -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Executive Summary</span>
+        <span class="text-xs font-mono text-slate-400">Slide 01 / 07</span>
+      </div>
+      <div class="space-y-4">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-xs font-mono font-bold">
+          <span>⚖️</span> Voice-First Legal Technology for Indian Motorists
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+          ChallanMitra <span class="text-slate-400 text-3xl font-normal">(చలాన్‌మిత్ర)</span>
+        </h1>
+        <p class="text-xl text-slate-300 font-medium max-w-3xl leading-relaxed">
+          Transforming spoken vernacular commuter grievances into court-admissible Virtual Traffic Court dispute petitions for <span class="font-mono text-amber-400 underline">vcourts.gov.in</span>.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8">
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-xs font-mono text-amber-400 font-bold block mb-1">01. 100% VOICE-FIRST</span>
+          <p class="text-sm text-slate-300">
+            Speaks & understands 5 Indian languages (English, Hindi, Telugu, Kannada, Tamil) with zero typing required.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-xs font-mono text-emerald-400 font-bold block mb-1">02. DETERMINISTIC LAW</span>
+          <p class="text-sm text-slate-300">
+            100% verified primary statutory citations (Section 194E, Rule 50 CMVR, Regulation 27) with zero hallucination.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-xs font-mono text-blue-400 font-bold block mb-1">03. ZERO CLOUD RUNNING COST</span>
+          <p class="text-sm text-slate-300">
+            Runs fully offline and locally using browser speech and lightweight rules. Zero API tokens or subscription costs.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>ChallanMitra • Hackathon Pitch Deck</span>
+      <span>vcourts.gov.in Integration</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: Problem & Solution -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-rose-400 font-bold">The Core Challenge</span>
+        <span class="text-xs font-mono text-slate-400">Slide 02 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        Problem & Solution: The Automated Penalty Dilemma
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Who has the problem and how ChallanMitra's voice-first architecture systematically solves it.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Problem Column -->
+        <div class="p-5 rounded-xl bg-rose-500/[0.04] border border-rose-500/20 space-y-3">
+          <div class="flex items-center gap-2 text-rose-400 font-bold text-sm font-mono">
+            <span>⚠️</span> THE PROBLEM: Automated Injustice on Indian Roads
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
+            <li>
+              <strong class="text-white">40M+ annual e-challans:</strong> Automated ANPR cameras and speed sensors issue massive volumes of notices without human oversight.
+            </li>
+            <li>
+              <strong class="text-white">Statutory Exemptions Ignored:</strong> Crossing a stop line to allow passage to an emergency ambulance violates no law—it is a mandatory duty under Section 194E. Yet automated cameras penalize drivers ₹1,000 automatically.
+            </li>
+            <li>
+              <strong class="text-white">Mechanical OCR Mismatches:</strong> Cameras confuse similar letters (3 vs 8, D vs 0), issuing car penalties to 2-wheeler scooters (violating Rule 50 CMVR).
+            </li>
+            <li>
+              <strong class="text-white">The Economic Dead-End:</strong> Hiring an advocate costs ₹3,000–₹5,000 for a ₹1,000 fine. 85%+ commuters simply pay unjust fines or get blacklisted.
+            </li>
+          </ul>
+        </div>
+
+        <!-- Solution Column -->
+        <div class="p-5 rounded-xl bg-emerald-500/[0.04] border border-emerald-500/20 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-400 font-bold text-sm font-mono">
+            <span>🛡️</span> THE SOLUTION: ChallanMitra Voice Legal Engine
+          </div>
+          <ul class="text-xs text-slate-300 space-y-2.5 leading-relaxed">
+            <li>
+              <strong class="text-white">Voice-First Vernacular Filing:</strong> The driver simply explains what happened in Hindi, Telugu, Tamil, Kannada, or English.
+            </li>
+            <li>
+              <strong class="text-white">Instant Deterministic Triage:</strong> Maps grievances to verified statutes: Section 194E, Regulation 27, Rule 50 CMVR, IRC:93 amber dilemma, and Section 116 signage rules.
+            </li>
+            <li>
+              <strong class="text-white">Dynamic Evidence Verification:</strong> Scans camera snapshots, vehicle RC records, and dashcam clips to corroborate optical and emergency facts.
+            </li>
+            <li>
+              <strong class="text-white">Court-Ready Petition Generation:</strong> Formats a formal A4 judicial petition ready for 1-click filing on <span class="font-mono text-emerald-400">vcourts.gov.in</span> without legal fees.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>Problem & Solution Architecture</span>
+      <span>ChallanMitra</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: Who It Is For & Market Sizing -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-blue-400 font-bold">Market Opportunity</span>
+        <span class="text-xs font-mono text-slate-400">Slide 03 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        Who It Is For & Market Sizing (TAM / SAM / SOM)
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Target segments across Indian urban mobility and quantified addressable market.
+      </p>
+
+      <!-- 3 User Personas -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-2xl block mb-2">🚗</span>
+          <h3 class="text-sm font-bold text-white mb-1">Urban Commuters (B2C)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Private 2-wheeler and 4-wheeler drivers in high-camera metro cities (Delhi, Bengaluru, Hyderabad, Mumbai) facing automated red-light and stop-line fines.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-2xl block mb-2">🛵</span>
+          <h3 class="text-sm font-bold text-white mb-1">Gig & Commercial Drivers</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            5M+ Uber, Ola, Rapido, Swiggy, and Zomato partners whose livelihoods depend on valid driving licenses and active vehicle registration without impound locks.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10">
+          <span class="text-2xl block mb-2">🚛</span>
+          <h3 class="text-sm font-bold text-white mb-1">Fleet & Logistics Operators (B2B)</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Commercial logistics and taxi fleet owners managing 10 to 500 vehicles who suffer regular bulk camera transcription glitches and route delays.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sizing Metrics -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+        <div class="p-4 rounded-xl bg-blue-500/[0.06] border border-blue-500/20">
+          <span class="text-xs font-mono text-blue-400 font-bold block">TOTAL ADDRESSABLE MARKET (TAM)</span>
+          <span class="text-3xl font-black text-white block mt-1">340M+ Vehicles</span>
+          <span class="text-[11px] text-slate-400 mt-1 block">40M+ annual e-challans; ₹3,000+ Cr ($360M) penalties across India.</span>
+        </div>
+        <div class="p-4 rounded-xl bg-indigo-500/[0.06] border border-indigo-500/20">
+          <span class="text-xs font-mono text-indigo-400 font-bold block">SERVICEABLE ADDRESSABLE (SAM)</span>
+          <span class="text-3xl font-black text-white block mt-1">65M Motorists</span>
+          <span class="text-[11px] text-slate-400 mt-1 block">Vehicles in top 20 metro ITMS camera zones; 12M eligible statutory disputes.</span>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20">
+          <span class="text-xs font-mono text-emerald-400 font-bold block">SERVICEABLE OBTAINABLE (SOM)</span>
+          <span class="text-3xl font-black text-white block mt-1">1.5M Users</span>
+          <span class="text-[11px] text-slate-400 mt-1 block">Early adoption in Bengaluru, Delhi NCR, and Hyderabad within Year 1–2.</span>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>Market Analysis & Sizing</span>
+      <span>MoRTH & e-Challan Data</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: Dependencies, Cost & Outage Resilience -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">Resilience & Architecture</span>
+        <span class="text-xs font-mono text-slate-400">Slide 04 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        What It Depends On & Outage/Cost Mitigation
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Voice tools, AI models, and explicit architectural safeguards if external services become costly or stop working.
+      </p>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border border-white/10 rounded-xl overflow-hidden">
+          <thead class="bg-slate-900 text-slate-300 font-mono">
+            <tr>
+              <th class="p-3 border-b border-white/10">Component</th>
+              <th class="p-3 border-b border-white/10">Technology Used</th>
+              <th class="p-3 border-b border-white/10">Potential Risk / Cost Surge</th>
+              <th class="p-3 border-b border-white/10 text-emerald-400">Architectural Fallback & Mitigation</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/10 text-slate-300">
+            <tr>
+              <td class="p-3 font-bold text-white">Speech-to-Text</td>
+              <td class="p-3 font-mono text-slate-400">Browser Web Speech API</td>
+              <td class="p-3">Cloud STT APIs charge per minute and fail without strong internet.</td>
+              <td class="p-3 text-slate-200">
+                <strong class="text-emerald-400">Client-Side Native Speech:</strong> Runs directly inside Chrome/Edge at ₹0.00 cost. Offline WebAssembly (Whisper-Web / Vosk) fallback handles offline operation.
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Legal Intelligence</td>
+              <td class="p-3 font-mono text-slate-400">Deterministic Rule Engine</td>
+              <td class="p-3">Commercial LLMs charge per token, experience API rate limits, and hallucinate legal statutes.</td>
+              <td class="p-3 text-slate-200">
+                <strong class="text-emerald-400">Zero-Token Deterministic Engine:</strong> Rule-based statutory decision tree in Node.js. 100% offline, zero running costs, zero hallucination of legal sections.
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Vernacular TTS</td>
+              <td class="p-3 font-mono text-slate-400">Native SpeechSynthesis API</td>
+              <td class="p-3">Third-party voice synthesis clouds charge per character.</td>
+              <td class="p-3 text-slate-200">
+                <strong class="text-emerald-400">Zero-Cost OS Voices:</strong> Uses native Indian voice profiles with embedded phonetic text fallbacks. Cost per speech playback: ₹0.00.
+              </td>
+            </tr>
+            <tr>
+              <td class="p-3 font-bold text-white">Court Portal</td>
+              <td class="p-3 font-mono text-slate-400">Official vcourts.gov.in</td>
+              <td class="p-3">Govt portals change CAPTCHA, UI layouts, or block automated bots.</td>
+              <td class="p-3 text-slate-200">
+                <strong class="text-emerald-400">Zero Scraping / Sanctioned Path:</strong> ChallanMitra does not scrape or intercept. It generates standardized A4 PDF petitions that the citizen submits directly.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>Architectural Fault-Tolerance</span>
+      <span>Zero Variable Cost Engine</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: Business Model & Unit Economics -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-emerald-400 font-bold">Monetization Model</span>
+        <span class="text-xs font-mono text-slate-400">Slide 05 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        Business Model & High-Margin Unit Economics
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Dual-tier monetization balancing civic social impact with enterprise B2B recurring SaaS revenue.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Tier 1 -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-amber-400 font-bold">CITIZEN FREEMIUM (B2C)</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">Free / ₹99 yr</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Everyday Commuter Protection</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong>Free Tier:</strong> 1 free dispute petition per month + unlimited voice triage and statutory defense check (Democratic access).</li>
+            <li>• <strong>ChallanMitra Pro (₹99/year):</strong> Unlimited petitions, multi-vehicle family vault, automated e-challan SMS monitoring, and 1-click A4 PDF bundle export.</li>
+            <li>• <strong>Conversion Target:</strong> 3.5% of free triage users convert to Pro for automatic vehicle surveillance.</li>
+          </ul>
+        </div>
+
+        <!-- Tier 2 -->
+        <div class="p-5 rounded-xl bg-slate-900/80 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono text-blue-400 font-bold">COMMERCIAL FLEET SAAS (B2B)</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">₹29 / challan</span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Logistics & Taxi Fleet Compliance</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong>Batch Audit Dashboard:</strong> Automated daily scanning of commercial fleet plates against Vahan and e-challan databases.</li>
+            <li>• <strong>Pricing:</strong> ₹29 per contested challan or ₹1,999/month for up to 100 vehicles.</li>
+            <li>• <strong>Target Customers:</strong> Taxi aggregators, intra-city logistics (Porter, Blowhorn), and corporate transport managers.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Unit Economics Banner -->
+      <div class="mt-6 p-4 rounded-xl bg-emerald-500/[0.06] border border-emerald-500/20 flex items-center justify-between flex-wrap gap-4 text-xs font-mono">
+        <div>
+          <span class="text-slate-400 block">COST TO SERVE PER USER</span>
+          <span class="text-lg font-bold text-emerald-400 font-mono">~₹0.00 / Query</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">SERVER HOSTING OVERHEAD</span>
+          <span class="text-lg font-bold text-white font-mono">~₹1,500 / mo (50k MAU)</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">ESTIMATED GROSS MARGIN</span>
+          <span class="text-lg font-bold text-amber-400 font-mono">> 92%</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block">CUSTOMER RETENTION HOOK</span>
+          <span class="text-lg font-bold text-blue-400 font-mono">Annual RC Shield</span>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>Unit Economics & Revenue Streams</span>
+      <span>ChallanMitra Financial Model</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: Launch & Go-To-Market Plan -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-bold">Go-To-Market Strategy</span>
+        <span class="text-xs font-mono text-slate-400">Slide 06 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        Launch Plan: From First Users to Scale
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        How we will acquire our first 10,000 users and scale across Indian metropolitan corridors.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Phase 1 -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2.5">
+          <span class="text-xs font-mono text-amber-400 font-bold block">PHASE 1: MONTHS 1–3</span>
+          <h3 class="text-sm font-bold text-white">Hyper-Local Community Viral Hook</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong>Viral Pain-Point Content:</strong> Short videos and infocards on Reddit (r/bangalore, r/delhi) & X: <em>"Fined ₹1,000 for giving way to an ambulance? Here is Section 194E."</em></li>
+            <li>• <strong>Driver Union Kiosks:</strong> Partner with Bengaluru Taxi Operators and Delhi Cab Unions at major CNG stations with QR code flyers.</li>
+            <li>• <strong>Target:</strong> First 10,000 disputed challans.</li>
+          </ul>
+        </div>
+
+        <!-- Phase 2 -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2.5">
+          <span class="text-xs font-mono text-blue-400 font-bold block">PHASE 2: MONTHS 4–8</span>
+          <h3 class="text-sm font-bold text-white">Gig Platform & Ecosystem Alliances</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong>Gig Aggregator Partnerships:</strong> Integrate with driver onboarding hubs (Swiggy, Rapido, Zomato) where unpaid challans cause account suspensions.</li>
+            <li>• <strong>Used-Car & Insurance Portals:</strong> Partner with Cars24, Spinny, and insurance renewal platforms where clean challan history is mandatory.</li>
+            <li>• <strong>Target:</strong> 150,000 active vehicle owners.</li>
+          </ul>
+        </div>
+
+        <!-- Phase 3 -->
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 space-y-2.5">
+          <span class="text-xs font-mono text-emerald-400 font-bold block">PHASE 3: MONTHS 9–18</span>
+          <h3 class="text-sm font-bold text-white">Pan-India Expansion & WhatsApp Bot</h3>
+          <ul class="text-xs text-slate-300 space-y-2 leading-relaxed">
+            <li>• <strong>WhatsApp Flow:</strong> Drivers forward their challan SMS or voice note directly on WhatsApp and receive a court PDF petition in 10 seconds.</li>
+            <li>• <strong>12 Language Rollout:</strong> Adding Marathi, Gujarati, Bengali, Punjabi, Malayalam, and Odia.</li>
+            <li>• <strong>Target:</strong> 1.5 Million annual disputed petitions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>Distribution Roadmap</span>
+      <span>Growth & Scale Channels</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: Competitive Moat & Summary -->
+  <section class="slide">
+    <div>
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-6">
+        <span class="text-xs font-mono uppercase tracking-widest text-purple-400 font-bold">Competitive Moat</span>
+        <span class="text-xs font-mono text-slate-400">Slide 07 / 07</span>
+      </div>
+      <h2 class="text-3xl font-extrabold text-white tracking-tight mb-2">
+        Why ChallanMitra Wins: The Unfair Advantage
+      </h2>
+      <p class="text-sm text-slate-400 mb-6">
+        Comparison against traditional advocates and generic AI chatbots.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 opacity-70">
+          <span class="text-xs font-mono text-slate-400 font-bold block mb-1">TRADITIONAL ADVOCATES</span>
+          <ul class="text-xs text-slate-300 space-y-2">
+            <li>❌ ₹3,000 – ₹5,000 per case</li>
+            <li>❌ 3 to 7 working days delay</li>
+            <li>❌ In-person office visits required</li>
+            <li>❌ Financially unviable for ₹1k fine</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900/80 border border-white/10 opacity-70">
+          <span class="text-xs font-mono text-slate-400 font-bold block mb-1">GENERIC AI (CHATGPT / CLAUDE)</span>
+          <ul class="text-xs text-slate-300 space-y-2">
+            <li>❌ Hallucinates fake/repealed legal sections</li>
+            <li>❌ English text prompt dependent</li>
+            <li>❌ Raw text (not formatted court PDF)</li>
+            <li>❌ Ongoing token costs & privacy risk</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl bg-amber-500/[0.08] border border-amber-500/30">
+          <span class="text-xs font-mono text-amber-400 font-bold block mb-1">CHALLANMITRA (OUR MOAT)</span>
+          <ul class="text-xs text-white space-y-2 font-medium">
+            <li>✓ Free / ₹99 per year</li>
+            <li>✓ Instant (< 30 seconds) draft generation</li>
+            <li>✓ Voice-first in 5 Indian languages</li>
+            <li>✓ 100% deterministic, zero hallucination</li>
+            <li>✓ Official vcourts.gov.in A4 PDF format</li>
+            <li>✓ 100% offline, zero-token running cost</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Closing Callout -->
+      <div class="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 via-emerald-500/10 to-blue-500/10 border border-white/10 text-center">
+        <p class="text-sm text-slate-200 font-medium">
+          <em>"Democratizing justice on Indian roads—empowering 300 million motorists to stand up for their statutory rights, one voice at a time."</em>
+        </p>
+      </div>
+    </div>
+    <div class="pt-6 border-t border-white/10 flex items-center justify-between text-xs text-slate-400 font-mono">
+      <span>ChallanMitra Summary</span>
+      <span>Ready for Evaluation</span>
+    </div>
+  </section>
+
+</body>
+</html>
