@@ -256,15 +256,31 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           
           <!-- Vehicle Number -->
-          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
-            <span class="text-[10px] text-slate-400 block font-medium">Vehicle Reg. Number:</span>
-            <input type="text" id="vehicleInput" value="" placeholder="e.g. DL 1C AB 1234" class="w-full bg-transparent font-mono font-bold text-amber-300 outline-none mt-1 placeholder-slate-600">
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06] relative">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-slate-400 font-medium">Vehicle Reg. Number <span class="text-[9px] text-slate-400 font-mono">(Optional)</span>:</span>
+              <span id="vehicleVoiceBadge" class="text-[9px] font-mono text-emerald-400 font-bold hidden">✓ Spoken</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <input type="text" id="vehicleInput" value="" placeholder="e.g. DL 1C AB 1234 (or speak)" class="flex-1 bg-transparent font-mono font-bold text-amber-300 outline-none placeholder-slate-600 text-xs">
+              <button type="button" onclick="dictateField('vehicleInput')" title="Speak vehicle registration number" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-slate-300 text-[11px] font-mono flex items-center gap-1 transition cursor-pointer border border-white/[0.06]">
+                <span>🎙️</span>
+              </button>
+            </div>
           </div>
 
           <!-- Challan ID -->
-          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06]">
-            <span class="text-[10px] text-slate-400 block font-medium">Challan / Notice ID:</span>
-            <input type="text" id="challanInput" value="" placeholder="e.g. DL89230192348" class="w-full bg-transparent font-mono font-bold text-blue-300 outline-none mt-1 placeholder-slate-600">
+          <div class="p-2.5 rounded-lg bg-slate-950/70 border border-white/[0.06] relative">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] text-slate-400 font-medium">Challan / Notice ID <span class="text-[9px] text-slate-400 font-mono">(Optional)</span>:</span>
+              <span id="challanVoiceBadge" class="text-[9px] font-mono text-emerald-400 font-bold hidden">✓ Spoken</span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-1">
+              <input type="text" id="challanInput" value="" placeholder="e.g. DL89230192348 (or speak)" class="flex-1 bg-transparent font-mono font-bold text-blue-300 outline-none placeholder-slate-600 text-xs">
+              <button type="button" onclick="dictateField('challanInput')" title="Speak challan notice ID" class="px-2 py-1 rounded-md bg-slate-800 hover:bg-blue-500 hover:text-white text-slate-300 text-[11px] font-mono flex items-center gap-1 transition cursor-pointer border border-white/[0.06]">
+                <span>🎙️</span>
+              </button>
+            </div>
           </div>
 
           <!-- Alleged Offense -->

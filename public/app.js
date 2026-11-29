@@ -88,6 +88,74 @@ function setupDynamicInputListeners() {
   }
 }
 
+// Dedicated Voice Dictation for Individual Fields (Vehicle Number / Notice ID)
+function dictateField(fieldId) {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    showAlert('Speech recognition is not supported in this browser. Please use Chrome/Edge or type.', 'warning');
+    return;
+  }
+
+  const inputEl = document.getElementById(fieldId);
+  if (!inputEl) return;
+
+  const badgeEl = document.getElementById(fieldId === 'vehicleInput' ? 'vehicleVoiceBadge' : 'challanVoiceBadge');
+  if (badgeEl) {
+    badgeEl.textContent = '🎙️ Listening...';
+    badgeEl.classList.remove('hidden');
+    badgeEl.className = 'text-[9px] font-mono text-amber-400 font-bold animate-pulse';
+  }
+
+  try {
+    const fieldRecognizer = new SpeechRecognition();
+    fieldRecognizer.lang = currentSpeechLang || 'en-IN';
+    fieldRecognizer.continuous = false;
+    fieldRecognizer.interimResults = false;
+
+    fieldRecognizer.onresult = (event) => {
+      if (event.results && event.results[0] && event.results[0][0]) {
+        let text = event.results[0][0].transcript.trim().toUpperCase();
+
+        if (fieldId === 'vehicleInput') {
+          // Normalize Indian vehicle registration plate from spoken speech
+          text = text.replace(/[^A-Z0-9]/g, ' ').replace(/\s+/g, ' ').trim();
+          const match = text.match(/([A-Z]{2}\s*[0-9]{1,2}\s*[A-Z]{1,3}\s*[0-9]{4})/);
+          if (match) text = match[0];
+          inputEl.value = text;
+        } else {
+          // Normalize notice number
+          text = text.replace(/[^A-Z0-9]/g, '');
+          inputEl.value = text;
+        }
+
+        if (badgeEl) {
+          badgeEl.textContent = '✓ Voice Captured';
+          badgeEl.className = 'text-[9px] font-mono text-emerald-400 font-bold';
+          setTimeout(() => badgeEl.classList.add('hidden'), 3500);
+        }
+        syncMetadataToPetition();
+      }
+    };
+
+    fieldRecognizer.onerror = (e) => {
+      console.warn('Field voice recognition error:', e.error);
+      if (badgeEl) badgeEl.classList.add('hidden');
+    };
+
+    fieldRecognizer.onend = () => {
+      if (badgeEl && badgeEl.textContent.includes('Listening')) {
+        badgeEl.classList.add('hidden');
+      }
+    };
+
+    fieldRecognizer.start();
+
+  } catch (err) {
+    console.warn('Field voice start failed:', err);
+    if (badgeEl) badgeEl.classList.add('hidden');
+  }
+}
+
 // Parse vehicle and challan details from spoken text
 function autoExtractEntitiesFromSpeech(text) {
   if (!text) return;
@@ -97,16 +165,28 @@ function autoExtractEntitiesFromSpeech(text) {
   const plateRegex = /([A-Z]{2}\s*[0-9]{1,2}\s*[A-Z]{1,3}\s*[0-9]{4})/i;
   const plateMatch = text.match(plateRegex);
   const vehicleInput = document.getElementById('vehicleInput');
+  const vehicleBadge = document.getElementById('vehicleVoiceBadge');
   if (plateMatch && vehicleInput && !vehicleInput.value.trim()) {
     vehicleInput.value = plateMatch[0].toUpperCase().replace(/\s+/g, ' ');
+    if (vehicleBadge) {
+      vehicleBadge.textContent = '✓ Voice Extracted';
+      vehicleBadge.className = 'text-[9px] font-mono text-emerald-400 font-bold';
+      vehicleBadge.classList.remove('hidden');
+    }
   }
 
   // 2. Challan Notice Number extraction
   const noticeRegex = /(challan|notice|no|id)\s*[:#-]?\s*([A-Z0-9]{6,16})/i;
   const noticeMatch = text.match(noticeRegex);
   const challanInput = document.getElementById('challanInput');
+  const challanBadge = document.getElementById('challanVoiceBadge');
   if (noticeMatch && challanInput && !challanInput.value.trim()) {
     challanInput.value = noticeMatch[2].toUpperCase();
+    if (challanBadge) {
+      challanBadge.textContent = '✓ Voice Extracted';
+      challanBadge.className = 'text-[9px] font-mono text-emerald-400 font-bold';
+      challanBadge.classList.remove('hidden');
+    }
   }
 
   // 3. Detect Case Scenario & Adapt Card 2 Dynamically
