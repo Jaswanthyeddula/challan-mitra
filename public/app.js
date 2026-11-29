@@ -190,82 +190,107 @@ function autoExtractEntitiesFromSpeech(text) {
   }
 
   // 3. Detect Case Scenario & Adapt Card 2 Dynamically
+  const detected = inferCaseTypeFromText(text);
   const entityViolation = document.getElementById('entityViolation');
   const entityDefense = document.getElementById('entityDefense');
 
-  // Condition 1: Emergency Vehicle Yield (Requires emergency vehicle + yielding action)
-  const hasEmergencyVehicle = 
-    /\b(ambulance|ambulence|siren|beacon(\s+flasher)?|emergency\s+vehicle|fire\s+brigade)\b/i.test(lower) ||
-    /(एम्बुलेंस|एंबुलेंस|सायरन|ఆంబులెన్స్|అంబులెన్స్|సైరన్)/.test(text);
-
-  const hasYieldingAction = 
-    /\b(give\s+way|giving\s+way|gave\s+way|yield|yielded|yielding|let\s+(it\s+)?pass|passage|clear(ed)?\s+(the\s+)?(lane|way|corridor)|rasta\s+(diya|de|dene|chhod)|side\s+(diya|di|dene|di thi)|dari\s+(ichanu|ichamu|ivvadam))\b/i.test(lower) ||
-    /(रास्ता दिया|रास्ता दे|रास्ता देने|रास्ता छोड़ा|साइड दी|साइड दिया|దారి ఇచ్చాను|దారి ఇచ్చేందుకు)/.test(text);
-
-  // Condition 2: Amber Light Dilemma (Requires yellow signal + timing/stopping dilemma)
-  const hasYellowSignal = 
-    (/\b(amber|yellow|peeli|pasupu)\s+(light|signal|phase)\b/i.test(lower) ||
-     (/\b(amber|yellow|peeli|pasupu)\b/i.test(lower) && /\b(signal|traffic\s+light|batti|intersection|junction)\b/i.test(lower) && !/\b(yellow\s+(number\s+)?plate|yellow\s+board)\b/i.test(lower))) ||
-    /(पीली बत्ती|पीली लाइट|पीला सिग्नल|పసుపు లైట్|పసుపు సిగ్నల్)/.test(text);
-
-  const hasTimingOrDilemmaDefect = 
-    /\b(timer|timing|dilemma|clearance|sudden(ly)?|abrupt(ly)?|few\s+seconds?|1\s*sec(ond)?|2\s*sec(onds)?|< ?1\.5|short\s+duration|turant|achanak|hard\s+braking|rear(\s*end)?\s+collision|skid|unavoidable)\b/i.test(lower) ||
-    /(टाइमर|अचानक लाल|तुरंत लाल|कम समय|పీలీ లైట్|టైమర్|అకస్మాత్తుగా రెడ్|సడన్ బ్రేక్)/.test(text);
-
-  // Condition 3: Camera Plate / Vehicle OCR Mismatch
-  const hasCameraSource = 
-    /\b(camera|anpr|photo|snapshot|image|speed\s+cam|cctv)\b/i.test(lower) ||
-    /(कैमरा|फोटो|तस्वीर|కెమెరా|ఫోటో)/.test(text);
-
-  const hasPlateMisread = 
-    /\b(wrong\s+plate|plate\s+(glitch|error|mismatch|misread)|misread(\s+plate)?|wrong\s+number|galat\s+number|number\s+(galat|mismatch)|plate\s+read)\b/i.test(lower) ||
-    /(गलत नंबर|गलत प्लेट|తప్పు నంబర్|నంబర్ తప్పు)/.test(text);
-
-  const hasClassDiscrepancy = 
-    (/\b(car|sedan|four-wheeler|4-wheeler|lmv)\b/i.test(lower) && /\b(scooter|bike|motorcycle|two-wheeler|2-wheeler|do-pahiya)\b/i.test(lower)) ||
-    /\b(vehicle\s+mismatch|wrong\s+vehicle|different\s+vehicle|not\s+my\s+vehicle|meri\s+gaadi\s+nahi|mera\s+vahan\s+nahi|naa\s+vaahanam\s+kaadu)\b/i.test(lower) ||
-    /(फोटो में कार|मेरा स्कूटर|ఫోటోలో కారు|నాది స్కూటర్|నా వాహనం కాదు)/.test(text);
-
-  // Condition 4: Obscured or Missing Road Sign
-  const hasSignMention = 
-    /\b(sign|signboard|sign\s*board|board|marking|speed\s*limit\s*sign|no\s*parking\s*sign|traffic\s*sign)\b/i.test(lower) ||
-    /(साइन|साइनबोर्ड|बोर्ड|సైన్|సైన్‌బోర్డు|ಸೈನ್|ಬೋರ್ಡ್|அறிவிப்பு பலகை)/.test(text);
-
-  const hasObscuredIssue = 
-    /\b(obscured|hidden|behind\s+(a\s+)?tree|foliage|tree|branches?|blocked|not\s+visible|invisible|chupa|chhupa|dikhai\s+nahi|kanipinchaledu|agapadaledu)\b/i.test(lower) ||
-    /(पेड़ के पीछे|छुपा हुआ|दिखाई नहीं दिया|చెట్ల వెనుక|దాగి ఉంది|కనిపించలేదు|ಮರಗಳ ಹಿಂದೆ|ಮರೆಯಾಗಿದೆ|மரத்தின் பின்|தெரியவில்லை)/.test(text);
-
-  if (hasEmergencyVehicle && hasYieldingAction) {
-    currentCaseType = 'ambulance_yield';
-    if (entityViolation) entityViolation.textContent = 'Red Light Crossing (Sec 119 MV Act)';
-    if (entityDefense) entityDefense.textContent = 'Emergency Yield (Sec 194E MV Act)';
-    renderCaseEvidenceStudio('ambulance_yield');
-
-  } else if (hasCameraSource && (hasPlateMisread || hasClassDiscrepancy)) {
-    currentCaseType = 'plate_ocr_glitch';
-    if (entityViolation) entityViolation.textContent = 'Automated Camera Infraction (Sec 119/183)';
-    if (entityDefense) entityDefense.textContent = 'Camera ANPR Misread (Rule 50 CMVR)';
-    renderCaseEvidenceStudio('plate_ocr_glitch');
-
-  } else if (hasYellowSignal && hasTimingOrDilemmaDefect) {
-    currentCaseType = 'signal_timer_defect';
-    if (entityViolation) entityViolation.textContent = 'Stop Line Crossing (Sec 119 MV Act)';
-    if (entityDefense) entityDefense.textContent = 'Amber Dilemma Trap (IRC:93 & Reg 12)';
-    renderCaseEvidenceStudio('signal_timer_defect');
-
-  } else if (hasSignMention && hasObscuredIssue) {
-    currentCaseType = 'obscured_road_sign';
-    if (entityViolation) entityViolation.textContent = 'Alleged Sign Disobedience (Sec 119)';
-    if (entityDefense) entityDefense.textContent = 'Obscured Signage (Sec 116 & IRC:67)';
-    renderCaseEvidenceStudio('obscured_road_sign');
-
-  } else {
+  if (detected) {
+    currentCaseType = detected;
+    if (detected === 'ambulance_yield') {
+      if (entityViolation) entityViolation.textContent = 'Red Light Crossing (Sec 119 MV Act)';
+      if (entityDefense) entityDefense.textContent = 'Emergency Yield (Sec 194E MV Act)';
+    } else if (detected === 'plate_ocr_glitch') {
+      if (entityViolation) entityViolation.textContent = 'Automated Camera Infraction (Sec 119/183)';
+      if (entityDefense) entityDefense.textContent = 'Camera ANPR Misread (Rule 50 CMVR)';
+    } else if (detected === 'signal_timer_defect') {
+      if (entityViolation) entityViolation.textContent = 'Stop Line Crossing (Sec 119 MV Act)';
+      if (entityDefense) entityDefense.textContent = 'Amber Dilemma Trap (IRC:93 & Reg 12)';
+    } else if (detected === 'obscured_road_sign') {
+      if (entityViolation) entityViolation.textContent = 'Alleged Sign Disobedience (Sec 119)';
+      if (entityDefense) entityDefense.textContent = 'Obscured Signage (Sec 116 & IRC:67)';
+    }
+    renderCaseEvidenceStudio(detected);
+  } else if (!currentCaseType) {
     currentCaseType = 'general_contest';
     if (entityViolation) entityViolation.textContent = 'Alleged Infraction (Sec 119 MV Act)';
     if (entityDefense) entityDefense.textContent = 'Statutory Defense / Natural Justice';
   }
 
   syncMetadataToPetition();
+}
+
+// Multi-lingual Grievance Inference (English, Hindi, Telugu, Kannada, Tamil)
+function inferCaseTypeFromText(rawText) {
+  if (!rawText) return null;
+  const text = rawText.trim();
+  const lower = text.toLowerCase();
+
+  // Condition 1: Emergency Vehicle Yield (Case 1)
+  const hasEmergencyVehicle = 
+    /\b(ambulance|ambulence|siren|beacon(\s+flasher)?|emergency\s+vehicle|fire\s+brigade|emergency\s+corridor|194e)\b/i.test(lower) ||
+    /(एम्बुलेंस|एंबुलेंस|सायरन|आपातकालीन वाहन|दमकल)/.test(text) ||
+    /(ఆంబులెన్స్|అంబులెన్స్|సైరన్|ఎమర్జెన్సీ వాహనం)/.test(text) ||
+    /(ಆಂಬುಲೆನ್ಸ್|ಅಂಬ್ಯುಲೆನ್ಸ್|ಸೈರನ್|ತುರ್ತು ವಾಹನ)/.test(text) ||
+    /(ஆம்புலன்ஸ்|சைரன்|அவசர ஊர்தி)/.test(text);
+
+  const hasYieldingAction = 
+    /\b(give\s+way|giving\s+way|gave\s+way|yield|yielded|yielding|let\s+([a-z0-9_-]+\s+)?(pass|go)|allow\s+([a-z0-9_-]+\s+)?(passage|pass|go)|passage|corridor|clear(ed|ing)?\s+(the\s+)?(lane|way|road|corridor)|make\s+way|made\s+way|making\s+way|move(d)?\s+(forward|ahead|aside)|rasta\s+(diya|de|dene|dene ke|chhod|chhodna|banaya)|side\s+(diya|di|dene|di thi)|dari\s+(ichanu|ichamu|ivvadam|vadhilanu)|dari\s+(bitte|kotte|bidalu|nidide)|vazhi\s+(vitten|vida|kodukka)|behind\s+(me|my|us|car|vehicle)|came\s+from\s+behind|was\s+behind|peeche\s+(thi|tha|se|aayi|aa rahi)|venuka\s+(undi|vachindi)|hinde\s+(ittu|banthu)|pinnal\s+(vanthathu|irunthathu))\b/i.test(lower) ||
+    /\b(cross(ed|ing)?\s+(the\s+)?(red\s+light|signal|stop\s+line)\s+(because|for|due\s+to|to\s+let|after|when))\b/i.test(lower) ||
+    /(रास्ता दिया|रास्ता दे|रास्ता देने|रास्ता छोड़ा|साइड दी|साइड दिया|जाने दिया|निकलने दिया|पीछे थी|पीछे था|पीछे से आ|आगे बढ़ाया|आगे की|आगे बढ़ाई|स्टॉप लाइन पार|रेड लाइट क्रॉस)/.test(text) ||
+    /(దారి ఇచ్చాను|దారి ఇచ్చేందుకు|దారి ఇవ్వడం|దారి వదిలాను|వెళ్లనిచ్చాను|వెనుక ఉంది|వెనుక నుంచి|ముందుకు వెళ్లాను|ముందుకు కదిలాను|దాటాను)/.test(text) ||
+    /(ದಾರಿ ಬಿಟ್ಟೆ|ದಾರಿ ಕೊಟ್ಟೆ|ದಾರಿ ಬಿಡಲು|ದಾರಿ ನೀಡಿದೆ|ಹಿಂದೆ ಇತ್ತು|ಹಿಂದೆಯಿಂದ|ಮುಂದೆ ಹೋದೆ|ದಾಟಿದೆ)/.test(text) ||
+    /(வழி விட்டேன்|வழி விட|வழி கொடுக்க|வழி ஏற்படுத்தினேன்|பின்னால் இருந்தது|முன்னால் சென்றேன்|கடந்தேன்)/.test(text);
+
+  if (hasEmergencyVehicle && hasYieldingAction) {
+    return 'ambulance_yield';
+  }
+
+  // Condition 2: Camera Plate / Vehicle OCR Mismatch (Case 2)
+  const hasCameraSource = 
+    /\b(camera|anpr|photo|snapshot|image|speed\s+cam|cctv)\b/i.test(lower) ||
+    /(कैमरा|फोटो|तस्वीर|కెమెరా|ఫోటో|ಕ್ಯಾಮೆರಾ|ಫೋಟೋ|கேமரா|படம்)/.test(text);
+
+  const hasPlateMisread = 
+    /\b(wrong\s+plate|plate\s+(glitch|error|mismatch|misread)|misread(\s+plate)?|wrong\s+number|galat\s+number|number\s+(galat|mismatch)|plate\s+read|read\s+wrong|rule\s*50)\b/i.test(lower) ||
+    /(गलत नंबर|गलत प्लेट|तప్పు నంబర్|నంబర్ తప్పు|ತಪ್ಪು ನಂಬರ್|ನಂಬರ್ ತಪ್ಪು|தவறான எண்)/.test(text);
+
+  const hasClassDiscrepancy = 
+    (/\b(car|sedan|four-wheeler|4-wheeler|lmv)\b/i.test(lower) && /\b(scooter|bike|motorcycle|two-wheeler|2-wheeler|do-pahiya)\b/i.test(lower)) ||
+    /\b(vehicle\s+mismatch|wrong\s+vehicle|different\s+vehicle|not\s+my\s+vehicle|meri\s+gaadi\s+nahi|mera\s+vahan\s+nahi|naa\s+vaahanam\s+kaadu|nanna\s+vahana\s+alla|en\s+vahanam\s+illai)\b/i.test(lower) ||
+    /(फोटो में कार|मेरा स्कूटर|ఫోటోలో కారు|నాది స్కూటర్|నా వాహనం కాదు|ಫೋಟೋದಲ್ಲಿ ಕಾರು|ನನ್ನದು ಸ್ಕೂಟರ್|ನನ್ನ ವಾಹನವಲ್ಲ|புகைப்படத்தில் கார்|என் ஸ்கூட்டர்)/.test(text);
+
+  if (hasCameraSource && (hasPlateMisread || hasClassDiscrepancy)) {
+    return 'plate_ocr_glitch';
+  }
+
+  // Condition 3: Amber Light Dilemma (Case 3)
+  const hasYellowSignal = 
+    (/\b(amber|yellow|peeli|pasupu|haladi|manjal)\s+(light|signal|phase)\b/i.test(lower) ||
+     (/\b(amber|yellow|peeli|pasupu|haladi|manjal)\b/i.test(lower) && /\b(signal|traffic\s+light|batti|intersection|junction)\b/i.test(lower) && !/\b(yellow\s+(number\s+)?plate|yellow\s+board)\b/i.test(lower))) ||
+    /(पीली बत्ती|पीली लाइट|पीला सिग्नल|పసుపు లైట్|పసుపు సిగ్నల్|ಹಳದಿ ಸಿಗ್ನಲ್|ಹಳದಿ ಲೈಟ್|மஞ்சள் விளக்கு|மஞ்சள் சிக்னல்)/.test(text);
+
+  const hasTimingOrDilemmaDefect = 
+    /\b(timer|timing|dilemma|clearance(\s+interval)?|sudden(ly)?|abrupt(ly)?|few\s+seconds?|1\s*sec(ond)?|2\s*sec(onds)?|< ?1\.5|short\s+duration|turant|achanak|hard\s+braking|rear(\s*end)?\s+collision|skid|unavoidable|irc:93|regulation\s*12)\b/i.test(lower) ||
+    /(टाइमर|अचानक लाल|तुरंत लाल|कम समय|పీలీ లైట్|టైమర్|అకస్మాత్తుగా రెడ్|సడన్ బ్రేక్|ಹಳದಿ ಲೈಟ್|ತಕ್ಷಣ ಕೆಂಪು|டைமர்|திடீரென சிவப்பு)/.test(text);
+
+  if (hasYellowSignal && hasTimingOrDilemmaDefect) {
+    return 'signal_timer_defect';
+  }
+
+  // Condition 4: Obscured or Missing Road Sign (Case 4)
+  const hasSignMention = 
+    /\b(sign|signboard|sign\s*board|board|marking|speed\s*limit\s*sign|no\s*parking\s*sign|traffic\s*sign)\b/i.test(lower) ||
+    /(साइन|साइनबोर्ड|बोर्ड|సైన్|సైన్‌బోర్డు|ಸೈನ್|ಬೋರ್ಡ್|அறிவிப்பு பலகை)/.test(text);
+
+  const hasObscuredIssue = 
+    /\b(obscured|hidden|behind\s+(a\s+)?tree|foliage|tree|branches?|blocked|not\s+visible|invisible|chupa|chhupa|dikhai\s+nahi|kanipinchaledu|agapadaledu|irc:67|section\s*116)\b/i.test(lower) ||
+    /(पेड़ के पीछे|छुपा हुआ|दिखाई नहीं दिया|చెట్ల వెనుక|దాగి ఉంది|కనిపించలేదు|ಮರಗಳ ಹಿಂದೆ|ಮರೆಯಾಗಿದೆ|மரத்தின் பின்|தெரியவில்லை)/.test(text);
+
+  if (hasSignMention && hasObscuredIssue) {
+    return 'obscured_road_sign';
+  }
+
+  return null;
 }
 
 // Render Card 2 in clean neutral default state
@@ -365,6 +390,10 @@ function renderCaseEvidenceStudio(caseType) {
   const s2Img = document.getElementById('slot2ThumbImg');
   const s2Prev = document.getElementById('slot2ThumbPreview');
 
+  const slot1SampleLabel = document.getElementById('slot1SampleBtnLabel');
+  const slot2SampleLabel = document.getElementById('slot2SampleBtnLabel');
+  const loadBothLabel = document.getElementById('loadBothSamplesLabel');
+
   // Create a clearly labeled illustration for each sample scenario.
   const createSvg = (topTitle, mainText, color) => {
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200">
@@ -382,6 +411,10 @@ function renderCaseEvidenceStudio(caseType) {
     if (badge) badge.textContent = 'Case 1: Emergency Corridor (Section 194E)';
     if (title) title.innerHTML = '<span>🚑</span> Sample: Emergency Vehicle Yield';
     if (subtitle) subtitle.textContent = 'Example scenario only. Upload real records to review evidence for your case.';
+
+    if (slot1SampleLabel) slot1SampleLabel.textContent = 'Load Sample: Stop Line Snapshot (Case 1)';
+    if (slot2SampleLabel) slot2SampleLabel.textContent = 'Load Sample: Ambulance Dashcam (Case 1)';
+    if (loadBothLabel) loadBothLabel.textContent = 'Load Both Case 1 Samples (Ambulance)';
 
     if (s1Title) s1Title.innerHTML = '<span>📷</span> 1. Traffic Camera Snapshot';
     if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
@@ -430,6 +463,10 @@ function renderCaseEvidenceStudio(caseType) {
     if (title) title.innerHTML = '<span>📷</span> Sample: Plate Discrepancy';
     if (subtitle) subtitle.textContent = 'Example comparison only. Upload your own images to run OCR and compare visible plate text.';
 
+    if (slot1SampleLabel) slot1SampleLabel.textContent = 'Load Sample: Camera Capture (Case 2)';
+    if (slot2SampleLabel) slot2SampleLabel.textContent = 'Load Sample: Vahan RC Record (Case 2)';
+    if (loadBothLabel) loadBothLabel.textContent = 'Load Both Case 2 Samples (Camera OCR)';
+
     if (s1Title) s1Title.innerHTML = '<span>📷</span> 1. Challan Camera Capture';
     if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
     if (s1Attr1Label) s1Attr1Label.textContent = 'Captured Plate:';
@@ -473,6 +510,10 @@ function renderCaseEvidenceStudio(caseType) {
     if (badge) badge.textContent = 'Case 3: Signal Timing & Dilemma Zone (IRC:93-1985)';
     if (title) title.innerHTML = '<span>⏱️</span> Sample: Amber Signal Scenario';
     if (subtitle) subtitle.textContent = 'Example values only. The app does not read signal controller logs or measure signal timing.';
+
+    if (slot1SampleLabel) slot1SampleLabel.textContent = 'Load Sample: Amber Light Photo (Case 3)';
+    if (slot2SampleLabel) slot2SampleLabel.textContent = 'Load Sample: Signal Timing Log (Case 3)';
+    if (loadBothLabel) loadBothLabel.textContent = 'Load Both Case 3 Samples (Amber Trap)';
 
     if (s1Title) s1Title.innerHTML = '<span>🚦</span> 1. Intersection Stop Line Sequence';
     if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-amber-400 font-bold text-[10px]'; }
@@ -518,6 +559,10 @@ function renderCaseEvidenceStudio(caseType) {
     if (title) title.innerHTML = '<span>🛑</span> Sample: Obscured Road Sign';
     if (subtitle) subtitle.textContent = 'Photographic inspection for signage visibility and statutory notice under Section 116 MV Act & IRC:67.';
 
+    if (slot1SampleLabel) slot1SampleLabel.textContent = 'Load Sample: Obscured Sign Photo (Case 4)';
+    if (slot2SampleLabel) slot2SampleLabel.textContent = 'Load Sample: Geo-Tagged Proof (Case 4)';
+    if (loadBothLabel) loadBothLabel.textContent = 'Load Both Case 4 Samples (Obscured Sign)';
+
     if (s1Title) s1Title.innerHTML = '<span>📸</span> 1. Road Sign Line-of-Sight Photo';
     if (s1Status) { s1Status.textContent = 'Sample preview'; s1Status.className = 'font-mono text-emerald-400 font-bold text-[10px]'; }
     if (s1Attr1Label) s1Attr1Label.textContent = 'Sign Visibility:';
@@ -562,6 +607,16 @@ function renderCaseEvidenceStudio(caseType) {
 
   // Build matching annexures for petition
   buildEvidenceAnnexuresForCase(caseType);
+
+  // If sample evidence was already attached, reload matching samples for new case
+  const s1IsSample = uploadedEvidence.slot1 && uploadedEvidence.slot1.name && uploadedEvidence.slot1.name.startsWith('sample_');
+  const s2IsSample = uploadedEvidence.slot2 && uploadedEvidence.slot2.name && uploadedEvidence.slot2.name.startsWith('sample_');
+  if (s1IsSample) {
+    loadSampleEvidence('slot1', true);
+  }
+  if (s2IsSample) {
+    setTimeout(() => loadSampleEvidence('slot2', true), 200);
+  }
 }
 
 // Build strictly matching annexures for the selected case
@@ -801,22 +856,45 @@ function handleSlotFileUpload(event, slotKey) {
 }
 
 // Quick-load sample evidence for testing
-async function loadSampleEvidence(slotKey) {
-  clearAlert();
+async function loadSampleEvidence(slotKey, isAutoReload = false) {
+  if (!isAutoReload) clearAlert();
+
+  // Determine active case type dynamically from current state or speech input
+  let targetCase = currentCaseType;
+  const transcriptVal = document.getElementById('transcriptInput')?.value?.trim() || '';
+  const inferred = inferCaseTypeFromText(transcriptVal);
+  if (inferred) {
+    targetCase = inferred;
+    currentCaseType = inferred;
+  } else if (!targetCase || targetCase === 'general_contest') {
+    targetCase = 'ambulance_yield'; // Default to Case 1, NEVER Case 3!
+    currentCaseType = targetCase;
+  }
+
   let samplePath = '';
   let sampleName = '';
-  if (currentCaseType === 'plate_ocr_glitch') {
+  let caseDisplayName = '';
+
+  if (targetCase === 'plate_ocr_glitch') {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_camera_plate.png' : '/sample-evidence/sample_rc_plate.png';
     sampleName = (slotKey === 'slot1') ? 'sample_camera_plate.png' : 'sample_rc_plate.png';
-  } else if (currentCaseType === 'ambulance_yield') {
+    caseDisplayName = 'Case 2 (Camera Plate Misread)';
+  } else if (targetCase === 'ambulance_yield') {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_intersection_stop_line.png' : '/sample-evidence/sample_ambulance_dashcam.png';
     sampleName = (slotKey === 'slot1') ? 'sample_intersection_stop_line.png' : 'sample_ambulance_dashcam.png';
-  } else if (currentCaseType === 'obscured_road_sign') {
+    caseDisplayName = 'Case 1 (Emergency Ambulance Yield)';
+  } else if (targetCase === 'obscured_road_sign') {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_obscured_sign.png' : '/sample-evidence/sample_geotag_location.png';
     sampleName = (slotKey === 'slot1') ? 'sample_obscured_sign.png' : 'sample_geotag_location.png';
-  } else {
+    caseDisplayName = 'Case 4 (Obscured Road Sign)';
+  } else if (targetCase === 'signal_timer_defect') {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_amber_signal.png' : '/sample-evidence/sample_signal_timing_log.png';
     sampleName = (slotKey === 'slot1') ? 'sample_amber_signal.png' : 'sample_signal_timing_log.png';
+    caseDisplayName = 'Case 3 (Amber Dilemma Trap)';
+  } else {
+    samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_intersection_stop_line.png' : '/sample-evidence/sample_ambulance_dashcam.png';
+    sampleName = (slotKey === 'slot1') ? 'sample_intersection_stop_line.png' : 'sample_ambulance_dashcam.png';
+    caseDisplayName = 'Case 1 (Emergency Ambulance Yield)';
   }
 
   try {
@@ -827,11 +905,25 @@ async function loadSampleEvidence(slotKey) {
     reader.onload = (e) => {
       const file = new File([blob], sampleName, { type: 'image/png' });
       applyUploadedEvidence(slotKey, file, e.target.result);
+      if (!isAutoReload) {
+        showAlert(`✓ Loaded ${caseDisplayName} sample proof into ${slotKey === 'slot1' ? 'Slot 1' : 'Slot 2'}.`, 'success');
+      }
     };
     reader.readAsDataURL(blob);
   } catch (err) {
-    showAlert('Could not load sample evidence file: ' + err.message, 'warning');
+    if (!isAutoReload) {
+      showAlert('Could not load sample evidence file: ' + err.message, 'warning');
+    }
   }
+}
+
+// Quick-load both sample files for the active case
+async function loadBothSamplesForActiveCase() {
+  clearAlert();
+  await loadSampleEvidence('slot1');
+  setTimeout(() => {
+    loadSampleEvidence('slot2');
+  }, 250);
 }
 
 // Apply and scan uploaded evidence
@@ -1549,6 +1641,24 @@ function renderCaseResults(data) {
   const challan = currentCaseData.challan_details || {};
   const analysis = currentCaseData.legal_analysis || {};
   const petition = currentCaseData.court_petition || {};
+
+  // Synchronize active case type and Evidence Studio with backend triage verdict
+  const defCode = analysis.defense_code;
+  let backendCase = null;
+  if (defCode === 'EMERGENCY_VEHICLE_YIELD') {
+    backendCase = 'ambulance_yield';
+  } else if (defCode === 'CAMERA_OCR_PLATE_MISMATCH') {
+    backendCase = 'plate_ocr_glitch';
+  } else if (defCode === 'SIGNAL_AMBER_DILEMMA') {
+    backendCase = 'signal_timer_defect';
+  } else if (defCode === 'OBSCURED_SIGN_DEFENSE') {
+    backendCase = 'obscured_road_sign';
+  }
+
+  if (backendCase && backendCase !== currentCaseType) {
+    currentCaseType = backendCase;
+    renderCaseEvidenceStudio(backendCase);
+  }
 
   const userVNum = document.getElementById('vehicleInput').value.trim();
   const userCNum = document.getElementById('challanInput').value.trim();

@@ -322,7 +322,10 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <button type="button" id="loadBothSamplesBtn" onclick="loadBothSamplesForActiveCase()" class="text-xs font-mono px-3 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 cursor-pointer flex items-center gap-1.5 transition">
+            <span>⚡</span> <span id="loadBothSamplesLabel">Load Active Case Samples</span>
+          </button>
           <span id="evidenceCountBadge" class="text-xs font-mono px-3 py-1 rounded-md bg-slate-900 text-slate-300 border border-white/[0.08]">
             0 files attached
           </span>
@@ -358,7 +361,7 @@
               </span>
               <span id="slot1UploadDesc" class="block text-[11px] text-slate-400 mt-1">Supports PNG, JPG, WebP</span>
               <button type="button" onclick="event.preventDefault(); event.stopPropagation(); loadSampleEvidence('slot1')" class="mt-2 text-[11px] font-mono text-amber-400 hover:text-amber-300 underline inline-flex items-center gap-1 cursor-pointer">
-                <span>⚡</span> Load Case Sample Document
+                <span>⚡</span> <span id="slot1SampleBtnLabel">Load Case Sample Document</span>
               </button>
             </label>
           </div>
@@ -399,7 +402,7 @@
               </span>
               <span id="slot2UploadDesc" class="block text-[11px] text-slate-400 mt-1">Dashcam clip, vehicle photo, or signal log</span>
               <button type="button" onclick="event.preventDefault(); event.stopPropagation(); loadSampleEvidence('slot2')" class="mt-2 text-[11px] font-mono text-blue-400 hover:text-blue-300 underline inline-flex items-center gap-1 cursor-pointer">
-                <span>⚡</span> Load Case Sample Proof
+                <span>⚡</span> <span id="slot2SampleBtnLabel">Load Case Sample Proof</span>
               </button>
             </label>
           </div>

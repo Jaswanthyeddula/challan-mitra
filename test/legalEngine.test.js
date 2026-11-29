@@ -422,6 +422,49 @@ console.log('Running legal engine tests...\n');
   );
 }
 
+// 12. Dynamic voice-stated grievance classification & sample evidence alignment tests
+{
+  // Test Case 1 via natural voice grievance
+  const speechCase1 = triageCase(
+    "I crossed the red light because an ambulance was behind me with sirens blaring",
+    "DL 1C AB 1234",
+    "DL89230192348"
+  );
+  assert(
+    speechCase1.legal_analysis.defense_code === 'EMERGENCY_VEHICLE_YIELD',
+    'Test 12.1: Spoken grievance with ambulance behind vehicle triggers EMERGENCY_VEHICLE_YIELD'
+  );
+
+  const speechCase1Hindi = triageCase(
+    "ambulance peeche thi isliye red light cross ki",
+    "UP 14 DQ 8888",
+    "UP148923019"
+  );
+  assert(
+    speechCase1Hindi.legal_analysis.defense_code === 'EMERGENCY_VEHICLE_YIELD',
+    'Test 12.2: Spoken Hindi grievance (ambulance peeche thi) triggers EMERGENCY_VEHICLE_YIELD'
+  );
+
+  // Verify Case 1 sample evidence scanning extracts ambulance data
+  const fs = require('fs');
+  const path = require('path');
+  const fixturesDir = path.join(__dirname, '..', 'public', 'sample-evidence');
+  const ambBuf = fs.readFileSync(path.join(fixturesDir, 'sample_ambulance_dashcam.png'));
+  const ambDoc = scanDocumentEvidence(ambBuf, 'sample_ambulance_dashcam.png', 'slot2', 'ambulance_yield');
+  assert(
+    ambDoc.documentType.includes('Ambulance') && ambDoc.attributes.attr2Value.includes('194E'),
+    'Test 12.3: Case 1 sample evidence correctly verified with Section 194E duty'
+  );
+
+  // Verify Case 3 sample evidence scanning extracts amber timing data
+  const amberBuf = fs.readFileSync(path.join(fixturesDir, 'sample_amber_signal.png'));
+  const amberDoc = scanDocumentEvidence(amberBuf, 'sample_amber_signal.png', 'slot1', 'signal_timer_defect');
+  assert(
+    amberDoc.attributes.attr1Value.includes('Amber') && amberDoc.attributes.attr2Value.includes('Dilemma Zone'),
+    'Test 12.4: Case 3 sample evidence correctly verified with dilemma zone'
+  );
+}
+
 console.log(`\nResults: ${passedTests}/${totalTests} tests passed.`);
 if (passedTests !== totalTests) {
   process.exit(1);
