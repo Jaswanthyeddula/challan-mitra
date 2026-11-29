@@ -57,6 +57,13 @@
         "Annexure C: Self-declaration statement under Section 194E Motor Vehicles Act"
       ],
       "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may be pleased to accept the statutory defense under Section 194E MV Act and dismiss Notice No. [NOTICE_NUMBER]."
+    },
+    "transcripts": {
+      "en": "I got a red light jumping challan, but I crossed the stop line only to clear passage for an active emergency ambulance with sirens right behind me. I have dashcam footage to prove it.",
+      "hi": "Bhaiya, red light jump ka challan bhej diya, par main toh peeche se aati ambulance ko rasta de raha tha. Mere paas proof hai, isko Virtual Court mein challenge karna hai.",
+      "te": "వెనుక నుంచి వస్తున్న ఎమర్జెన్సీ అంబులెన్స్‌కు దారి ఇవ్వడం కోసమే నేను రెడ్ లైట్ దాటాను. దీనివల్ల నాకు తప్పుడు చలాన్ వచ్చింది.",
+      "kn": "ಹಿಂದಿನಿಂದ ಸೈರನ್ ಹಾಕಿಕೊಂಡು ಬರುತ್ತಿದ್ದ ತುರ್ತು ಆಂಬ್ಯುಲೆನ್ಸ್‌ಗೆ ದಾರಿ ಬಿಡಲು ನಾನು ಸ್ಟಾಪ್ ಲೈನ್ ದಾಟಿದೆ. ನನಗೆ ಅನ್ಯಾಯವಾಗಿ ಚಲನ್ ಬಂದಿದೆ.",
+      "ta": "பின்னாலிருந்து அவசர ஆம்புலன்ஸ் வந்ததால் அதற்கு வழிவிடவே நான் சிக்னலைத் தாண்டினேன். எனக்கு தவறாக சலான் போடப்பட்டுள்ளது."
     }
   },
   "plate_ocr_glitch": {
@@ -116,6 +123,13 @@
         "Annexure C: Comparison matrix demonstrating OCR misread character under Rule 50 CMVR"
       ],
       "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may summarily cancel Challan Notice No. [NOTICE_NUMBER] on the ground of demonstrable clerical misidentification."
+    },
+    "transcripts": {
+      "en": "The automated camera photo shows a 4-wheeler sedan car, whereas my vehicle is a registered two-wheeler scooter. The camera OCR misread the number plate.",
+      "hi": "Sir, camera photo mein car dikh rahi hai jabki mera do-pahiya scooter hai. Number plate padhne mein optical camera glitch hua hai. Main yeh fine kyun bharu?",
+      "te": "ట్రాఫిక్ కెమెరా ఫోటోలో కారు కనిపిస్తోంది, కానీ నాది టూ-వీలర్ స్కూటర్. కెమెరా ఆటోమేటిక్ నంబర్ ప్లేట్ చదవడంలో తప్పు చేసింది.",
+      "kn": "ಕ್ಯಾಮೆರಾ ಫೋಟೋದಲ್ಲಿ ಕಾರು ಕಾಣಿಸುತ್ತಿದೆ ಆದರೆ ನನ್ನ ವಾಹನ ದ್ವಿಚಕ್ರ ವಾಹನ ಸ್ಕೂಟರ್ ಆಗಿದೆ. ಕ್ಯಾಮೆರಾ ನಂಬರ್ ಪ್ಲೇಟ್ ತಪ್ಪಾಗಿ ಓದಿದೆ.",
+      "ta": "கேமரா புகைப்படத்தில் கார் உள்ளது, ஆனால் எனது வாகனம் இருசக்கர ஸ்கூட்டர். கேமரா எண் பலகையை தவறாகப் படித்துள்ளதால் தவறான சலான் வந்துள்ளது."
     }
   },
   "signal_timer_defect": {
@@ -174,6 +188,13 @@
         "Annexure C: Application requesting production of municipal signal controller cycle logs"
       ],
       "prayer": "WHEREFORE, it is prayed that this Hon'ble Court be pleased to direct verification of the municipal traffic signal timing logs and dismiss Notice No. [NOTICE_NUMBER]."
+    },
+    "transcripts": {
+      "en": "The yellow light clearance interval at the intersection was less than 1.5 seconds. Green abruptly turned to red. Sudden hard braking would have caused a rear-end collision.",
+      "hi": "Sir, intersection par green ke turant baad bina sufficient yellow light ke red ho gaya. Gaadi tezi se rokta toh peeche se collision ho jata. Maine safe distance pe intersection cross kiya.",
+      "te": "ట్రాఫిక్ సిగ్నల్ పసుపు లైట్ సమయం ఒకటిన్నర సెకన్ల కంటే తక్కువగా ఉంది. అకస్మాత్తుగా బ్రేక్ వేస్తే వెనుక వాహనం వచ్చి గుద్దుకునే ప్రమాదం ఉండేది.",
+      "kn": "ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್‌ನಲ್ಲಿ ಹಳದಿ ದೀಪದ ಅವಧಿ 1.5 ಸೆಕೆಂಡ್‌ಗಿಂತ ಕಡಿಮೆಯಿತ್ತು. ತಕ್ಷಣ ಸಡನ್ ಬ್ರೇಕ್ ಹಾಕಿದ್ದರೆ ಹಿಂಬದಿಯ ವಾಹನ ಡಿಕ್ಕಿಯಾಗುವ ಅಪಾಯವಿತ್ತು.",
+      "ta": "சிக்னலில் மஞ்சள் விளக்கு நேரம் 1.5 வினாடிக்கும் குறைவாக இருந்தது. உடனடியாக பிரேக் பிடித்திருந்தால் பின்னால் வந்த வாகனம் மோதியிருக்கும்."
     }
   },
   "obscured_road_sign": {
@@ -233,6 +254,13 @@
         "Annexure C: Requisition for municipal road inspection report under Section 116 MV Act"
       ],
       "prayer": "WHEREFORE, it is respectfully prayed that this Hon'ble Court may examine the road signage visibility under Section 116 MV Act & IRC:67-2012 and cancel Notice No. [NOTICE_NUMBER]."
+    },
+    "transcripts": {
+      "en": "The speed limit sign board was completely obscured behind overgrown tree branches and foliage. It was impossible to see from the road according to IRC:67 standards.",
+      "hi": "Sir, jis jagah ka challan bheja hai, wahan sign board ped ki daaliyon ke peeche poori tarah chupa hua tha. Sadak se sign board bilkul dikhai nahi de raha tha. Mere paas spot ki photo hai.",
+      "te": "ట్రాఫిక్ సైన్ బోర్డు చెట్ల కొమ్మల వెనుక దాగి ఉంది, రోడ్డు పైనుంచి ఏమాత్రం కనిపించలేదు. ముందస్తు హెచ్చరిక బోర్డు లేకుండా చలాన్ వేశారు.",
+      "kn": "ಟ್ರಾಫಿಕ್ ಸೈನ್ ಬೋರ್ಡ್ ಮರದ ರೆಂಬೆಗಳ ಹಿಂದೆ ಸಂಪೂರ್ಣವಾಗಿ ಮರೆಯಾಗಿತ್ತು ಮತ್ತು ರಸ್ತೆಯಿಂದ ಕಾಣಿಸುತ್ತಿರಲಿಲ್ಲ. ನಿಯಮಾನುಸಾರ ಗೋಚರಿಸದ ಬೋರ್ಡ್‌ಗೆ ಚಲನ್ ಹಾಕಿದ್ದಾರೆ.",
+      "ta": "போக்குவரத்து அறிவிப்பு பலகை மரக்கிளைகளின் பின்னால் மறைக்கப்பட்டிருந்தது, சாலையிலிருந்து பார்க்க முடியவில்லை. தெளிவான அறிவிப்பு இல்லாமல் இந்த சலான் வழங்கப்பட்டுள்ளது."
     }
   }
 }

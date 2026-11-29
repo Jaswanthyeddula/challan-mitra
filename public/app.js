@@ -4,10 +4,12 @@ let isRecording = false;
 let speechRecognizer = null;
 let isSpeakingTts = false;
 let currentSpeechLang = 'en-IN';
-let activeTtsLang = 'hi-IN';
+let activeTtsLang = 'en-IN';
 let attachedEvidence = null;
 let meterInterval = null;
 let currentCaseType = 'ambulance_yield'; // Default to Case 1
+let currentActivePresetId = null;
+let presetsCache = {};
 
 // Uploaded Evidence State
 let uploadedEvidence = {
@@ -1139,7 +1141,19 @@ async function checkBackendHealth() {
   }
 }
 
-// 2. Load 1-Click Demo Presets for Hackathon Judges (Cases 1, 2, and 3)
+function getPresetTranscriptForLang(preset, lang) {
+  if (!preset) return '';
+  if (preset.transcripts) {
+    if (lang === 'en-IN' && preset.transcripts.en) return preset.transcripts.en;
+    if (lang === 'hi-IN' && preset.transcripts.hi) return preset.transcripts.hi;
+    if (lang === 'te-IN' && preset.transcripts.te) return preset.transcripts.te;
+    if (lang === 'kn-IN' && preset.transcripts.kn) return preset.transcripts.kn;
+    if (lang === 'ta-IN' && preset.transcripts.ta) return preset.transcripts.ta;
+  }
+  return preset.user_transcript || '';
+}
+
+// 2. Load 1-Click Demo Presets for Hackathon Judges (Cases 1, 2, 3, and 4)
 async function loadPreset(presetId) {
   clearAlert();
   try {
@@ -1148,9 +1162,12 @@ async function loadPreset(presetId) {
 
     if (result.status === 'success' && result.data) {
       const preset = JSON.parse(JSON.stringify(result.data));
+      currentActivePresetId = presetId;
+      presetsCache[presetId] = preset;
 
-      // Populate Input Fields
-      document.getElementById('transcriptInput').value = preset.user_transcript || '';
+      // Populate Input Fields in user's selected language
+      const transcript = getPresetTranscriptForLang(preset, activeTtsLang);
+      document.getElementById('transcriptInput').value = transcript;
       document.getElementById('vehicleInput').value = preset.challan_details.vehicle_number || '';
       document.getElementById('challanInput').value = preset.challan_details.notice_number || '';
 
@@ -1170,7 +1187,7 @@ async function loadPreset(presetId) {
       }
 
       // Update Extracted Entity Badges
-      autoExtractEntitiesFromSpeech(preset.user_transcript);
+      autoExtractEntitiesFromSpeech(transcript);
 
       // Render Results
       renderCaseResults(preset);
@@ -1204,7 +1221,28 @@ function handleLanguageChange(lang) {
     statusText.textContent = `Language: ${getLangTitle(lang)} • Tap mic to speak`;
   }
 
+  // Update transcript input if an active preset is loaded
+  if (currentActivePresetId && presetsCache[currentActivePresetId]) {
+    const transcript = getPresetTranscriptForLang(presetsCache[currentActivePresetId], lang);
+    const transcriptEl = document.getElementById('transcriptInput');
+    if (transcriptEl && transcript) {
+      transcriptEl.value = transcript;
+    }
+  }
+
   updateSpokenTextDisplay();
+
+  // If case is triaged, immediately update defense summary & play voice explanation in the newly selected language
+  if (currentCaseData && currentCaseData.legal_analysis) {
+    const text = getSpokenTextForLang(currentCaseData.legal_analysis, lang);
+    const defSumEl = document.getElementById('resDefenseSummary');
+    if (defSumEl && text) {
+      defSumEl.textContent = text;
+    }
+    if (text) {
+      speakText(text, lang);
+    }
+  }
 }
 
 function getSpokenTextForLang(analysis, lang) {
@@ -1449,7 +1487,8 @@ function renderCaseResults(data) {
   document.getElementById('resNoticeNo').textContent = cNum;
   document.getElementById('resPenalty').textContent = `₹${(challan.penalty_amount || 1000).toLocaleString('en-IN')}`;
   document.getElementById('resAllegedOffense').textContent = challan.alleged_offense || 'Violation under MV Act';
-  document.getElementById('resDefenseSummary').textContent = analysis.defense_summary || 'Possible defence identified under applicable Motor Vehicles rules.';
+  const selectedLangText = getSpokenTextForLang(analysis, activeTtsLang);
+  document.getElementById('resDefenseSummary').textContent = selectedLangText || analysis.defense_summary || 'Possible defence identified under applicable Motor Vehicles rules.';
 
   // Defense Validity Badge
   const badge = document.getElementById('resValidityBadge');
@@ -1513,12 +1552,16 @@ function renderCaseResults(data) {
 function updateSpokenTextDisplay() {
   const el = document.getElementById('resSpokenHindi');
   const titleEl = document.getElementById('ttsLangTitle');
+  const defSumEl = document.getElementById('resDefenseSummary');
   if (!el || !currentCaseData || !currentCaseData.legal_analysis) return;
 
   const analysis = currentCaseData.legal_analysis;
   const text = getSpokenTextForLang(analysis, activeTtsLang);
   el.textContent = text ? `"${text}"` : '—';
   if (titleEl) titleEl.textContent = getLangTitle(activeTtsLang);
+  if (defSumEl && text) {
+    defSumEl.textContent = text;
+  }
 
   const langSelect = document.getElementById('languageSelect');
   if (langSelect && langSelect.value !== activeTtsLang) {
@@ -1527,14 +1570,7 @@ function updateSpokenTextDisplay() {
 }
 
 function switchTtsLang(lang) {
-  activeTtsLang = lang;
-  currentSpeechLang = lang;
-  if (speechRecognizer) speechRecognizer.lang = lang;
-  updateSpokenTextDisplay();
-  if (currentCaseData && currentCaseData.legal_analysis) {
-    const text = getSpokenTextForLang(currentCaseData.legal_analysis, lang);
-    if (text) speakText(text, lang);
-  }
+  handleLanguageChange(lang);
 }
 
 function playActiveVernacularSpeech(data) {
