@@ -729,6 +729,9 @@ async function loadSampleEvidence(slotKey) {
   } else if (currentCaseType === 'ambulance_yield') {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_intersection_stop_line.png' : '/sample-evidence/sample_ambulance_dashcam.png';
     sampleName = (slotKey === 'slot1') ? 'sample_intersection_stop_line.png' : 'sample_ambulance_dashcam.png';
+  } else if (currentCaseType === 'obscured_road_sign') {
+    samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_obscured_sign.png' : '/sample-evidence/sample_geotag_location.png';
+    sampleName = (slotKey === 'slot1') ? 'sample_obscured_sign.png' : 'sample_geotag_location.png';
   } else {
     samplePath = (slotKey === 'slot1') ? '/sample-evidence/sample_amber_signal.png' : '/sample-evidence/sample_signal_timing_log.png';
     sampleName = (slotKey === 'slot1') ? 'sample_amber_signal.png' : 'sample_signal_timing_log.png';

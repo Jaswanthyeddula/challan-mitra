@@ -364,6 +364,10 @@ console.log('Running legal engine tests...\n');
 
 // 11. Obscured Road Sign (Case 4), Section 208 absence, and 5-language synthesis tests
 {
+  const fs = require('fs');
+  const path = require('path');
+  const fixturesDir = path.join(__dirname, 'fixtures');
+
   const signResult = triageCase(
     "Sign board ped ke peeche chhupa hua tha aur bilkul nahi dikh raha tha",
     "KA 03 MG 4321",
@@ -396,6 +400,15 @@ console.log('Running legal engine tests...\n');
   assert(
     !JSON.stringify(genResult).includes('Section 208'),
     'Test 11.4: Section 208 (summary guilty plea remittance) is strictly absent from petition'
+  );
+
+  const signBuf = fs.readFileSync(path.join(fixturesDir, 'sample_obscured_sign.png'));
+  const signDoc = scanDocumentEvidence(signBuf, 'sample_obscured_sign.png', 'slot1', 'obscured_road_sign');
+  assert(
+    signDoc.attributes.attr1Label === 'Sign Visibility:' &&
+    signDoc.attributes.attr1Value.includes('Obscured') &&
+    signDoc.attributes.attr2Value.includes('IRC:67'),
+    'Test 11.5: Obscured road sign evidence extracts sign visibility and IRC:67 notice defect'
   );
 }
 
