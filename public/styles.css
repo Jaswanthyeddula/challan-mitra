@@ -226,11 +226,15 @@ body {
 
 /* Print Formatting for Court PDF Output */
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm 20mm;
+  }
   body {
     background: #ffffff !important;
     color: #000000 !important;
   }
-  header, #presetsSection, #voiceSection, #evidenceSection, #actionButtons, footer, .no-print {
+  header, #presetsSection, #voiceSection, #evidenceSection, footer, .no-print {
     display: none !important;
   }
   #resultsSection {
@@ -238,14 +242,35 @@ body {
     margin: 0 !important;
     padding: 0 !important;
   }
-  .legal-petition-sheet {
-    box-shadow: none !important;
+  .glass-panel {
+    background: transparent !important;
     border: none !important;
+    box-shadow: none !important;
     padding: 0 !important;
+    margin: 0 !important;
+  }
+  #petitionCard {
+    background: #ffffff !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    border: 1px solid #9ca3af !important;
+    padding: 24px !important;
     max-height: none !important;
     overflow: visible !important;
-    color: #000000 !important;
     font-size: 11pt !important;
     line-height: 1.6 !important;
+  }
+  #petitionCard * {
+    color: #000000 !important;
+  }
+  #petitionCard #petitionForum {
+    border-bottom: 2px solid #000000 !important;
+  }
+  #petitionCard #petitionDocTitle {
+    background: #f3f4f6 !important;
+    border: 1px solid #d1d5db !important;
+  }
+  #petitionCard #petitionCaseRef {
+    color: #000000 !important;
   }
 }

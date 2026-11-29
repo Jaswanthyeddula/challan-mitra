@@ -368,7 +368,7 @@ function renderCaseEvidenceStudio(caseType) {
     if (s2Img) s2Img.src = createSvg('REGISTERED VEHICLE HSRP', 'PLATE: AP 29 BD 1284 (2W SCOOTER)', '#3b82f6');
     if (s2Prev) s2Prev.classList.remove('hidden');
 
-    if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Forensic Vehicle Discrepancy Analysis';
+    if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Evidence Check: Vehicle & Plate Comparison';
     if (cardBadge) {
       cardBadge.textContent = 'SAMPLE COMPARISON • NOT VERIFIED';
       cardBadge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
@@ -988,7 +988,7 @@ function evaluateUploadedEvidenceComparison() {
     const s2Class = s2 ? (s2.vehicleClass || '2-Wheeler Scooter (MCWG)') : '';
 
     if (s1 && s2) {
-      if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Forensic Vehicle & OCR Discrepancy Finding';
+      if (cardTitle) cardTitle.innerHTML = '<span>⚖️</span> Evidence Check: Vehicle & OCR Comparison';
       if (cardBadge) {
         cardBadge.textContent = 'DEMONSTRABLE CLERICAL MISIDENTIFICATION';
         cardBadge.className = 'px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
@@ -1595,9 +1595,32 @@ function speakText(text, lang) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
 
+  // Resume paused synthesis on mobile browsers (Android Chrome / iOS Safari)
+  if (window.speechSynthesis.paused) {
+    try { window.speechSynthesis.resume(); } catch (e) {}
+  }
+
   const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = lang || 'hi-IN';
+  utterance.lang = lang || activeTtsLang || 'en-IN';
   utterance.rate = 0.95;
+
+  // Best matching voice selection for vernacular locales
+  try {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices && voices.length > 0) {
+      const targetLang = (lang || activeTtsLang || 'en-IN').toLowerCase();
+      const exact = voices.find(v => (v.lang || '').toLowerCase() === targetLang || (v.lang || '').toLowerCase().replace('_', '-') === targetLang);
+      if (exact) {
+        utterance.voice = exact;
+      } else {
+        const prefix = targetLang.slice(0, 2);
+        const match = voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix));
+        if (match) utterance.voice = match;
+      }
+    }
+  } catch (e) {
+    console.warn('Voice match helper:', e);
+  }
 
   utterance.onstart = () => {
     isSpeakingTts = true;
@@ -1649,7 +1672,35 @@ function copyPetition() {
 }
 
 function downloadPetitionPdf() {
-  window.print();
+  if (!currentCaseData) {
+    showAlert('Please select a case preset or triage a grievance first before downloading.', 'warning');
+    return;
+  }
+  // Mobile / desktop browser native print (Save as PDF)
+  try {
+    window.print();
+  } catch (err) {
+    console.warn('window.print error, triggering text download fallback:', err);
+    downloadPetitionText();
+  }
+}
+
+function downloadPetitionText() {
+  const card = document.getElementById('petitionCard');
+  if (!card) return;
+  const content = card.innerText;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  const cNum = (currentCaseData && currentCaseData.challan_details && currentCaseData.challan_details.notice_number)
+    ? currentCaseData.challan_details.notice_number.replace(/[^a-zA-Z0-9]/g, '_')
+    : 'Challan';
+  a.download = `Virtual_Court_Petition_${cNum}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 }
 
 // UI State Helpers

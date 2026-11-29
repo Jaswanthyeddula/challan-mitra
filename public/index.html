@@ -407,7 +407,7 @@
       <div id="caseAnalysisCard" class="hidden p-4 rounded-xl bg-slate-900/90 border border-amber-500/30 space-y-2.5">
         <div class="flex items-center justify-between text-xs">
           <span id="caseAnalysisTitle" class="font-bold text-amber-300 flex items-center gap-1.5">
-            <span>⚖️</span> Forensic Evidence Finding
+            <span>⚖️</span> Evidence Check
           </span>
           <span id="caseAnalysisStatusBadge" class="px-2.5 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-400 border border-slate-700">
             NO EVIDENCE ATTACHED
@@ -438,7 +438,7 @@
     <section id="resultsSection" class="hidden space-y-6">
 
       <!-- Executive Overview Card (KPI Demanded Fine vs Relief) -->
-      <div class="glass-panel p-6 sm:p-7 rounded-2xl space-y-5">
+      <div class="glass-panel p-6 sm:p-7 rounded-2xl space-y-5 no-print">
         
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
           <div>
@@ -467,7 +467,7 @@
           <!-- Contested Relief Potential -->
           <div class="p-4 rounded-xl bg-slate-900/90 border border-emerald-900/50 flex items-center justify-between">
             <div>
-              <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block">2. Statutory Relief Potential</span>
+              <span class="text-[10px] font-mono uppercase text-emerald-400 font-bold block">2. Possible Defence</span>
               <div id="resValidityBadge" class="font-mono font-black text-xl text-slate-400 mt-1">—</div>
               <span id="resDefenseSummary" class="text-xs text-slate-300 block line-clamp-1 mt-0.5">Select a case preset or describe grievance</span>
             </div>
@@ -514,7 +514,7 @@
       <!-- Formal Virtual Traffic Court Judicial Document Card -->
       <div class="glass-panel p-6 sm:p-7 rounded-2xl space-y-4">
         
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3 no-print">
           <div>
             <h3 class="font-extrabold text-base text-white flex items-center gap-2">
               <span>📄</span> <span id="petitionDraftType">Draft Petition</span>
@@ -532,7 +532,7 @@
         </div>
 
         <!-- Editable Target Judicial Forum -->
-        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-900/90 border border-white/[0.08]">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-xl bg-slate-900/90 border border-white/[0.08] no-print">
           <label for="forumInput" class="text-[11px] font-mono font-bold text-amber-300 uppercase tracking-wider whitespace-nowrap">Target Forum:</label>
           <input id="forumInput" type="text" value="BEFORE THE HON'BLE JUDICIAL MAGISTRATE / VIRTUAL TRAFFIC COURT" placeholder="e.g. BEFORE THE HON'BLE METROPOLITAN MAGISTRATE, VIRTUAL TRAFFIC COURT, DELHI" class="flex-1 bg-slate-950 border border-white/[0.1] rounded-lg px-2.5 py-1 text-xs text-slate-200 font-mono focus:border-amber-400 focus:outline-none">
         </div>
@@ -583,7 +583,7 @@
         </div>
 
         <!-- Direct Portal Link -->
-        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-white/[0.08] flex flex-wrap items-center justify-between gap-3 text-xs no-print">
           <div class="flex items-center gap-2.5">
             <span class="text-lg">🌐</span>
             <span class="text-slate-300">Submit on official e-Court: <strong class="text-emerald-400 font-mono">vcourts.gov.in</strong></span>

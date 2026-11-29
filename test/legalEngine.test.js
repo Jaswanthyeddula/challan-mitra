@@ -64,6 +64,11 @@ console.log('Running legal engine tests...\n');
     result.legal_analysis.spoken_hindi.length > 20 && result.legal_analysis.spoken_telugu.length > 20,
     'Test 1.8: Both Hindi and Telugu vernacular audio explanations are populated'
   );
+
+  assert(
+    result.legal_analysis.statutory_defense_sections.some(s => s.includes('Regulation 6')),
+    'Test 1.9: Regulation 6 is cited alongside Regulation 27 for lane-keeping exception'
+  );
 }
 
 // 2. Camera plate OCR mismatch tests
@@ -409,6 +414,11 @@ console.log('Running legal engine tests...\n');
     signDoc.attributes.attr1Value.includes('Obscured') &&
     signDoc.attributes.attr2Value.includes('IRC:67'),
     'Test 11.5: Obscured road sign evidence extracts sign visibility and IRC:67 notice defect'
+  );
+
+  assert(
+    signResult.legal_analysis.statutory_defense_sections.some(s => s.includes('Section 116(1)')),
+    'Test 11.6: Section 116(1) is specifically cited for traffic sign statutory notice'
   );
 }
 
