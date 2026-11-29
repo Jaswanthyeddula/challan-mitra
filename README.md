@@ -42,12 +42,20 @@ Open **`http://localhost:3000`** in your browser.
 # Install dependencies
 npm install
 
-# Run the rules-engine test suite (45 tests)
+# Run the rules-engine test suite (56 tests)
 npm test
 
 # Start server on http://localhost:3000
 npm start
 ```
+
+---
+
+## 📑 Pitch Deck & Documentation (PDF & Interactive)
+
+* **Pitch Deck (Direct PDF):** [`ChallanMitra_Pitch_Deck.pdf`](./ChallanMitra_Pitch_Deck.pdf) *(also available at `http://localhost:3000/ChallanMitra_Pitch_Deck.pdf`)*
+* **Interactive Slide Deck:** Open `http://localhost:3000/pitch-deck.html` in your browser.
+* **Pitch Deck Text:** [`docs/PITCH_DECK.md`](./docs/PITCH_DECK.md)
 
 ## Example Rule Mappings
 
